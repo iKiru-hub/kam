@@ -1,0 +1,56 @@
+[
+  {
+    "rule": "base",
+    "seed": 51001,
+    "threshold": 0.8,
+    "max_retained": 6,
+    "final_retained": 4,
+    "largest_prefix_mean_above_threshold": 5,
+    "recent_minus_oldest": 0.2707035467028618
+  },
+  {
+    "rule": "base",
+    "seed": 51002,
+    "threshold": 0.8,
+    "max_retained": 6,
+    "final_retained": 2,
+    "largest_prefix_mean_above_threshold": 3,
+    "recent_minus_oldest": 0.30835211277008057
+  },
+  {
+    "rule": "base",
+    "seed": 51003,
+    "threshold": 0.8,
+    "max_retained": 12,
+    "final_retained": 3,
+    "largest_prefix_mean_above_threshold": 3,
+    "recent_minus_oldest": 0.39662193856202066
+  },
+  {
+    "rule": "err2",
+    "seed": 51001,
+    "threshold": 0.8,
+    "max_retained": 28,
+    "final_retained": 9,
+    "largest_prefix_mean_above_threshold": 0,
+    "recent_minus_oldest": 0.3915855884552002
+  },
+  {
+    "rule": "err2",
+    "seed": 51002,
+    "threshold": 0.8,
+    "max_retained": 20,
+    "final_retained": 15,
+    "largest_prefix_mean_above_threshold": 0,
+    "recent_minus_oldest": 0.37994078919291496
+  },
+  {
+    "rule": "err2",
+    "seed": 51003,
+    "threshold": 0.8,
+    "max_retained": 20,
+    "final_retained": 12,
+    "largest_prefix_mean_above_threshold": 0,
+    "recent_minus_oldest": 0.449267297051847
+  }
+]

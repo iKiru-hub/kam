@@ -1,0 +1,25 @@
+{
+  "exact_source_match": true,
+  "tensors_checked": [
+    "panel_data.input_lap",
+    "panel_data.field.activity",
+    "panel_data.field.target_rows",
+    "panel_data.random.X",
+    "panel_data.random.decoded",
+    "panel_data.random.cosine_replay",
+    "panel_data.random.cosine_null_target_k",
+    "panel_data.random.cosine_null_output_counts",
+    "panel_data.encoder.X",
+    "panel_data.encoder.decoded",
+    "panel_data.encoder.cosine_replay",
+    "panel_data.encoder.cosine_null_target_k",
+    "panel_data.encoder.cosine_null_output_counts",
+    "panel_data.retention.valid",
+    "panel_data.retention.cosine_replay",
+    "panel_data.retention.cosine_ca1_IS"
+  ],
+  "retention_probes": 500500,
+  "frozen_pathways_verified": true,
+  "read_only_probes_verified": true,
+  "seconds": 63.170149583
+}

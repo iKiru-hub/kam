@@ -1,0 +1,322 @@
+[
+  {
+    "generation": 0,
+    "ca3_inputs_per_unit": 36,
+    "k_ca3": 1,
+    "beta_ca3": 56.12639410122,
+    "beta_ca1": 14.32766040117177,
+    "alpha": 0.11410746873234402
+  },
+  {
+    "generation": 1,
+    "ca3_inputs_per_unit": 11,
+    "k_ca3": 1,
+    "beta_ca3": 319.7286444681257,
+    "beta_ca1": 26.33460471375872,
+    "alpha": 0.14693872284883647
+  },
+  {
+    "generation": 2,
+    "ca3_inputs_per_unit": 5,
+    "k_ca3": 1,
+    "beta_ca3": 199.68884158197386,
+    "beta_ca1": 22.375575230179845,
+    "alpha": 0.3571280278071381
+  },
+  {
+    "generation": 3,
+    "ca3_inputs_per_unit": 5,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 15.303242792540669,
+    "alpha": 0.36361232296476614
+  },
+  {
+    "generation": 4,
+    "ca3_inputs_per_unit": 2,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 10.126382955228882,
+    "alpha": 0.39176281505381927
+  },
+  {
+    "generation": 5,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 3,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 42.259935315480995,
+    "alpha": 0.11485950234613472
+  },
+  {
+    "generation": 6,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 18.569948970129335,
+    "alpha": 0.3749629742499189
+  },
+  {
+    "generation": 7,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 43.131553823881326,
+    "alpha": 0.07661790776319197
+  },
+  {
+    "generation": 8,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 76.18589847462091,
+    "alpha": 0.03819137752544103
+  },
+  {
+    "generation": 9,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 81.12936894686081,
+    "alpha": 0.023412746552356863
+  },
+  {
+    "generation": 10,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 56.124869292207904,
+    "alpha": 0.14412482496219736
+  },
+  {
+    "generation": 11,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 4,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 149.55768491309342,
+    "alpha": 0.01769499443510129
+  },
+  {
+    "generation": 12,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 199.99999999999991,
+    "alpha": 0.009937285134822862
+  },
+  {
+    "generation": 13,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 65.02994657428945,
+    "alpha": 0.03870230590932985
+  },
+  {
+    "generation": 14,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 4,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 45.57275116860258,
+    "alpha": 0.0961499833580871
+  },
+  {
+    "generation": 15,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 73.36224782818262,
+    "alpha": 0.03289840969032749
+  },
+  {
+    "generation": 16,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 62.205503000636305,
+    "alpha": 0.06268312783266324
+  },
+  {
+    "generation": 17,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 82.92138032193162,
+    "alpha": 0.025242248215786824
+  },
+  {
+    "generation": 18,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 71.24014133864782,
+    "alpha": 0.03629639511842664
+  },
+  {
+    "generation": 19,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 45.75815841003894,
+    "alpha": 0.06296748445545279
+  },
+  {
+    "generation": 20,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 65.4410105298664,
+    "alpha": 0.031233181231142073
+  },
+  {
+    "generation": 21,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 63.18689524765937,
+    "alpha": 0.040655679382857274
+  },
+  {
+    "generation": 22,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 58.05936425361104,
+    "alpha": 0.04363925910372633
+  },
+  {
+    "generation": 23,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 61.991956604812344,
+    "alpha": 0.04106923574520149
+  },
+  {
+    "generation": 24,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 57.17345720914356,
+    "alpha": 0.04288532109540898
+  },
+  {
+    "generation": 25,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 73.32405117378715,
+    "alpha": 0.033620570766338995
+  },
+  {
+    "generation": 26,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 66.42833343834081,
+    "alpha": 0.03076626517280696
+  },
+  {
+    "generation": 27,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 59.60098373388483,
+    "alpha": 0.04836664875883869
+  },
+  {
+    "generation": 28,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 65.49556866051171,
+    "alpha": 0.03623642992404788
+  },
+  {
+    "generation": 29,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 57.244390738106034,
+    "alpha": 0.04621272762067172
+  },
+  {
+    "generation": 30,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 55.906148952329666,
+    "alpha": 0.04711226165000034
+  },
+  {
+    "generation": 31,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 58.70953061863544,
+    "alpha": 0.04894316948500489
+  },
+  {
+    "generation": 32,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 58.337178960791945,
+    "alpha": 0.044666465258912075
+  },
+  {
+    "generation": 33,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 59.607222019595184,
+    "alpha": 0.044125381914969265
+  },
+  {
+    "generation": 34,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 59.303376708798524,
+    "alpha": 0.04223914920755026
+  },
+  {
+    "generation": 35,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 62.75243905816314,
+    "alpha": 0.03995856402729156
+  },
+  {
+    "generation": 36,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 60.97395353105112,
+    "alpha": 0.04101037764953274
+  },
+  {
+    "generation": 37,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 57.83998991706857,
+    "alpha": 0.04383445985656816
+  },
+  {
+    "generation": 38,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 62.29476766353932,
+    "alpha": 0.04031648582370838
+  },
+  {
+    "generation": 39,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 59.80377045837014,
+    "alpha": 0.04305298017257539
+  }
+]

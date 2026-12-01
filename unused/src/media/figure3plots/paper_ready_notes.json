@@ -1,0 +1,14 @@
+{
+  "size_mm": [
+    180,
+    128
+  ],
+  "font": "DejaVu Sans",
+  "axis_label_pt": 7.5,
+  "tick_label_pt": 7,
+  "rules": "Instructive only (base)",
+  "panel_b": "Separate 500-neuron illustrative run, seed 51001; 20 probe laps/context; shared order sorted by context A.",
+  "panel_e": "Cross-context spatial stability versus cue modulation; 50 CA1 neurons from each of 20 instructive-model seeds (1000 points). Descriptive pooled distribution; neurons are nested within seeds, not independent replicates.",
+  "data": "Existing arrays, no new simulations. See figure3plots/provenance.json.",
+  "original_backup": "figure_3.before-paper-ready.svg"
+}

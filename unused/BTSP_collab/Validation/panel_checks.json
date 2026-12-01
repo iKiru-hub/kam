@@ -1,0 +1,31 @@
+{
+  "generated_panels": [
+    "1E",
+    "1F1",
+    "1F2",
+    "1G1",
+    "1G2",
+    "2B",
+    "2C",
+    "2D"
+  ],
+  "figure1_random_mean": 0.2027880847454071,
+  "figure1_first_example": 0.2646188735961914,
+  "figure1_nonzero_weights": [
+    7,
+    55,
+    89
+  ],
+  "first_example_cosine": 0.8958332538604736,
+  "encoder_replay_mean": 0.86639004945755,
+  "target_null_mean": 0.22166666388511658,
+  "output_null_mean": 0.2164682298898697,
+  "retention_probes": 500500,
+  "retention_alignment_range": [
+    0.0,
+    1.0
+  ],
+  "scatter_is_rasterized_as_in_notebook": true,
+  "scatter_export_dpi": 600,
+  "correlation_is_descriptive_only": 0.806299773896991
+}

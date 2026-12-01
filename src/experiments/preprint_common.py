@@ -37,6 +37,77 @@ REFERENCE_MTL_PARAMETERS = {
 PARAMETER_MODES = ("reference", "evolved")
 
 
+# Historical retention scale. A quality of zero denotes cosine 0.2.
+QUALITY_ZERO_COSINE = 0.2
+
+
+def recall_quality(cosine):
+    return (cosine - QUALITY_ZERO_COSINE) / (1 - QUALITY_ZERO_COSINE)
+
+
+def recall_cosine(quality):
+    return QUALITY_ZERO_COSINE + (1 - QUALITY_ZERO_COSINE) * quality
+
+
+def graded_model_settings():
+    """Fresh model defaults for track assays, including the archived evolved parameters."""
+    settings = {
+        "seeds": list(range(51001, 51021)),
+        "plasticity_rules": ["base", "err2"],
+        "dimension": 50,
+        "active": 5,
+        "autoencoder": {
+            "latent_dimension": 50,
+            "beta_latent": 3.912370204925537,
+            "beta_output": 25.333004221320152,
+            "epochs": 256,
+            "batch_size": 64,
+            "learning_rate": 0.001,
+        },
+        "memory_by_rule": {
+            "base": {
+                "ca3_dimension": 50,
+                "ca3_inputs_per_unit": 1,
+                "k_ca3": 1,
+                "k_ca1": 5,
+                "beta_ca3": 260.9558969497681,
+                "beta_ca1": 5.0,
+                "alpha": 0.00890362691879272,
+                "plasticity_rule": "base",
+            },
+            "err2": {
+                "ca3_dimension": 50,
+                "ca3_inputs_per_unit": 36,
+                "k_ca3": 4,
+                "k_ca1": 5,
+                "beta_ca3": 49.61400566101074,
+                "beta_ca1": 61.913451480865476,
+                "alpha": 0.027140734910964956,
+                "plasticity_rule": "err2",
+            },
+        },
+    }
+    settings["memory"] = settings["memory_by_rule"]["err2"].copy()
+    return settings
+
+
+def seed_value(root_seed: int, stream: int) -> int:
+    """Derive a deterministic substream seed from a replicate and stream index."""
+    return int(np.random.SeedSequence([root_seed, stream]).generate_state(1)[0])
+
+
+def context_schedule(laps: int, swap_every: int, swap: bool) -> list[list[int]]:
+    """Alternate the two cue identities in blocks under the exchange condition."""
+    return [[1, 0] if swap and (lap // swap_every) % 2 else [0, 1] for lap in range(laps)]
+
+
+def tuning_similarity(first: np.ndarray, second: np.ndarray) -> np.ndarray:
+    """Compute each cell's cosine after centring its tuning over track positions."""
+    first = first - first.mean(axis=0, keepdims=True)
+    second = second - second.mean(axis=0, keepdims=True)
+    return row_cosine(first.T, second.T)
+
+
 @contextmanager
 def legacy_numpy_seed(seed: int):
     """Temporarily seed legacy helpers that use NumPy's global RNG."""
@@ -99,6 +170,44 @@ def cue_track(
             lec_sigma=track["lec_sigma"],
         )
     return values.astype(np.float32)
+
+
+def pack_autoencoder(model: models.Autoencoder) -> dict:
+    """Turn a pretrained AE into a small process-safe dictionary."""
+
+    return {
+        "state": {
+            name: value.detach().cpu().numpy()
+            for name, value in model.state_dict().items()
+        },
+        "dim_ei": model._dim_ei,
+        "dim_ca1": model._dim_ca1,
+        "K_ca1": model._K_ca1,
+        "K_eo": model._K_eo,
+        "beta_ei": model._beta_ei,
+        "beta_eo": model._beta_eo,
+        "use_bias": model._use_bias,
+    }
+
+
+def unpack_autoencoder(bundle: dict) -> models.Autoencoder:
+    """Reconstruct the frozen AE inside a candidate-evaluation process."""
+
+    model = models.Autoencoder(
+        dim_ei=bundle["dim_ei"],
+        dim_ca1=bundle["dim_ca1"],
+        K_ca1=bundle["K_ca1"],
+        K_eo=bundle["K_eo"],
+        beta_ei=bundle["beta_ei"],
+        beta_eo=bundle["beta_eo"],
+        use_bias=bundle["use_bias"],
+    )
+    model.load_state_dict({
+        name: torch.as_tensor(value, dtype=torch.float32)
+        for name, value in bundle["state"].items()
+    })
+    model.eval()
+    return model
 
 
 def train_autoencoder(
@@ -233,8 +342,7 @@ def apply_reference_parameters(settings: dict) -> dict:
 def apply_evolved_parameters(settings: dict, root_dir: Path) -> dict:
     """Update preprint settings with the best available evolved parameters.
 
-    The figure scripts keep readable fallback defaults near the top of each
-    file.  When evolution artifacts are present, this helper replaces those
+    The shared model settings include the archived defaults.  When evolution artifacts are present, this helper replaces those
     defaults with the selected autoencoder and rule-specific MTL parameters.
     Missing files are ignored, which keeps quick exploratory copies runnable.
     """

@@ -1,0 +1,23 @@
+[
+  {
+    "before_object": 573,
+    "after_object": 276,
+    "image_stream_identical": true,
+    "before_bytes": 1064079,
+    "after_bytes": 1064079
+  },
+  {
+    "before_object": 574,
+    "after_object": 277,
+    "image_stream_identical": true,
+    "before_bytes": 23097,
+    "after_bytes": 23097
+  },
+  {
+    "before_object": 575,
+    "after_object": 278,
+    "image_stream_identical": true,
+    "before_bytes": 26831,
+    "after_bytes": 26831
+  }
+]

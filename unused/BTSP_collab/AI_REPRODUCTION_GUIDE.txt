@@ -1,0 +1,76 @@
+AI GUIDE: REPRODUCING THE FINAL FIGURE 1 AND FIGURE 2 PANELS
+Snapshot: 30 November 2026
+
+1. START HERE
+Manuscript/source/results.tex defines the final panel names, Results and captions.
+Manuscript/manuscript.pdf shows the intended assembled figures. Read README.txt.
+Work from this package root. Install the dependencies and replot:
+
+  python -m pip install -r Code/requirements.txt
+  python Code/reproduce_panels.py
+
+This writes eight panels as PNG, SVG and PDF to Reproduced_panels/, plus checks.json.
+Alternatively, run all cells in Code/Reproduce_Manuscript_Panels.ipynb; it displays
+the panels. No retraining is needed. Data/panel_data.pt contains the exact final
+plotted arrays, selected without rounding or subsampling. Existing Figures/ is
+the reference export and is not overwritten by the reproduction command.
+
+2. PANEL MAP (USE THESE FINAL LETTERS)
+Figure 1 A-D: mechanism/rule/architecture diagrams in Illustrator/Figue_1.ai.
+  Retain the existing editable artwork; these are not simulation plots.
+Figure 1 E: minimal binary spatial/sensory example, first saved track lap,
+  timestep 25. Code/reproduce_panels.py: export_input().
+Figure 1 F1/F2: cell 0 activity and incoming weights before/after two instructions.
+  Data keys field.activity and field.target_rows; Code/src/figure1_illustrator.py.
+Figure 1 G1/G2: first input/reconstruction and distribution for random IS.
+  Data key random; same exporter. Old labels g1/g2 became F1/F2; h1/h2 became G1/G2.
+Figure 2 A: encoder/instruction architecture in Illustrator/Figue_2.ai; retain it.
+Figure 2 B/C: first example and distribution with encoder-derived IS.
+  Data key encoder; Code/figure2_illustrator.py. Original notebook panels a/b.
+Figure 2 D: CA1-original-IS alignment versus reconstruction over later storage.
+  Data key retention; same exporter. Original notebook panel g. Plot all 500,500
+  valid pairs; colour = checkpoint index minus pattern index (0-999 later writes).
+
+3. KEEP THE SCIENTIFIC PROTOCOL FIXED
+Use the supplied refined autoencoder, frozen during all memory experiments.
+EC-in: 100 spatial + 160 sensory cells, 8 + 40 active. CA3: 260 cells/K48;
+CA1: 512 cells/K64. Biological activity is binary; ties use stable ordering.
+Decode with sigmoid >= 0.5, without output top-K. Score binary input/output cosine.
+Immediate replay uses 1,000 inputs in one sequence, one write per input, alpha=0.8,
+R=1, intact recall cues, no instruction during replay, and no resets between inputs.
+Random and encoder conditions share inputs, initial weights and decoder.
+For F1/F2, repeat the same lap 16 times; use the saved familiar background and
+restore only cell 0's original random weights. Instructions: lap 3/step 25 and
+lap 10/step 70. No other instructions; plot activity after each update.
+
+4. OPTIONAL: RERUN THE SIMULATIONS
+  python Code/recompute_panel_data.py
+  python Code/reproduce_panels.py --data Recomputed_data/panel_data.pt --out Recomputed_panels
+
+This starts from Data/experiment_start.pt and checks its trained parameters against
+Data/autoencoder.pt. It repeats all 500,500 retention probes and requires every
+saved panel tensor to match the reference exactly before writing output. It uses
+read-only probes at each current state instead of keeping 1,000 full state files;
+the write sequence and numerical results are unchanged. It does not retrain the
+autoencoder or regenerate the earlier familiarization run. Cross-platform floating
+point differences may require investigation; do not silently relax a failed check.
+Data/configs.json and provenance.json record original settings, keys and hashes.
+
+5. CHECK BEFORE ASSEMBLING
+Random replay mean: 0.202788; encoder replay mean: 0.866390; first encoder example:
+0.895833. Target-count null: 0.221667. Output-count nulls: random 0.206561,
+encoder 0.216468. F2 nonzero weights: 7, 55, 89. Retention: 500,500 pairs.
+Immediate CA1 matches its IS in both conditions; the grey distributions in 2C
+are random-output controls, not random-IS trials. The 2D points are dependent
+measurements from one sequence; its positive association is descriptive.
+
+6. ILLUSTRATOR AND OVERLEAF
+Keep the supplied diagrams and panel letters. Replace only the plotted panel
+artwork, using regenerated SVG/PDF and the exporter manifests' bounds in points
+(left, top, width, height; Illustrator's existing negative-y coordinates). For E,
+preserve the current artwork position and size. Inspect placement and typography.
+Figure 1 PNGs use 300 dpi; Figure 2 panel assets use 600 dpi for the dense cloud.
+Export assembled PDFs with raster images at 300 dpi and vector text/axes retained.
+Replace source/figures/figure_1.pdf and figure_2.pdf if figures change. Compile
+main.tex; retain the 95%-width images and next-page "ct'd" captions in results.tex.
+The current source has existing draft/build issues documented in README.txt.

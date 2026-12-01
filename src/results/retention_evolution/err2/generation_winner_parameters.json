@@ -1,0 +1,322 @@
+[
+  {
+    "generation": 0,
+    "ca3_inputs_per_unit": 4,
+    "k_ca3": 4,
+    "beta_ca3": 358.7162561271653,
+    "beta_ca1": 41.05805380281241,
+    "alpha": 0.025429422551848966
+  },
+  {
+    "generation": 1,
+    "ca3_inputs_per_unit": 22,
+    "k_ca3": 5,
+    "beta_ca3": 282.9252328663568,
+    "beta_ca1": 10.949994746799376,
+    "alpha": 0.14366210578142688
+  },
+  {
+    "generation": 2,
+    "ca3_inputs_per_unit": 2,
+    "k_ca3": 2,
+    "beta_ca3": 377.0951423556515,
+    "beta_ca1": 43.34486646220808,
+    "alpha": 0.04865446004403973
+  },
+  {
+    "generation": 3,
+    "ca3_inputs_per_unit": 3,
+    "k_ca3": 3,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 19.44865679436435,
+    "alpha": 0.15375236121265462
+  },
+  {
+    "generation": 4,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 54.75208302972904,
+    "alpha": 0.13765514228501363
+  },
+  {
+    "generation": 5,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 3,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 57.641416738716295,
+    "alpha": 0.09571608123233598
+  },
+  {
+    "generation": 6,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 3,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 50.354448885576026,
+    "alpha": 0.10095910047864823
+  },
+  {
+    "generation": 7,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 4,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 11.46846701889067,
+    "alpha": 0.8
+  },
+  {
+    "generation": 8,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 3,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 46.60437812295857,
+    "alpha": 0.16783527550954483
+  },
+  {
+    "generation": 9,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 23.423942360478417,
+    "alpha": 0.4368552714101765
+  },
+  {
+    "generation": 10,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 3,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.213379200482601,
+    "alpha": 0.8
+  },
+  {
+    "generation": 11,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 11.427791074259941,
+    "alpha": 0.8
+  },
+  {
+    "generation": 12,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 14.008540204770757,
+    "alpha": 0.8
+  },
+  {
+    "generation": 13,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.132449561693786,
+    "alpha": 0.8
+  },
+  {
+    "generation": 14,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 11.247025959382528,
+    "alpha": 0.8
+  },
+  {
+    "generation": 15,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.850468017171826,
+    "alpha": 0.8
+  },
+  {
+    "generation": 16,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.573852903466605,
+    "alpha": 0.8
+  },
+  {
+    "generation": 17,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 11.9581131433834,
+    "alpha": 0.8
+  },
+  {
+    "generation": 18,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 3,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 11.129230720453071,
+    "alpha": 0.8
+  },
+  {
+    "generation": 19,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 4,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 11.93578361590206,
+    "alpha": 0.8
+  },
+  {
+    "generation": 20,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 11.472194212636257,
+    "alpha": 0.8
+  },
+  {
+    "generation": 21,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 3,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.289046800344126,
+    "alpha": 0.8
+  },
+  {
+    "generation": 22,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.046616693730773,
+    "alpha": 0.8
+  },
+  {
+    "generation": 23,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.199934672105288,
+    "alpha": 0.8
+  },
+  {
+    "generation": 24,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.063144322378331,
+    "alpha": 0.8
+  },
+  {
+    "generation": 25,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.170015084910164,
+    "alpha": 0.8
+  },
+  {
+    "generation": 26,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.10892418055601,
+    "alpha": 0.8
+  },
+  {
+    "generation": 27,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.107716470978819,
+    "alpha": 0.8
+  },
+  {
+    "generation": 28,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.165824282349654,
+    "alpha": 0.8
+  },
+  {
+    "generation": 29,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.263918689365482,
+    "alpha": 0.8
+  },
+  {
+    "generation": 30,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.241640198146168,
+    "alpha": 0.8
+  },
+  {
+    "generation": 31,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.152599854052655,
+    "alpha": 0.8
+  },
+  {
+    "generation": 32,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.278777880275056,
+    "alpha": 0.8
+  },
+  {
+    "generation": 33,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.115361684169288,
+    "alpha": 0.8
+  },
+  {
+    "generation": 34,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.212712191022302,
+    "alpha": 0.8
+  },
+  {
+    "generation": 35,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.163355216537301,
+    "alpha": 0.8
+  },
+  {
+    "generation": 36,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.184804201115268,
+    "alpha": 0.8
+  },
+  {
+    "generation": 37,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.18839924223466,
+    "alpha": 0.8
+  },
+  {
+    "generation": 38,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 1,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.15675648145183,
+    "alpha": 0.8
+  },
+  {
+    "generation": 39,
+    "ca3_inputs_per_unit": 1,
+    "k_ca3": 2,
+    "beta_ca3": 399.9999999999999,
+    "beta_ca1": 12.140981205742445,
+    "alpha": 0.8
+  }
+]

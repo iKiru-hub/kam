@@ -1,347 +1,67 @@
 \section{Results}
+\subsection{Random instructive signals support BTSP storage but impair downstream decodability}
+We first asked whether inducing a CA1 field and recovering its underlying population pattern suffice for downstream reconstruction. Dendritic plateaus can induce and reshape CA1 place fields through behavioural timescale synaptic plasticity (BTSP) \citep{bittner2017,milstein2021}. We approximate a plateau by an instructive signal (IS) that gates changes to a cell's incoming synapses (Fig.~\ref{fig:figure_1}A--C). At an imposed write, active CA3 inputs drive selected weights towards one and inactive inputs drive them towards zero. With learning rate $\alpha=0.8$ and unit salience, a selected cell retains 20\% of its previous weight vector and adds 80\% of the current CA3 pattern (Eq.~\ref{eq:btsp}).
 
-\subsection{A minimal retrieval-key and instructed-CA1 architecture}
+We embed this rule in an entorhinal--hippocampal network comprising an input entorhinal layer (EC-in), a fixed projection to CA3, plastic CA3-to-CA1 connections, and a fixed CA1-to-EC-out decoder (Fig. \ref{fig:figure_1}D). EC-in combines spatially structured activity with sensory binary patterns (Fig. \ref{fig:figure_1}E). The input contains 100 spatial and 160 sensory neurons, with 8 and 40 active neurons, respectively. CA3 and CA1 use sparse binary population codes with 48 of 260 and 64 of 512 neurons active. The pretrained decoder is held fixed throughout the memory experiments, representing a downstream readout that changes more slowly than BTSP. We quantify decodability by the cosine similarity between the encoded EC-in pattern and the reconstructed binary EC-out pattern, obtained by thresholding decoder output at 0.5.
 
-The model contains four functional components (Fig.~\ref{fig:model}A).
-Entorhinal input, denoted $x_{\mathrm{EC}}$, projects through a fixed sparse
-map to a CA3-like population that provides a retrieval key. A separately
-pretrained EC--CA1 encoder transforms the same input into an instructed CA1
-state (IS). Plastic CA3--CA1 weights associate the retrieval key with the IS,
-whereas the corresponding pretrained CA1--EC decoder remains fixed. During
-recall, the EC input regenerates a key, the learned association reconstructs a
-CA1 state, and the decoder maps that state back to EC output. This architecture
-separates the selection of associative content from its expression in a
-pre-existing output basis.
+We first illustrate instructed receptive-field formation and relocation in one CA1 neuron (Fig. \ref{fig:figure_1}F1). The same spatial and sensory inputs are repeated over 16 laps of a 100-step circular track. Against a familiar competing population, the example neuron's incoming weights are restored to their original random values, leaving it silent at baseline. An imposed instruction on lap 3 at step 25 produces a field near that location, which persists during subsequent laps without instruction. A second instruction on lap 10 at step 70 relocates the field. The corresponding incoming weights show both the newly imprinted CA3 pattern and weaker residual connections from earlier states (Fig. \ref{fig:figure_1}F2). These panels demonstrate targeted field formation under mixed spatial--sensory input; the CA3 neuron ordering in F2 is not a spatial coordinate.
 
-We first evaluated two plasticity rules under matched inputs and a shared
-reference parameter configuration (Fig.~\ref{fig:model}B). The instructive-driven
-rule writes an outer-product association between the instructed CA1 state and
-the CA3-like key without considering the current recalled state. The bounded
-error-driven rule instead potentiates CA3--CA1 synapses for underexpressed CA1
-components and depresses them for overexpressed components. Repeated
-presentations therefore rewrite the instructed association under the
-instructive-driven rule but correct a residual under the error-driven rule.
-Both are abstract models of rapid instructed plasticity; neither implements
-the temporal eligibility trace or dendritic plateau dynamics of biological
-BTSP.
+We next tested whether accurate storage of an arbitrary CA1 instruction is sufficient for downstream reconstruction. Starting from the original random CA3-to-CA1 weights, we present 1,000 independently sampled inputs sequentially. Each input receives one BTSP write with an independent random instruction activating 64 of 512 CA1 neurons. Immediately after each write, the identical input is presented again without instruction or plasticity, before the next input is stored. Memories accumulate in the same network without resets, while the decoder remains fixed. Figure \ref{fig:figure_1}G1 shows the first sampled input and its immediate reconstruction, selected before examining reconstruction quality.
 
-Track inputs combined a MEC-like spatial component with a LEC-like cue
-component (Fig.~\ref{fig:model}D). Two cue identities occurred at fixed
-positions and could exchange locations across blocks. For degradation tests,
-the model first stored intact laps; plasticity was then frozen while a fixed
-fraction of either the MEC-like or LEC-like input units was set to zero
-(Fig.~\ref{fig:model}E).
-
-
-\begin{figure}[!htbp]
+% Give the 95%-width artwork a dedicated page with enough vertical space.
+\newgeometry{top=1cm,bottom=1.2cm,right=2cm,left=2cm}
+\begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth]{figure_1.png}
-    \caption{\textbf{Model architecture and simulation protocol.}
-    \textbf{(A)} EC input produces a fixed sparse CA3-like retrieval key
-    $x_{\mathrm{CA3}}$ and, through a pretrained encoder, an instructed CA1
-    state $x_{\mathrm{IS}}$. Plastic CA3--CA1 weights store their association;
-    a fixed pretrained CA1--EC decoder reads out recall. \textbf{(B)}
-    Instructive-driven and bounded error-driven update rules.
-    \textbf{(C)} Conceptual reconstruction-error trajectories over first and
-    repeated presentations; colors denote pattern identity. This panel is a
-    schematic rather than a measured result. \textbf{(D)} Circular-track input
-    composed of MEC-like spatial activity and LEC-like cue activity.
-    \textbf{(E)} Selective degradation protocol. Intact laps are stored before
-    plasticity is frozen; a fraction of MEC-like or LEC-like units is then
-    zeroed using a mask held fixed within a probe lap and resampled across
-    probes.}
-    \label{fig:model}
+    \includegraphics[width=0.95\linewidth]{../../figures/figure1plots/figure_1.pdf}
+    \caption[BTSP forms receptive fields, but random instructions do not preserve decodability through a fixed decoder.]{\textbf{BTSP forms receptive fields, but random instructions do not preserve decodability through a fixed decoder.} \textit{(Caption on next page.)}}
+    \label{fig:figure_1}
 \end{figure}
-
-\subsection{Readout compatibility constrains rapid associative storage}
-
-We first isolated the relationship between an instructed CA1 code and its fixed output decoder (Fig.~\ref{fig:compatibility}A).
-Twenty independently initialized autoencoders were pretrained on structured MEC+LEC patterns and then frozen.
-Pattern order was shuffled, so this assay retained the marginal spatial--cue structure without presenting a traversed track sequence.
-For each initialization, 28 held-out patterns were stored once under five paired conditions.
-In the aligned condition, the IS remained in the coordinates learned by the decoder.
-In the fixed-permutation condition, the same non-identity permutation was applied to every IS while the decoder was left unchanged.
-In the matched-decoder condition, the corresponding decoder columns were permuted together with the IS.
-Random-content and no-plasticity conditions controlled for storing an incorrect association and for leaving the memory unwritten, respectively.
-
-Under the instructive-driven rule, aligned instructions produced a mean output--target
-cosine of 0.880 (95\% confidence interval [CI], 0.870--0.891), whereas a fixed
-coordinate permutation reduced it to 0.247 (0.207--0.286). The paired
-aligned-minus-permuted difference was 0.634 (0.592--0.676). The same coordinate
-dependence appeared under the error-driven rule: aligned and permuted means
-were 0.872 (0.858--0.887) and 0.178 (0.147--0.209), respectively, giving a
-paired difference of 0.694 (0.658--0.731). Permuting the decoder together with
-the IS restored the aligned mean exactly for each rule. Random-content recall
-remained lower (0.355 for the instructive-driven rule and 0.315 for the
-error-driven rule), as did the shared
-no-plasticity control (0.114). The matched-decoder restoration is an algebraic
-coordinate control: the permutation preserves the IS values but changes their
-meaning to the unchanged decoder. Reconstruction therefore depends on
-compatibility between the instructed CA1 coordinates and the fixed output
-basis, not on information content alone. Under this reference configuration,
-the two rules reached similar aligned one-shot recall despite using different
-update signals: the instructive-driven rule performs a target-gated associative update,
-whereas the error-driven rule makes a bounded residual correction.
-
-\subsection{Cue exchanges induce reproducible CA1 reconfiguration}
-
-We next exposed the model to 40 track laps in which two cue identities exchanged
-positions every 10 laps (Fig.~\ref{fig:compatibility}B). A paired no-swap
-control used the same root seeds, pretrained encoder and decoder, MEC-like
-trajectories, lap count, plasticity parameters, and exact EC--CA3 projection,
-but retained the initial cue assignment throughout.
-After every training lap, plasticity was paused and the model was probed in the
-context scheduled for that lap.
-
-For the instructive-driven rule, mean unit-wise tuning similarity between consecutive probes
-fell to 0.365 at cue exchanges (95\% CI, 0.348--0.382), compared with 0.845 at
-the same lap boundaries in the no-swap control (0.832--0.857). The paired
-swap-minus-control difference was $-0.479$ ($-0.498$ to $-0.461$). Under the
-error-driven rule, exchange-boundary similarity was 0.451 (0.436--0.466),
-compared with 0.827 in the matched control (0.817--0.838), for a paired
-difference of $-0.376$ ($-0.396$ to $-0.356$). At non-exchange transitions in
-the alternating schedule, similarity remained high for both the instructive-driven
-rule (0.833, 0.823--0.843) and the error-driven rule (0.821, 0.814--0.828).
-The abrupt tuning changes were
-therefore associated with the altered cue sequence rather than with continued
-learning alone.
-
-In a separate realization of the same protocol, we aligned the three exchange events to their first post-exchange lap
-(Fig.~\ref{fig:compatibility}E). Under the instructive-driven rule,
-consecutive-lap similarity at the exchange was 0.375 (95\% CI,
-0.351--0.398), versus 0.851 (0.839--0.863) at matched no-swap boundaries; the
-paired difference was $-0.477$ ($-0.499$ to $-0.454$). Under the error-driven
-rule, the corresponding values were 0.462 (0.443--0.480) and 0.833
-(0.822--0.845), with a paired difference of $-0.372$ ($-0.391$ to $-0.352$).
-By the following lap, similarity recovered to 0.769 (0.756--0.783) and 0.819
-(0.806--0.832), respectively. Thus the response was concentrated at the cue
-exchange rather than developing as nonspecific drift over the subsequent
-block.
-
-Because the probe context also changes at an exchange, this discontinuity
-does not by itself distinguish synaptic updating from the immediate response
-to a different retrieval cue.
-
-The lap-by-lap population representational-similarity matrix provided a
-complementary view (Fig.~\ref{fig:compatibility}F). Within-block maps remained
-similar, exchanges separated the sequence into distinct blocks, and
-nonadjacent blocks carrying the same cue assignment resembled one another.
-The model therefore alternated between cue-dependent population states rather
-than accumulating a wholly novel map after every block. Retrospective
-comparison with the final map of each new block further showed that the first
-post-exchange representation was already closer to the eventual adapted map
-than to the pre-exchange map, followed by smaller within-block changes
-(Supplementary Fig.~\ref{fig:remapping-dynamics}A,B). Endpoint similarities
-were broadly distributed across CA1 units, demonstrating that the population
-effect was not produced by a single uniform response class
-(Supplementary Fig.~\ref{fig:remapping-dynamics}C,D).
-
-After learning, plasticity was frozen and both cue arrangements were probed.
-The representative error-driven population contained spatially stable fields,
-amplitude-modulated responses, and fields whose preferred position changed
-with cue identity (Fig.~\ref{fig:compatibility}C). Across seeds, mean
-unit-wise, mean-centered spatial stability was 0.330 (95\% CI, 0.297--0.363)
-under the instructive-driven rule and 0.464 (0.441--0.486) under the
-error-driven rule. Mean absolute cue modulation
-was 0.132 (0.130--0.135) and 0.124 (0.120--0.128), respectively. In both rules,
-the unit-level distributions were continuous rather than separated into
-discrete response classes (Fig.~\ref{fig:compatibility}D), and strong cue
-modulation was concentrated among units with low or negative cross-context
-stability. These distributions are descriptive: units nested within a seed
-were not treated as independent replicates, and the analysis is not a formal
-classification of rate versus global remapping. Operationally, changing the
-cue arrangement changed both the EC-derived instruction and the CA3-like key,
-producing a mixture of stable and context-dependent recalled CA1 activity.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=0.98\textwidth]{figure_2.pdf}
-    \caption{\textbf{Readout compatibility and cue-dependent CA1
-    reconfiguration.} \textbf{(A)} Output--target cosine for shuffled MEC+LEC
-    samples in aligned,
-    fixed-permutation, matched-decoder, random-content, and no-plasticity
-    conditions for the instructive-driven rule (left) and error-driven rule
-    (right). Grey points are
-    seed means across 28 stored memories; black points and error bars show mean
-    $\pm$ SEM across 20 seeds. \textbf{(B)} Mean unit-wise tuning similarity
-    between consecutive scheduled-context probes for the instructive-driven
-    rule (left) and error-driven rule (right). Purple denotes the cue-exchange
-    schedule and grey the matched
-    no-swap control; vertical dashed lines mark exchanges. Curves show mean
-    $\pm$ SEM across 20 paired seeds. \textbf{(C)} Recalled CA1 activity on the
-    same track under cue contexts A (left) and B (right) for the representative
-    error-driven seed. Units have the same order and are sorted by preferred position
-    across contexts; color limits are shared. \textbf{(D)} Unit-level
-    relationship between mean-centered spatial stability and cue modulation
-    for the instructive-driven rule (left) and error-driven rule (right),
-    pooling 50 units from each of 20 seeds
-    (1,000 points per rule). The vertical line marks zero stability. Panels C
-    and D illustrate heterogeneous stable and cue-dependent responses but do
-    not formally classify remapping type; confidence intervals in the text use
-    seed-level summaries. \textbf{(E)} Event-aligned consecutive-lap tuning
-    similarity for the instructive-driven rule (left) and error-driven rule
-    (right) in the cue-exchange schedule and exact-wiring no-swap control. Lap
-    zero is the first post-exchange lap;
-    values were averaged across three exchanges within each seed and curves
-    show mean $\pm$ SEM across 20 seeds. \textbf{(F)} Error-driven
-    lap-by-lap population-map similarity, averaged across 20 seeds. Before
-    comparison, each unit was mean-centered over track position and the full
-    position-by-unit map was vectorized. Dashed lines mark cue-exchange
-    boundaries. Panels B and E used identical EC--CA3 projections in the
-    exchange and no-swap schedules for each rule; panel F shows the
-    error-driven exchange schedule.}
-    \label{fig:compatibility}
+\restoregeometry
+\begin{figure}[t]
+    \ContinuedFloat
+    \captionsetup{labelformat=continued,list=off}
+    \caption[]{\textbf{A}, Instructive signals gate plasticity at incoming CA3-to-CA1 synapses. \textbf{B}, Simplified synaptic fixed points within and outside the BTSP window. \textbf{C}, Gated weight update; at $\alpha=0.8$ and unit salience, each instruction retains 20\% of the previous weights. \textbf{D}, EC-in--CA3--CA1--EC-out architecture with a fixed downstream decoder. \textbf{E}, Spatial and sensory components of EC-in. \textbf{F1}, Binary activity of one CA1 neuron across 16 identical laps; instructions at lap 3/step 25 and lap 10/step 70 induce and relocate its receptive field. Other neurons retain a familiar competitive background. \textbf{F2}, The same neuron's actual incoming weights before induction and after each instruction, including residual older weights; the horizontal axis indexes CA3 neurons. \textbf{G1}, First prespecified input and immediate EC-out reconstruction after one random-instruction write. \textbf{G2}, Reconstruction similarity for 1,000 sequential input/write/immediate-replay trials, compared with random outputs matched to target activity counts or to decoded activity counts. The assigned CA1 instruction is retrieved exactly in every trial, despite reconstruction remaining near the output-count-matched null.}
 \end{figure}
+CA1 reproduces the assigned random instruction exactly in all 1,000 immediate replays, yet the original input is poorly reconstructed in EC-out. Mean input--output cosine similarity is 0.203 (Fig. \ref{fig:figure_1}G2), compared with 0.222 for independent random outputs with the target activity counts and 0.207 for a null matched to each decoded output's spatial and sensory activity counts. The latter comparison accounts for the decoder's output sparsity differing from that of the targets. Thus, successful retrieval of an instructed CA1 pattern does not ensure that the fixed decoder can recover the input that elicited it. Random instructions are independent of the encoded content and need not follow the coding scheme learned by the decoder. This motivates using content-aware instructions to specify CA1 representations that the downstream readout can interpret.
 
-\subsection{Selective EC degradation dissociates cue and spatial readout}
+\subsection{An encoder-derived instruction makes immediate replay readable}
+We repeated the same 1,000 writes from the same initial weights, changing only which 64 CA1 neurons received the instruction. A pretrained encoder selected these neurons from the input, using the code learned jointly with the fixed decoder (Fig.~\ref{fig:figure_2}A). On replay the CA3 pathway had to recover this state without assistance from the encoder.
 
-We then asked whether the stored association remained usable when one EC input
-modality was selectively corrupted (Fig.~\ref{fig:degradation}). Each model
-stored 20 intact laps with a fixed cue arrangement. Plasticity was frozen, and
-independent masks requested removal of 0, 25, 50, 75, 90, or 100\% of eligible
-units. Because each modality contained 25 units, the implemented fractions
-were 0, 24, 48, 76, 88, and 100\%, respectively. Each fraction used 12 masks
-per seed and 20 paired root seeds; the numerical summary below focuses on
-22-of-25 (88\%) partial degradation. The principal control
-replaced the normal sparse EC--CA3 map with a dense common map in which every
-CA3-like unit received the same average EC input. This manipulation removes
-item-specific key structure and is therefore a degenerate-key, not a
-sparsity-matched, control.
+The first input yielded a reconstruction cosine of 0.896 (Fig.~\ref{fig:figure_2}B). Across the sequence, mean cosine rose from 0.203 under random instruction to 0.866 under encoder instruction (SD 0.033 across inputs). Both random-output baselines remained low (Fig.~\ref{fig:figure_2}C). CA1 recovered its instruction exactly in every immediate replay under both conditions. Decoding the encoder instruction directly therefore gave the same output as decoding the retrieved state. All remaining immediate reconstruction error was already present in the pretrained pathway.
 
-Under LEC-like degradation, cue identity accuracy for the normal key declined
-from 1.000 to 0.871 at 88\% dropout under the instructive-driven rule (95\% CI
-at 88\%, 0.803--0.938) and from 1.000 to 0.829 under the error-driven
-rule (0.766--0.893;
-Fig.~\ref{fig:degradation}A). The corresponding 88\%-dropout changes were
-$-0.129$ ($-0.197$ to $-0.062$) and $-0.171$ ($-0.234$ to $-0.107$).
-MEC output--target cosine remained near its instructive-driven baseline (0.736 at
-baseline and 0.723 at 88\% dropout; change $-0.013$, $-0.029$ to
-$0.003$), whereas it declined from 0.904 to 0.780 under the error-driven rule
-(change $-0.125$,
-$-0.136$ to $-0.113$; Fig.~\ref{fig:degradation}B). Thus spatial output
-remained substantially readable under LEC-like corruption, although it was not
-strictly invariant under the error-driven rule.
+Further writes could alter the response to an unchanged input. After each write we probed every previously stored input, including the newest one, and compared its recalled CA1 state with its original instruction. Across 500,500 pattern--checkpoint pairs, closer alignment with the original CA1 instruction accompanied better input reconstruction (Pearson $r=0.806$, Fig.~\ref{fig:figure_2}D). Both measures decline with memory age. At 10, 50 and 100 subsequent writes, mean reconstruction cosine was 0.518, 0.267 and 0.253, respectively. Within these same age groups, the correlations between CA1 alignment and reconstruction were 0.660, 0.506 and 0.503. Thus their pooled association includes a common age trend, but the association also occurs among memories of equal age in this sequence. In a complementary control, consistently permuting the encoder coordinates preserved the information in each instruction but reduced its decodability until the decoder columns were permuted to match (Appendix~\ref{app:permutation}).
 
-MEC-like degradation produced the complementary loss of position information.
-Nearest-position accuracy declined from 0.163 to 0.070 under the
-instructive-driven rule (88\%-dropout
-change $-0.093$, 95\% CI $-0.106$ to $-0.079$) and from 0.666 to 0.069 under
-the error-driven rule (change $-0.597$, $-0.636$ to $-0.557$; chance $=0.02$;
-Fig.~\ref{fig:degradation}C). Cue identity remained 1.000 for every seed and
-degradation level under both rules (Fig.~\ref{fig:degradation}D). The low
-baseline position accuracy under the instructive-driven rule is itself
-informative: repeated
-error-driven correction yielded a substantially more discriminable spatial
-readout before degradation, whereas the instructive-driven rule did not. The two rules
-should therefore not be interpreted as starting from equivalent clean spatial
-performance.
-
-The dense common-key control remained at chance for cue identity (0.5) and
-position (0.02) even without degradation, and produced low spatial-output
-cosine. Its failure establishes that a non-specific common key cannot support
-the associations, but does not isolate sparsity from key discriminability.
-Together, the normal-key results demonstrate degraded-cue robustness and
-pathway-selective failure within this architecture. They do not establish
-recurrent pattern completion: the CA3-like layer has no attractor dynamics, and
-recall deteriorates once the feedforward retrieval key loses discriminability.
-Supplementary Fig.~\ref{fig:rule-comparison} collects four seed-paired contrasts
-that summarize how the rule choice changes these effects.
-
-\begin{figure}[!htbp]
+\clearpage
+\begin{figure}[p]
     \centering
-    \includegraphics[width=\textwidth]{figure_3.pdf}
-    \caption{\textbf{Selective EC degradation during frozen recall.}
-    Each pair of plots shows the instructive-driven rule on the left and
-    the error-driven rule on the right, under the shared reference configuration.
-    \textbf{(A)} Cue-identity accuracy during LEC-only degradation.
-    \textbf{(B)} MEC output--target cosine during LEC-only degradation.
-    \textbf{(C)} Nearest-position accuracy during MEC-only degradation.
-    \textbf{(D)} Cue-identity accuracy during MEC-only degradation.
-    Curves show mean $\pm$ SEM across 20 seeds after averaging 12 masks
-    within each seed. Abscissae show requested fractions; whole-unit rounding
-    gave effective fractions of 0, 24, 48, 76, 88, and 100\%.
-    Blue denotes the normal sparse key map; green denotes the dense
-    common-key control, which eliminates item-specific key structure and is
-    not sparsity matched. Dotted lines denote chance accuracy where applicable.
-    Plasticity was disabled during every probe.}
-    \label{fig:degradation}
-\end{figure}
-
-\subsection{Parameter optimization identifies rule-specific operating regimes and
-load-dependent trade-offs}
-
-The matched reference configuration above isolates consequences of changing
-the update equation, but it need not be favorable to both rules. We therefore
-performed separate covariance matrix adaptation evolution strategy (CMA-ES)
-searches for the instructive-driven and error-driven rules on three fixed
-development seeds. Within each generated MEC+LEC lap, storage samples were
-shuffled before learning, preserving the input distribution while removing
-adjacent track states. The objective equally weighted clean recall, recall after
-21-of-25 (84\%) MEC-like degradation, and recall after 21-of-25 (84\%)
-LEC-like degradation (nominal requested fraction, 85\%); these
-development evaluations were not treated as experimental replicates. To keep
-the representational basis common across the principal and optimization-informed
-analyses, these searches fixed $K_{\mathrm{CA1}}=5$ and both autoencoder gains
-at 25. The independently selected medial-temporal-lobe (MTL) model
-configurations used fan-in 36,
-$K_{\mathrm{CA3}}=6$, $\beta_{\mathrm{CA3}}=286.747$,
-$\beta_{\mathrm{CA1}}=9.160$, and $\alpha=0.03366$ for the
-instructive-driven rule, versus fan-in 9, $K_{\mathrm{CA3}}=5$,
-$\beta_{\mathrm{CA3}}=54.400$, $\beta_{\mathrm{CA1}}=26.928$, and
-$\alpha=0.08197$ for the error-driven rule. Their development-set composite
-scores were 0.714 and 0.818, respectively. Because both parameter vectors were selected on the same
-three seeds used to define the objective, these values describe optimization
-outcomes rather than unbiased estimates of generalization.
-
-A one-parameter-at-a-time analysis evaluated multipliers from 0.1 to 9 around
-each selected vector while fixing all other parameters
-(Fig.~\ref{fig:optimization}A). Ten independent evaluation seeds, disjoint from
-the search seeds, supplied paired score differences and their across-seed
-standard deviations. The composite score changed smoothly near most selected
-values but was not uniformly insensitive. The largest mean decreases were
-produced by applying the largest $K_{\mathrm{CA3}}$ multiplier to instructive-driven
-plasticity ($-0.231$) and reducing $\beta_{\mathrm{CA3}}$ tenfold for
-error-driven plasticity ($-0.477$). The requested ninefold increase in
-$K_{\mathrm{CA3}}$ was clipped from 54 to the allowed maximum of 49.
-Small positive mean differences at a few
-tested points were at most 0.002 and were small relative to their across-seed
-variation. The analysis therefore supports a local
-operating region while revealing important parameter asymmetries; it is not a
-global robustness guarantee.
-
-We next tested the selected configurations on 10 held-out seeds while
-increasing associative load from 1 to all 90 non-repeating ordered pairs drawn
-from 10 cue identities (Fig.~\ref{fig:optimization}B). Every pair was presented
-three times, and exact two-cue recall was measured from clean probes and after
-12-of-25 (48\%) LEC-unit dropout. Instructive-driven clean recall declined from
-$1.000\pm0.000$ at one pair to $0.210\pm0.043$ at 10 pairs and
-$0.138\pm0.016$ at 90 pairs (mean $\pm$ SEM); corresponding degraded recall
-was $1.000\pm0.000$, $0.035\pm0.012$, and $0.051\pm0.006$. Error-driven clean
-recall was $1.000\pm0.000$, $0.390\pm0.046$, and $0.151\pm0.022$ at the same
-loads, with degraded values of $0.775\pm0.095$, $0.098\pm0.024$, and
-$0.046\pm0.003$. Thus both selected regimes exhibited interference as load
-increased, with an error-driven advantage at intermediate clean load but
-convergence toward low exact-pair recall at the largest load. These curves are
-empirical load profiles for this cue vocabulary, training schedule, and model
-size rather than universal capacity estimates.
-
-\begin{figure}[!htbp]
-    \centering
-    \includegraphics[width=\textwidth]{figure_4.pdf}
-    \caption{\textbf{Parameter sensitivity and cue-pair load in separately
-    optimized operating regimes.} \textbf{(A)} Change in the composite recall
-    score when one parameter is multiplied by the indicated factor and the
-    others remain fixed at that rule's selected values. Integer parameters
-    were rounded and model-valid bounds enforced. Each cell reports the
-    paired mean score change and its across-seed standard deviation over
-    10 evaluation seeds. \textbf{(B)} Exact ordered-pair recall as load
-    increases from 1 to 90 pairs. Blue denotes the instructive-driven rule
-    and red the error-driven rule. Open solid curves use intact inputs;
-    filled dashed curves use 12-of-25 (48\%) LEC dropout. Points show mean
-    $\pm$ SEM across 10 held-out seeds; the dotted line marks nominal chance
-    ($1/100$). Both panels use rule-specific parameter vectors and therefore
-    compare operating regimes, not update equations alone.}
-    \label{fig:optimization}
+    \includegraphics[trim=0 195bp 0 15bp,clip,width=0.95\linewidth]{../../figures/figure2plots/figure_2.pdf}
+    \caption{\textbf{Encoder-derived instructions support immediate reconstruction and track later recall.} \textbf{A}, An EC-in-to-CA1 encoder supplies a content-aware instructive signal (IS) that gates BTSP at CA3-to-CA1 synapses. The encoder and CA1-to-EC-out decoder are pretrained and held fixed during storage and recall; the EC-in-to-CA3 projection is also fixed. Recall proceeds through CA3 and CA1 without instruction or plasticity. \textbf{B}, First prespecified input and immediate EC-out reconstruction after one encoder-instructed BTSP write; input--output cosine similarity is 0.896. Green and orange indicate spatial and sensory neurons, respectively. \textbf{C}, Immediate reconstruction for 1,000 sequential write-and-replay trials with $\alpha=0.8$ and unit salience at each write. Encoder-derived instructions activate 64 of 512 CA1 neurons. The purple distribution has mean cosine similarity 0.866; random outputs matched to target activity counts or decoded output activity counts have means 0.222 and 0.216, respectively. These grey controls are random-output baselines, not the random-instruction experiment in Figure \ref{fig:figure_1}G2. \textbf{D}, Reconstruction versus alignment between recalled CA1 activity and the original encoding instruction across all stored-pattern probes at each of 1,000 successive storage checkpoints. Each point represents one pattern--checkpoint pair (500,500 pairs from one storage sequence); colour indicates the number of subsequent writes since that pattern was stored. Immediate replay has alignment 1, whereas later recall spans a range of alignments, with higher alignment associated with better reconstruction. In B--D, reconstruction is the cosine similarity between the original binary EC-in target and EC-out thresholded at 0.5, without output top-K selection; all retrieval cues are intact.}
+    \label{fig:figure_2}
 \end{figure}
 
 \FloatBarrier
+\subsection{Cue exchange changes CA1 tuning on a familiar track}
+A readable CA1 code can still change with context. To determine which aspects of a spatial response survive a change in cue identity, we used a circular track with two cue locations and exchanged the cues every ten laps (Fig.~\ref{fig:track}A). This assay uses a graded CA1 population. Separate input channels represent medial entorhinal cortex (MEC)-like spatial activity and lateral entorhinal cortex (LEC)-like sensory cues. The instruction-driven rule associates the current CA3 key with the encoder state at each position. In frozen probes of the two contexts, some neurons retain a peak near the same position while others shift or change response amplitude. The shared neuron order in Figure~\ref{fig:track}B makes these changes visible in a single population.
+
+Across 20 paired seeds, consecutive-lap tuning similarity averaged 0.365 at the three exchanges and 0.845 at the corresponding boundaries in a fixed-cue control (Fig.~\ref{fig:track}C). The mean paired difference was $-0.479$ (95\% CI $[-0.498,-0.461]$). In a second realization aligned to the exchanges, similarity fell to 0.375 on the first lap with the new cues and recovered to 0.769 on the next lap (Fig.~\ref{fig:track}D). This recovery measures agreement between successive maps under the new assignment. Because the retrieval cue itself changes at each exchange, the boundary discontinuity combines the response to a different input with any changes due to intervening learning.
+
+Final frozen probes showed a broad range of cross-context spatial similarities. Cells with more similar spatial profiles tended to show smaller changes in activity (Fig.~\ref{fig:track}E). Across the 50 cells in each network, we correlated spatial similarity with mean absolute cue modulation. The median Pearson correlation across 20 seeds was $-0.69$ (interquartile range $-0.76$ to $-0.64$). Both measures describe the same pair of context maps.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../../figures/figure3plots/figure_3.pdf}
+\caption{\textbf{CA1 responses when two cues exchange positions.} \textbf{A}, Spatial (MEC-like) and cue (LEC-like) inputs on the circular track. \textbf{B}, Mean activity across 20 frozen probe laps per context in a separate 500-cell illustration. Cells are sorted by peak position in context A, with the same row order and colour limits for both contexts. Vertical lines mark the cue locations. \textbf{C}, Mean similarity between consecutive tuning curves with and without cue exchange. \textbf{D}, The same comparison aligned to the first lap after each exchange (lap zero), using separate simulation substreams. Curves and shading give the mean and SEM across 20 seeds, averaging the three exchanges within seed in D. \textbf{E}, Cross-context similarity of mean-centred tuning and mean absolute activity change for 50 cells in each of 20 seeds. Each point is one of 50 cells from one of 20 seeds. Cells from the same seed share a network. All panels use instruction-driven plasticity.}\label{fig:track}
+\end{figure}
+
+\subsection{The plasticity rule affects retention and the resolution of spatial recall}
+An instruction specifies which CA1 state to store, but it leaves open how synapses should respond when part of that state is already present. We compared the instruction-driven update with a rule that uses the difference between the instruction and pre-write CA1 activity (Fig.~\ref{fig:rules}A). We assessed retention under continued writing and robustness to missing input in separate experiments.
+
+For retention, each model stored 200 distinct sparse random patterns, once each, and recalled every stored pattern after every write (Fig.~\ref{fig:rules}B). We selected parameters separately for each rule to maximize high-fidelity reconstructions at increasing loads. On three held-out seeds, an average of 65.8 memories per scored checkpoint reached an output cosine of at least 0.96 in the instruction-driven regime, compared with 87.5 in the error-driven regime. At the final load of 200, the numbers above threshold were 149, 149 and 129 for instruction-driven learning and 197, 200 and 183 for error-driven learning in the same three seeds. Each checkpoint average gives equal weight to all 19 loads from 20 to 200 writes. A memory contributes at every scored load at which it still meets the criterion. The maps show where individual memories lost fidelity as storage continued. The difference between maps reflects both the update equation and the parameters selected for it.
+
+For the track tests we instead fixed the same reference parameters for both rules. After learning 20 intact laps, we froze plasticity and removed units from one input modality at a time. Removing 22 of 25 LEC-like units reduced cue-identification accuracy from 1.000 to 0.871 for instruction-driven learning and to 0.829 for error-driven learning (Fig.~\ref{fig:rules}C). The spatial output retained much of its clean similarity under this sensory loss (0.736 to 0.723 and 0.904 to 0.780, respectively; Fig.~\ref{fig:rules}D). For position decoding, the 50 clean MEC patterns from the final stored lap served as candidate positions. With intact MEC input, exact-position accuracy was 0.163 for the instruction-driven rule and 0.666 for the error-driven rule, and fell to 0.070 and 0.069 after removal of 22 MEC units (Fig.~\ref{fig:rules}E; chance 0.020). The paired difference in position accuracy (error-driven minus instruction-driven) was 0.503 with intact input (95\% CI 0.465 to 0.541) and $-0.001$ at 88\% dropout (95\% CI $-0.008$ to 0.006).
+
+Finally we varied learning rate and CA1 gain one at a time during track experiments (Fig.~\ref{fig:rules}F). At the shared reference point, mean clean full-output cosine was 0.840 for instruction-driven learning and 0.944 for error-driven learning. Increasing the learning rate eightfold reduced these means to 0.719 and 0.762. Reducing CA1 gain tenfold had little effect on the instruction-driven mean (0.846) but reduced the error-driven mean to 0.824. A ranking at one operating point therefore gives an incomplete account of how recall depends on the update.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=\linewidth]{../../figures/figure4plots/figure_4.pdf}
+\caption{\textbf{Retention and recall under two plasticity rules.} \textbf{A}, Solid arrows denote CA3--CA1 signalling, dashed arrows the signals governing plasticity. The comparator computes a mismatch. \textbf{B}, Mean full-output cosine after each sequential write, over three held-out seeds in separately optimized regimes. Columns index memories, rows index cumulative writes and grey cells precede storage. \textbf{C--E}, Recall under matched reference parameters with selective input dropout. C measures cue accuracy and D spatial-output cosine under LEC-like dropout. E measures exact-position accuracy on the final stored lap under MEC-like dropout. The abscissae give realized fractions of units removed. Dotted lines in C and E indicate chance. \textbf{F}, Clean full-output cosine across learning rates and CA1 gains. Dotted lines mark the shared reference values. Curves and shading show mean and SEM across 20 paired seeds in C--E (12 masks per fraction averaged within seed) and ten paired seeds in F.}\label{fig:rules}
+\end{figure}

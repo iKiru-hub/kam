@@ -1,0 +1,10 @@
+{
+  "B": "src/results/retention_evolution/{base,err2}/optimized",
+  "CDE": "src/results/preprint/figure_3",
+  "F": "src/results/preprint/figure4_parameter_sensitivity",
+  "retention_metric": "cosine recovered as .2 + .8 * saved quality; separately optimized regimes",
+  "size_mm": [
+    180,
+    190
+  ]
+}

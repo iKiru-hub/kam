@@ -1,0 +1,140 @@
+{
+  "description": "Lossless selection of data used by the final manuscript Figure 1 E/F1/F2/G1/G2 and Figure 2 B/C/D.",
+  "source_project": "kam_albert_version",
+  "sources": {
+    "src/__init__.py": {
+      "bytes": 48,
+      "sha256": "68335c7ff6ef17027e82cd343a09171c5864b4c38ddeff8f8fbb6d326fbdc9c3"
+    },
+    "src/model.py": {
+      "bytes": 8164,
+      "sha256": "f74e654813705ecf80d3c46734e03faadca612e83806e0d0079f9accb7a5464d"
+    },
+    "src/parameters.py": {
+      "bytes": 437,
+      "sha256": "1666a08e79366085bb35744d418a9ff4e04c9b362512e07b9aa314ff18bfa643"
+    },
+    "src/track.py": {
+      "bytes": 6573,
+      "sha256": "6ca1e5718a64c7f2c767134c72d108d466e830831f63fe0560de8df23e744129"
+    },
+    "src/utils.py": {
+      "bytes": 5992,
+      "sha256": "37db8e26c98c4330d625ce3f4c46e5ab3001c25e4ff3d3368719f0e0e84f41fe"
+    },
+    "src/figure1_illustrator.py": {
+      "bytes": 10614,
+      "sha256": "04c43d589b3bf3e41a777336db79a130a7db4e5f9db781ba2d86a74251b51947"
+    },
+    "Setup_Autoencoder_Model.ipynb": {
+      "bytes": 257844,
+      "sha256": "75043a231be19cf66e6563fc431517ffd1d43d995734be652bc6cfceb8e1b418"
+    },
+    "Figure_1.ipynb": {
+      "bytes": 2204705,
+      "sha256": "08485c8c67063ab8ad719cc62d7e2f2e43961a3cdf6a1f3cfb3b5acc757bc75b"
+    },
+    "Figure_2.ipynb": {
+      "bytes": 3246220,
+      "sha256": "76bb6653714ea873882a07711848e9f3c1ce181dfeea260a0f2f6035b1e925f3"
+    },
+    "src/run_place_field.py": {
+      "bytes": 4856,
+      "sha256": "f3d975d44ac08d9285ed30dfb4d68a055f6fa186b6ba808e938778e75f1af1bc"
+    },
+    "src/run_pattern_replay.py": {
+      "bytes": 6523,
+      "sha256": "1d20524fac5cf81c407b86d3cd9f334f2e6e709190e39ec45b56d06e9422ebbe"
+    },
+    "src/run_capacity_long.py": {
+      "bytes": 8969,
+      "sha256": "f08ef71735a18ee28c6c3c18a40c28ad971a3f1967a57f931d08e48aec7d4103"
+    },
+    "runs/figure_1_rebuilt/place_field/config.json": {
+      "bytes": 1437,
+      "sha256": "1b2c663ba89cb92364c560b49713b928e97e0e01b02b64aa4ef299832ee41ec8"
+    },
+    "runs/figure_1_rebuilt/random_is/config.json": {
+      "bytes": 1854,
+      "sha256": "7b5985d3c5443cd026ddd7bff5d1ea9c94740772cf13bb99e61145e2268a861d"
+    },
+    "runs/figure_2_encoder_is/config.json": {
+      "bytes": 1852,
+      "sha256": "b06e19cf1667cbf66e6a37c65819e280535d4b17bbfbbde6b4d56e90c9cda2ab"
+    },
+    "runs/figure_2_retention_1000/config.json": {
+      "bytes": 1271,
+      "sha256": "7718c923d079f82f7e20b8d16985fafeec46595f780993f45f1116f0737f5303"
+    },
+    "runs/btsp_circular_forward_x2/config.json": {
+      "bytes": 1806,
+      "sha256": "cd7271803b493b19cc8d23b543419ef983948d147e69d6bef5235ee9af8b9ea9"
+    },
+    "runs/setup_autoencoder_model/autoencoder.pt": {
+      "bytes": 1871280,
+      "sha256": "73ffa64ac77d6430fbf975bff21cacb14a29598b1d43aefbe803c0fadcba9331"
+    },
+    "runs/btsp_circular_forward_x2/initial.pt": {
+      "bytes": 1870549,
+      "sha256": "579d87583ff853f8eaf564155964fedef8c5de17dac9bf2c86e76587a329b608"
+    },
+    "runs/btsp_circular_forward_x2/final.pt": {
+      "bytes": 1870909,
+      "sha256": "3fd4077c06306a884300f38477d42b56ce80589439abbe3879e486bfef5484dd"
+    },
+    "runs/btsp_circular_forward_x2/input.pt": {
+      "bytes": 484169,
+      "sha256": "eade89eb5dd5c73677c6cbf34c642c15806a37c77ca40c7192e10ff9e664f211"
+    },
+    "runs/figure_1_rebuilt/place_field/activity.pt": {
+      "bytes": 4975049,
+      "sha256": "aecdf9b3ad10921b8ca17bb2acdc3b4f3b6eb679cedafd96e79323670acbc3e4"
+    },
+    "runs/figure_1_rebuilt/random_is/results.pt": {
+      "bytes": 14512928,
+      "sha256": "3543292d57e38e45db87eacdb810518168595649620b8ec79d3da21732645b8c"
+    },
+    "runs/figure_2_encoder_is/results.pt": {
+      "bytes": 14513325,
+      "sha256": "91fdb01850f5947ab3a9bb7e458abb92657153e0b99ce01b832e5bb41300ee23"
+    },
+    "runs/figure_2_retention_1000/results.pt": {
+      "bytes": 27315967,
+      "sha256": "47191c3509f6778c029e9944d5bfeef9c95d4f87e74cd7f7dcefafc411d3e47f"
+    },
+    "work/export_figure2_illustrator.py": {
+      "bytes": 7029,
+      "sha256": "2dd665f3c6af68f84e021bd308fba93695a8027ad763c2a9537c083e0bd9cc14"
+    }
+  },
+  "selected_keys": {
+    "runs/btsp_circular_forward_x2/initial.pt": "Full initial state; only ca1_ca3 retained from final (other weights verified identical).",
+    "runs/btsp_circular_forward_x2/final.pt": "Full initial state; only ca1_ca3 retained from final (other weights verified identical).",
+    "runs/btsp_circular_forward_x2/input.pt": [
+      "X[0] (one full saved lap); E uses timestep 25"
+    ],
+    "runs/figure_1_rebuilt/place_field/activity.pt": [
+      "activity",
+      "target_rows"
+    ],
+    "runs/figure_1_rebuilt/random_is/results.pt": [
+      "X",
+      "decoded",
+      "cosine_replay",
+      "cosine_null_target_k",
+      "cosine_null_output_counts"
+    ],
+    "runs/figure_2_encoder_is/results.pt": [
+      "X",
+      "decoded",
+      "cosine_replay",
+      "cosine_null_target_k",
+      "cosine_null_output_counts"
+    ],
+    "runs/figure_2_retention_1000/results.pt": [
+      "valid",
+      "cosine_replay",
+      "cosine_ca1_IS"
+    ]
+  }
+}

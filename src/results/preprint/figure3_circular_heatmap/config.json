@@ -1,0 +1,44 @@
+{
+  "seed": 51001,
+  "track": {
+    "training_laps": 40,
+    "validation_laps": 10,
+    "lap_length": 50,
+    "size": 50,
+    "cue_positions": [
+      10,
+      30
+    ],
+    "cue_sigma": 4.0,
+    "cue_beta": 40.0,
+    "cue_alpha": 0.1,
+    "mec_binarized": true,
+    "mec_sigma": 5.0,
+    "lec_sigma": 5.0
+  },
+  "settings": {
+    "dimension": 50,
+    "active": 50,
+    "autoencoder": {
+      "latent_dimension": 500,
+      "beta_latent": 25.0,
+      "beta_output": 25.0,
+      "epochs": 256,
+      "batch_size": 64,
+      "learning_rate": 0.001
+    }
+  },
+  "memory": {
+    "ca3_dimension": 50,
+    "ca3_inputs_per_unit": 29,
+    "k_ca3": 3,
+    "k_ca1": 50,
+    "beta_ca3": 170.6,
+    "beta_ca1": 41.8,
+    "alpha": 0.092,
+    "plasticity_rule": "base"
+  },
+  "encoder_validation_mse": 5.43919850315433e-05,
+  "probe_laps_per_context": 20,
+  "note": "Illustrative single-seed 500-CA1 population; 10% CA1 activity. Not the main 20-seed population."
+}

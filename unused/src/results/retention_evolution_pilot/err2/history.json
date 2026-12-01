@@ -1,0 +1,314 @@
+[
+  {
+    "generation": 0,
+    "parameters": {
+      "ca3_inputs_per_unit": 50,
+      "k_ca3": 5,
+      "beta_ca3": 79.24989629430729,
+      "beta_ca1": 20.36661699303173,
+      "alpha": 0.45687388081710156
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 0,
+    "parameters": {
+      "ca3_inputs_per_unit": 38,
+      "k_ca3": 2,
+      "beta_ca3": 140.78384078468332,
+      "beta_ca1": 46.04039154380841,
+      "alpha": 0.30606866897713597
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 0,
+    "parameters": {
+      "ca3_inputs_per_unit": 23,
+      "k_ca3": 4,
+      "beta_ca3": 199.1771215528544,
+      "beta_ca1": 83.40092101942042,
+      "alpha": 0.3065440398496116
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 0,
+    "parameters": {
+      "ca3_inputs_per_unit": 11,
+      "k_ca3": 2,
+      "beta_ca3": 241.3797591469353,
+      "beta_ca1": 89.24430972609554,
+      "alpha": 0.07439347965284876
+    },
+    "score": 78.00498337252066,
+    "strict_count": 78,
+    "mean_count_per_checkpoint": 1.368421052631579
+  },
+  {
+    "generation": 0,
+    "parameters": {
+      "ca3_inputs_per_unit": 29,
+      "k_ca3": 5,
+      "beta_ca3": 94.9556680691911,
+      "beta_ca1": 42.530598940902465,
+      "alpha": 0.2611780575768914
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 0,
+    "parameters": {
+      "ca3_inputs_per_unit": 50,
+      "k_ca3": 3,
+      "beta_ca3": 211.21638764911475,
+      "beta_ca1": 73.44617322373446,
+      "alpha": 0.04634498949279363
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 1,
+    "parameters": {
+      "ca3_inputs_per_unit": 50,
+      "k_ca3": 1,
+      "beta_ca3": 78.42533478621303,
+      "beta_ca1": 29.627897138768798,
+      "alpha": 0.6120953448296199
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 1,
+    "parameters": {
+      "ca3_inputs_per_unit": 6,
+      "k_ca3": 4,
+      "beta_ca3": 82.22062483700967,
+      "beta_ca1": 116.47551371910924,
+      "alpha": 0.03064286982715479
+    },
+    "score": 68.0045702229254,
+    "strict_count": 68,
+    "mean_count_per_checkpoint": 1.1929824561403508
+  },
+  {
+    "generation": 1,
+    "parameters": {
+      "ca3_inputs_per_unit": 43,
+      "k_ca3": 3,
+      "beta_ca3": 216.52704133614927,
+      "beta_ca1": 68.94920881753949,
+      "alpha": 0.6610652543697193
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 1,
+    "parameters": {
+      "ca3_inputs_per_unit": 24,
+      "k_ca3": 1,
+      "beta_ca3": 198.17954049023282,
+      "beta_ca1": 29.552212604801426,
+      "alpha": 0.4623005710387438
+    },
+    "score": 144.00813713483512,
+    "strict_count": 144,
+    "mean_count_per_checkpoint": 2.526315789473684
+  },
+  {
+    "generation": 1,
+    "parameters": {
+      "ca3_inputs_per_unit": 17,
+      "k_ca3": 2,
+      "beta_ca3": 88.53102293794268,
+      "beta_ca1": 25.511432977992772,
+      "alpha": 0.18139193034172094
+    },
+    "score": 157.00914940610528,
+    "strict_count": 157,
+    "mean_count_per_checkpoint": 2.754385964912281
+  },
+  {
+    "generation": 1,
+    "parameters": {
+      "ca3_inputs_per_unit": 15,
+      "k_ca3": 4,
+      "beta_ca3": 110.75563612948957,
+      "beta_ca1": 115.25172532654801,
+      "alpha": 0.019989086768497463
+    },
+    "score": 266.0157107245177,
+    "strict_count": 266,
+    "mean_count_per_checkpoint": 4.666666666666667
+  },
+  {
+    "generation": 2,
+    "parameters": {
+      "ca3_inputs_per_unit": 50,
+      "k_ca3": 3,
+      "beta_ca3": 63.211826151336034,
+      "beta_ca1": 127.84605679490144,
+      "alpha": 0.015323294983080884
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 2,
+    "parameters": {
+      "ca3_inputs_per_unit": 19,
+      "k_ca3": 4,
+      "beta_ca3": 116.8962896594453,
+      "beta_ca1": 41.91089696340089,
+      "alpha": 0.03978999634660073
+    },
+    "score": 196.01243016216904,
+    "strict_count": 196,
+    "mean_count_per_checkpoint": 3.43859649122807
+  },
+  {
+    "generation": 2,
+    "parameters": {
+      "ca3_inputs_per_unit": 14,
+      "k_ca3": 5,
+      "beta_ca3": 399.9999999999999,
+      "beta_ca1": 57.31089592951044,
+      "alpha": 0.09303254088244839
+    },
+    "score": 11.000661856960505,
+    "strict_count": 11,
+    "mean_count_per_checkpoint": 0.19298245614035087
+  },
+  {
+    "generation": 2,
+    "parameters": {
+      "ca3_inputs_per_unit": 6,
+      "k_ca3": 3,
+      "beta_ca3": 90.55000747517465,
+      "beta_ca1": 43.933069458422054,
+      "alpha": 0.02410997067652426
+    },
+    "score": 6.000350284506567,
+    "strict_count": 6,
+    "mean_count_per_checkpoint": 0.10526315789473684
+  },
+  {
+    "generation": 2,
+    "parameters": {
+      "ca3_inputs_per_unit": 8,
+      "k_ca3": 1,
+      "beta_ca3": 53.831367728081965,
+      "beta_ca1": 32.26540216869314,
+      "alpha": 0.21037189667639522
+    },
+    "score": 63.00378735898994,
+    "strict_count": 63,
+    "mean_count_per_checkpoint": 1.105263157894737
+  },
+  {
+    "generation": 2,
+    "parameters": {
+      "ca3_inputs_per_unit": 50,
+      "k_ca3": 2,
+      "beta_ca3": 46.60052364286761,
+      "beta_ca1": 65.14367583936026,
+      "alpha": 0.3006610084892694
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 3,
+    "parameters": {
+      "ca3_inputs_per_unit": 15,
+      "k_ca3": 3,
+      "beta_ca3": 152.18574324395146,
+      "beta_ca1": 30.574712668213298,
+      "alpha": 0.031626337887916266
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 3,
+    "parameters": {
+      "ca3_inputs_per_unit": 20,
+      "k_ca3": 4,
+      "beta_ca3": 64.06184751558489,
+      "beta_ca1": 78.31303247499122,
+      "alpha": 0.11297237308204841
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 3,
+    "parameters": {
+      "ca3_inputs_per_unit": 21,
+      "k_ca3": 2,
+      "beta_ca3": 69.0764690151384,
+      "beta_ca1": 52.184612058150016,
+      "alpha": 0.034014381474366084
+    },
+    "score": 5.000437806273112,
+    "strict_count": 5,
+    "mean_count_per_checkpoint": 0.08771929824561403
+  },
+  {
+    "generation": 3,
+    "parameters": {
+      "ca3_inputs_per_unit": 11,
+      "k_ca3": 4,
+      "beta_ca3": 19.58482031919463,
+      "beta_ca1": 22.808781408370425,
+      "alpha": 0.008247204192534949
+    },
+    "score": 0.0,
+    "strict_count": 0,
+    "mean_count_per_checkpoint": 0.0
+  },
+  {
+    "generation": 3,
+    "parameters": {
+      "ca3_inputs_per_unit": 16,
+      "k_ca3": 3,
+      "beta_ca3": 80.98174672155928,
+      "beta_ca1": 42.9805779943826,
+      "alpha": 0.19313556250779904
+    },
+    "score": 10.000511875958182,
+    "strict_count": 10,
+    "mean_count_per_checkpoint": 0.17543859649122806
+  },
+  {
+    "generation": 3,
+    "parameters": {
+      "ca3_inputs_per_unit": 8,
+      "k_ca3": 4,
+      "beta_ca3": 62.64893329238182,
+      "beta_ca1": 35.81238411378731,
+      "alpha": 0.011498066912275794
+    },
+    "score": 1.0000398724077968,
+    "strict_count": 1,
+    "mean_count_per_checkpoint": 0.017543859649122806
+  }
+]

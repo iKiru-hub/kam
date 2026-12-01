@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="388.8pt" height="273.6pt" viewBox="0 0 388.8 273.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-24T15:06:29.363285</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 273.6 
+L 388.8 273.6 
+L 388.8 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g clip-path="url(#pf7addc9b4b)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAABPwAAABRCAYAAABG8LjVAAADDUlEQVR4nO3aO6qCMRSF0fP7qiy0sRNBcf4DEgWxs9HCyucdRQJ3s9YENkkT+Mjw+/1+BQD/VNIz9v1+Y+7r8/k033i/39XD8/lsvvF4PKqH+/3eZed6vTbfOJ1O1cPxeGy+cT6fq4fD4dB843K5VA+32635xuv1qh6m02nzjeVyWT2s1+vmG/v9vnrYbDbNN3a7XfWw3W6bb6xWq+phsVg035jP59XDbDZrvjGZTKqH8XjcfGMYhuphNBpVipyTAAAAAACCHwAAAAAk8cMPAAAAAIIIfgAAAAAQRPADAAAAgCCCHwAAAAAEEfwAAAAAIIjgBwAAAABBBD8AAAAACCL4AQAAAEAQwQ8AAAAAggh+AAAAABBE8AMAAACAIIIfAAAAAAQR/AAAAAAgiOAHAAAAAEEEPwAAAAAIIvgBAAAAQBDBDwAAAACCCH4AAAAAEETwAwAAAIAggh8AAAAABBH8AAAAACCI4AcAAAAAQQQ/AAAAAAgi+AEAAABAEMEPAAAAAIIIfgAAAAAQRPADAAAAgCCCHwAAAAAEEfwAAAAAIIjgBwAAAABBBD8AAAAACCL4AQAAAEAQwQ8AAAAAggh+AAAAABBE8AMAAACAIIIfAAAAAAQR/AAAAAAgiOAHAAAAAEEEPwAAAAAIIvgBAAAAQBDBDwAAAACCCH4AAAAAEETwAwAAAIAggh8AAAAABBH8AAAAACCI4AcAAAAAQQQ/AAAAAAgi+AEAAABAEMEPAAAAAIIIfgAAAAAQRPADAAAAgCCCHwAAAAAEEfwAAAAAIIjgBwAAAABBBD8AAAAACCL4AQAAAEAQwQ8AAAAAggh+AAAAABBE8AMAAACAIIIfAAAAAAQR/AAAAAAgiOAHAAAAAEEEPwAAAAAIIvgBAAAAQBDBDwAAAACCCH4AAAAAEETwAwAAAIAggh8AAAAABBH8AAAAACCI4AcAAAAAQQQ/AAAAAAgi+AEAAABAEMEPAAAAAIIIfgAAAAAQRPADAAAAgCCCHwAAAAAEEfwAAAAAIIjgBwAAAACV4w925jSb75uxgwAAAABJRU5ErkJggg==" id="imaged876e0bc35" transform="scale(1 -1) translate(0 -19.44)" x="41.28" y="-57.84" width="306.24" height="19.44"/>
+   </g>
+   <g id="patch_2">
+    <path d="M 194.4 242.977757 
+C 238.053436 242.977757 279.924818 238.903157 310.792459 231.651341 
+C 341.6601 224.399525 359.003794 214.562571 359.003794 204.306953 
+C 359.003794 194.051336 341.6601 184.214382 310.792459 176.962566 
+C 279.924818 169.71075 238.053436 165.63615 194.4 165.63615 
+C 150.746564 165.63615 108.875182 169.71075 78.007541 176.962566 
+C 47.1399 184.214382 29.796206 194.051336 29.796206 204.306953 
+C 29.796206 214.562571 47.1399 224.399525 78.007541 231.651341 
+C 108.875182 238.903157 150.746564 242.977757 194.4 242.977757 
+L 194.4 242.977757 
+z
+" clip-path="url(#pf7addc9b4b)" style="fill: none; stroke: #777c86; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 41.280192 126.965346 
+L 347.519808 126.965346 
+L 347.519808 107.629944 
+L 41.280192 107.629944 
+L 41.280192 126.965346 
+z
+" clip-path="url(#pf7addc9b4b)" style="fill: none; stroke: #777c86; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 102.528115 126.965346 
+L 117.840096 126.965346 
+L 117.840096 107.629944 
+L 102.528115 107.629944 
+z
+" clip-path="url(#pf7addc9b4b)" style="fill: #df8740; stroke: #df8740; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 225.023962 126.965346 
+L 240.335942 126.965346 
+L 240.335942 107.629944 
+L 225.023962 107.629944 
+z
+" clip-path="url(#pf7addc9b4b)" style="fill: #138b87; stroke: #138b87; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <g id="patch_6">
+     <path d="M 10.754149 212.306953 
+L 41.182274 212.306953 
+L 41.182274 196.306953 
+L 10.754149 196.306953 
+z
+" style="fill: #ffffff; stroke: #777c86; stroke-linejoin: miter"/>
+    </g>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="25.968211" y="206.90461" transform="rotate(-0 25.968211 206.90461)">Start</text>
+   </g>
+   <g id="PathCollection_1">
+    <defs>
+     <path id="m9d008d3109" d="M 0 -8.660254 
+L -1.944348 -2.676166 
+L -8.236391 -2.676166 
+L -3.146021 1.022204 
+L -5.09037 7.006293 
+L -0 3.307923 
+L 5.09037 7.006293 
+L 3.146021 1.022204 
+L 8.236391 -2.676166 
+L 1.944348 -2.676166 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g clip-path="url(#pf7addc9b4b)">
+     <use xlink:href="#m9d008d3109" x="79.560144" y="237.453357" style="fill: #df8740; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #df8740" x="79.560144" y="267.83756" transform="rotate(-0 79.560144 267.83756)">Cue A</text>
+   </g>
+   <g id="PathCollection_2">
+    <defs>
+     <path id="m72c15bc021" d="M 0 -8.660254 
+L -1.944348 -2.676166 
+L -8.236391 -2.676166 
+L -3.146021 1.022204 
+L -5.09037 7.006293 
+L -0 3.307923 
+L 5.09037 7.006293 
+L 3.146021 1.022204 
+L 8.236391 -2.676166 
+L 1.944348 -2.676166 
+z
+" style="stroke: #ffffff"/>
+    </defs>
+    <g clip-path="url(#pf7addc9b4b)">
+     <use xlink:href="#m72c15bc021" x="232.679952" y="171.16055" style="fill: #138b87; stroke: #ffffff"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #138b87" x="232.679952" y="149.062948" transform="rotate(-0 232.679952 149.062948)">Cue B</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="194.4" y="49.623738" transform="rotate(-0 194.4 49.623738)">MEC · spatial input</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle" x="194.4" y="99.343343" transform="rotate(-0 194.4 99.343343)">LEC · cue identity</text>
+   </g>
+  </g>
+  <g id="text_6">
+   <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans'; text-anchor: start" x="9.72" y="12.878209" transform="rotate(-0 9.72 12.878209)">A   Spatial and cue inputs</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pf7addc9b4b">
+   <rect x="3.00024" y="22.001736" width="382.79952" height="248.598024"/>
+  </clipPath>
+ </defs>
+</svg>

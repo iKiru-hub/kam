@@ -1,0 +1,54 @@
+{
+  "source_notebook": "Figure_2.ipynb",
+  "notebook_panels": {
+    "B": "a",
+    "C": "b",
+    "D": "g"
+  },
+  "panel_bounds": {
+    "B": [
+      8,
+      -312,
+      175,
+      205
+    ],
+    "C": [
+      185,
+      -312,
+      210,
+      205
+    ],
+    "D": [
+      400,
+      -312,
+      190,
+      205
+    ]
+  },
+  "exports": {
+    "Figure_2_B.png": "185f235d42dc34efad5a9dfce405894380083e82884a42af3a407ff5646d0421",
+    "Figure_2_B.svg": "f9cae0b97e24062f646bfcb8fb9ffc44baeaa443b5410ce6f89b6da6b7145ede",
+    "Figure_2_B.pdf": "b4ee7a0c5ddbc5cb398dd36ad96760bf3f32258706fbdf27ab5a3cbb0f7d9ff1",
+    "Figure_2_C.png": "f33bdf92f4163d90485fbdd9001ac1939062ea60286086173f10cb614a989316",
+    "Figure_2_C.svg": "7bd052420b5386cb710aee1a20f91cdb7b9865cd45863cb00d9a65a9078de439",
+    "Figure_2_C.pdf": "c47dd18fbe338a4e529753e417f54dd63970aa0fa85cf70b3fb59d12e919f0f7",
+    "Figure_2_D.png": "f5314be99ccca2e66ccce0b210811696c056d016e0d2be36b556d86b34eaafdf",
+    "Figure_2_D.svg": "e29c11cda09dad46649b13c04ddff43f38042dd195cd4bc0a2e5c74e598cc8c9",
+    "Figure_2_D.pdf": "3940047b34d521af8b8a7dd9fa5121b4e814f3bed5bbd8a14418d18d091a28bc"
+  },
+  "scientific_data_unchanged": true,
+  "checks": {
+    "first_example_cosine": 0.8958332538604736,
+    "encoder_replay_mean": 0.86639004945755,
+    "target_null_mean": 0.22166666388511658,
+    "output_null_mean": 0.2164682298898697,
+    "retention_probes": 500500,
+    "retention_alignment_range": [
+      0.0,
+      1.0
+    ],
+    "scatter_is_rasterized_as_in_notebook": true,
+    "scatter_export_dpi": 600,
+    "correlation_is_descriptive_only": 0.806299773896991
+  }
+}

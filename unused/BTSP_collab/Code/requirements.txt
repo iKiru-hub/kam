@@ -1,0 +1,7 @@
+numpy>=1.26
+matplotlib>=3.8
+torch>=2.6
+# Optional for opening/executing the notebook:
+nbformat>=5
+nbclient>=0.10
+ipykernel>=6

@@ -1,0 +1,17 @@
+{
+  "search_best": {
+    "score": 266.0157107245177,
+    "strict_count": 266,
+    "mean_count_per_checkpoint": 4.666666666666667
+  },
+  "baseline": {
+    "score": 86.00582543959933,
+    "strict_count": 86,
+    "mean_count_per_checkpoint": 1.5087719298245614
+  },
+  "optimized": {
+    "score": 218.01327918826868,
+    "strict_count": 218,
+    "mean_count_per_checkpoint": 3.824561403508772
+  }
+}

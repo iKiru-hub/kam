@@ -1,0 +1,19 @@
+Figure 4. Learning-rule comparison and optimized retention.
+(A) Schematic of instruction-driven and error-driven plasticity. Solid arrows
+show CA3-to-CA1 signaling; dashed arrows show signals controlling plasticity.
+The comparator denotes an operation, not an additional neural population.
+(B) Full-output cosine similarity after each of 200 sequential, single-write
+random memories, averaged across 3 held-out seeds. B uses separately optimized parameter
+regimes, not the matched reference configuration used in C–F. Gray cells denote memories
+not yet stored. Both maps share the same scale.
+(C–E) Frozen recall after selective input-unit dropout: cue accuracy under LEC
+dropout (C), MEC output–target cosine under LEC dropout (D), and position
+accuracy under MEC dropout (E). Normal sparse keys; 20 paired seeds and 12
+masks per fraction. Abscissae show effective whole-unit dropout percentages.
+Dotted horizontal lines indicate chance (.5 in C; .02 in E).
+(F) One-at-a-time learning-rate and CA1-gain sweeps; full-output cosine during
+clean recall, averaged over track positions. Ten paired seeds; vertical dotted
+lines mark reference values (alpha=.092; beta_CA1=41.8). All other numerical
+parameters are fixed and shared between rules. Curves and shading in C–F
+show mean ± SEM across seeds, averaging masks within seed where applicable.
+The three experiments use distinct protocols; see their saved configurations.
