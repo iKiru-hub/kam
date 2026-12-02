@@ -32,8 +32,8 @@ def main():
     fig=plt.figure(figsize=(180/25.4,190/25.4),facecolor='white')
     heading(fig,.52,.97,'B','Retention · optimized regimes')
     retention=[np.load(RESULTS/f'retention_evolution/{rule}/optimized/arrays.npz')['quality'] for rule in ['base','err2']]
-    for i,left in enumerate([.55,.755]):
-     ax=fig.add_axes([left,.705,.175,.205])
+    for i,left in enumerate([.58,.775]):
+     ax=fig.add_axes([left,.705,.16,.205])
      # Not-yet-stored memories are masked, not assigned zero recall.
      values=np.ma.masked_invalid(recall_cosine(retention[i].mean(0)))
      cmap=plt.get_cmap('viridis').copy();cmap.set_bad('#eeeeee')
@@ -78,7 +78,9 @@ def main():
      ax.axvline(ref,color='.6',ls=':',lw=.7)
      ax.set(xscale='log',xlabel=label,ylabel='Output–target cosine',ylim=(0,1.02),yticks=[0,.5,1])
      if j==0:ax.legend(frameon=False,loc='lower left',handlelength=1.4)
-    fig.savefig(OUT/'figure_4_body.svg',dpi=600)
+    body_path = OUT/'figure_4_body.svg'
+    fig.savefig(body_path,dpi=600)
+    body_path.write_text('\n'.join(line.rstrip() for line in body_path.read_text().splitlines()) + '\n')
     plt.close(fig)
 
     # Embed the diagram as vector groups, preserving editable text and unique IDs.
@@ -94,7 +96,12 @@ def main():
         value=value.replace(f'url(#{old})',f'url(#{new})')
         if value=='#'+old:value='#'+new
        n.set(attr,value)
-    # Place 90 × 70 mm diagram at top-left; same native typography as the source.
+    # Remove the schematic canvas: it must not paint over panel B's label.
+    for parent in diagram.iter():
+     for child in list(parent):
+      if child.get('id') == 'diagram_patch_1':
+       parent.remove(child)
+    # Place the 90 × 70 mm diagram at top-left.
     pt=72/25.4
     g=ET.SubElement(root,f'{{{NS}}}g',{'transform':f'translate(0,{3*pt})'})
     for child in diagram:g.append(child)

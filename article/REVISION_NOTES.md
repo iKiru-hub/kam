@@ -1,3 +1,26 @@
+## Notation alignment (2 December 2026)
+
+The Methods now consistently use $\mathbf{x}_{\mathrm{EC}}$ for input, $\mathbf{x}_{\mathrm{ET}}=\mathbf{x}_{\mathrm{CA3}}$ for the CA3 eligibility trace, $\mathbf{x}_{\mathrm{IS}}$ for the CA1 instructive signal, and $\mathbf{x}_{\mathrm{CA1}}$ for the pre-write or recalled CA1 response. Both plasticity rules use $\Delta W_{ij}$; the error residual is $\epsilon_i=x_{\mathrm{IS},i}-x_{\mathrm{CA1},i}$. This is a notation change only: the binary update is algebraically identical to the former $W(t+1)$ form, and the graded equations still correspond to the same branches of the model. Figures 1, 2 and 4 and their SVG generators were aligned with these names. The manuscript PDF and figure exports were rebuilt and visually checked.
+
+## Methods, narrative and figure revision (1 December 2026)
+
+- Rewrote the abstract around the question of whether an accurately reactivated ensemble is readable downstream, followed by the experiments, findings and scope. Numerical estimates remain in Results.
+- Expanded Methods with explicit pathway notation, binary initialization and checkpoint dependence, smooth-sparsity definitions, training/validation sample counts, checkpoint selection, paired probe and mask construction, search bounds and transforms, scoring, metric definitions and replication units.
+- Replaced Figure 1 A–D with editable model schematics. Figure 1 now introduces instruction-gated plasticity and the retrieval circuit. Removed the old experimental-image inset and duplicated encoder diagram. Figure 2 A now explains encoder-guided writing and the instruction-free recall phase.
+- Added `src/experiments/binary/compose_figures.py`; the reproduction command now assembles Figures 1 and 2 from regenerated data panels, including when using custom results. No archived result arrays or scientific model equations were changed.
+- Fixed Figure 4B by reserving more left margin and removing the imported schematic's opaque canvas, which previously painted over its ylabel. Matched the CA3-key notation to Methods.
+- Regenerated final SVG, PDF and PNG artwork, kept Figure 1 and its caption together, removed the obsolete Figure 2 crop, and updated reproduction documentation.
+
+### Final assessment
+
+The manuscript supports a coherent computational proof of concept: it separates CA1 retrieval fidelity from reconstruction through a fixed readout, uses a content-preserving permutation control, and examines interference, context changes and partial-input recall. The expanded methods make the experimental comparisons and their limits explicit. Its contribution is a quantified constraint on rapid storage under a fixed decoder; compatibility between a jointly trained encoder and decoder is expected by construction and is not itself a newly discovered learning mechanism.
+
+The main scientific limitations remain one pretrained network in the binary experiment; no biological mechanism for creating encoder–decoder correspondence or directly computing the error residual; and an exchange assay that combines changed queries with intervening learning. Separately optimized retention regimes also change multiple parameters and have only three held-out seeds. These limits are now stated rather than disguised by broad claims. Independent binary pretraining replicates and a fixed-weight cue-exchange control would strengthen generality and causal interpretation. The historical binary pretraining is an archived input to reproduction, not a fully regenerated training history.
+
+This version is suitable for coauthor review and submission preparation as a scoped computational study. A frozen environment and clean-checkout reproduction of a versioned release still need verification before claiming a complete reproducibility package. No new biological validation or additional simulation replicates were performed in this polishing pass.
+
+Validation: full figure-generation command completed; all eight binary data panels were regenerated from archived tensors; the numerical summary retained the reported results; edited Python modules compiled; final SVG IDs and references resolved; the LaTeX build and visual page review were checked. The updated manuscript is 19 pages. The pre-existing numerical audit remains documented below.
+
 # Literature revision (1 December 2026)
 
 The manuscript now cites 33 works, adding 17 relevant studies to the previous 16-reference version. Seven entries were added to the bibliography and ten existing entries are now cited. This targeted review uses original experimental and computational studies, including work published in 2026.

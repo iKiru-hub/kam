@@ -4,7 +4,7 @@ The four publication figures are in `figures/figure1plots` through `figures/figu
 
 ## Start with the saved experiments
 
-From the repository root, install the Python dependencies in a virtual environment. Figure 4 also uses the system executable `rsvg-convert` from librsvg to export its assembled SVG as PNG and PDF.
+From the repository root, install the Python dependencies in a virtual environment. Figure assembly also uses the system executable `rsvg-convert` from librsvg to export assembled SVGs as PNG and PDF.
 
 ```sh
 python3 -m venv .venv-paper
@@ -14,7 +14,7 @@ python reproduce.py evaluate
 python reproduce.py figures
 ```
 
-`evaluate` prints numerical summaries for all four figures and writes `runs/evaluate/summary.json`. Position accuracy is keyed by the number of spatial units removed (out of 25). `figures` writes SVG, PDF and PNG files to `runs/figures/`. For Figures 1 and 2 it replots eight data panels and supplies the finished Illustrator compositions alongside them. The diagrams and panel placement were authored manually. With a custom results directory, the original compositions are copied to `reference_artwork/` and the regenerated panels are in `panels/`. Figures 3 and 4 are assembled programmatically. Font availability and renderer versions can affect layout. For an interactive walkthrough, open `src/notebooks/manuscript.ipynb` in a notebook kernel with these dependencies.
+`evaluate` prints numerical summaries for all four figures and writes `runs/evaluate/summary.json`. Position accuracy is keyed by the number of spatial units removed (out of 25). `figures` writes SVG, PDF and PNG files to `runs/figures/`. All four figures are assembled programmatically. For Figures 1 and 2, eight data panels are regenerated in `panels/` and combined with editable vector schematics by `src/experiments/binary/compose_figures.py`. Custom result directories use the same composition pipeline, so the finished figures reflect those results. Font availability and renderer versions can affect layout. For an interactive walkthrough, open `src/notebooks/manuscript.ipynb` in a notebook kernel with these dependencies.
 
 ## Rerun the simulations
 
@@ -47,5 +47,5 @@ Alternatively, `python reproduce.py simulate all --workers 4` runs the full sequ
 - `src/core/` contains the graded model and its training utilities. The separate binary implementation for Figures 1–2 is in `src/core/binary/`.
 - `src/experiments/` contains the simulations, evaluations and plotting code. The binary assays and panel exporters are grouped in `binary/`.
 - `src/notebooks/` contains the manuscript walkthrough. `src/results/` holds the reference weights, configurations and simulation outputs.
-- `figures/` contains the publication artwork and editable Illustrator sources. `article/` contains the manuscript and build instructions.
+- `figures/` contains the publication artwork and editable SVG sources. `article/` contains the manuscript and build instructions.
 - `unused/` preserves the original collaborator handoff, historical workflows, notebooks, intermediate plots and superseded results. The active workflow runs independently of this archive.

@@ -2,7 +2,6 @@
 import argparse
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -57,12 +56,7 @@ def main():
         run("evaluate_paper", results, out / "summary.json")
         return
     run("binary.reproduce_panels", "--data", results / "binary/panel_data.pt", "--out", out / "panels")
-    artwork = out if results == REFERENCE else out / "reference_artwork"
-    artwork.mkdir(exist_ok=True)
-    for number in (1, 2):
-        for suffix in ("svg", "pdf", "png"):
-            file = ROOT / f"figures/figure{number}plots/figure_{number}.{suffix}"
-            shutil.copy2(file, artwork / file.name)
+    run("binary.compose_figures", "--panels", out / "panels", "--out", out)
     run("figure3_paper_ready")
     run("figure4_rule_diagram")
     run("figure4_paper_ready")

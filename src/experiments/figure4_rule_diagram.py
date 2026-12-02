@@ -39,9 +39,9 @@ for index, ax in enumerate(axes):
     ax.axis('off')
     ax.text(.5, .95, 'Rule 1\nInstruction-driven' if index == 0 else
             'Rule 2\nError-driven', ha='center', va='top', fontsize=6.5)
-    box(ax, .5, .74, .56, .16, 'EC instruction  $s_i$')
-    box(ax, .14, .23, .23, .18, 'CA3  $x_j$')
-    box(ax, .86, .23, .23, .18, 'CA1  $y_i$')
+    box(ax, .5, .74, .56, .16, 'IS')
+    box(ax, .14, .23, .23, .18, 'CA3')
+    box(ax, .86, .23, .23, .18, 'CA1')
     arrow(ax, (.255, .23), (.745, .23))
     ax.plot(.5, .23, 'o', markersize=3.8, color=INK)
     ax.text(.5, .11, 'Plastic synapse  $w_{ij}$', ha='center', va='top', fontsize=6.5)
