@@ -1,3 +1,5 @@
+Repository: https://github.com/iKiru-hub/kam (SSH: git@github.com:iKiru-hub/kam.git).
+
 # Rapid CA1 plasticity and downstream readout
 
 The four publication figures are in `figures/figure1plots` through `figures/figure4plots`. The paper is in `article/output/readout_compatible_ca1_preprint.pdf`.

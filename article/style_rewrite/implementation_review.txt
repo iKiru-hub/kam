@@ -1,0 +1,28 @@
+IMPLEMENTATION REVIEW — 3 December 2026
+
+Outcome: the revised manuscript builds from the intended rewritten LaTeX sections. The review found and corrected editorial issues; no numerical or mathematical changes were needed.
+
+Corrections
+1. Restored the full names of medial and lateral entorhinal cortex at first use of MEC and LEC in Results.
+2. Restricted the direct-encoder decoding equivalence explicitly to the encoder-derived condition. Both conditions retrieve their assigned instruction exactly; a random instruction is not an encoder target.
+3. Restored the graded experiments' findings to the abstract, which previously described their purpose without stating their outcome. Removed wording that could imply uniformly progressive degradation.
+4. Separated the CA3/CA1 population-response observation from the evidence about CA3-dependent partial-cue recall, preserving the original distinction between cited claims. Expanded BTSP before its first use in the Introduction.
+5. Made explicit that the biological origin and longer-term maintenance of instruction–readout correspondence remain open questions.
+6. Corrected the Methods grammar introduced by substitution: “We performed ... searches ... varied” now reads “We performed ... searches ... to vary.” Removed adjacent repetition of “therefore” in Results.
+7. Placed Figure 4 before the Discussion and adjusted Appendix pagination without increasing the final 20-page count.
+
+Checks
+- Compared the rewritten sections with their original counterparts for meaning and consistency.
+- Rechecked the intended style: explanatory sequence, visible modelling rationale, restrained first-person plural, and specific qualifications.
+- Verified identical citation keys and counts, numerical tokens and counts, inline mathematics, displayed equations, and labels in all six sections.
+- Verified identical complete figure blocks (including captions and figure paths) and bibliography.
+- Read the LaTeX recorder output to confirm compilation of the rewritten section files.
+- Rebuilt successfully with no LaTeX warnings or overfull boxes.
+- Inspected all rendered pages, then re-rendered and checked the pages affected by the final Methods correction.
+- Verified that the original manuscript sources were unchanged during this audit.
+
+Integration status
+The rewrite remains an independent version in article/style_rewrite/. The primary article/maintex/main.tex continues to use the original article/*.tex files. The reviewed PDF is output/pdf/ca1_style_rewrite.pdf. The rewritten build uses the repository's existing figures; it is not a standalone submission archive.
+
+Limits
+Matching tokens is a preservation check, not proof of scientific equivalence. The prose was also reviewed directly. This audit did not rerun simulations, independently verify cited papers, or establish perfect imitation of individual authorship in coauthored reference papers.

@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "abstract": {
+      "citation_keys_and_counts_unchanged": true,
+      "numerical_tokens_and_counts_unchanged": true,
+      "displayed_equations_unchanged": true,
+      "inline_math_unchanged": true,
+      "labels_unchanged": true
+    },
+    "introduction": {
+      "citation_keys_and_counts_unchanged": true,
+      "numerical_tokens_and_counts_unchanged": true,
+      "displayed_equations_unchanged": true,
+      "inline_math_unchanged": true,
+      "labels_unchanged": true
+    },
+    "results": {
+      "citation_keys_and_counts_unchanged": true,
+      "numerical_tokens_and_counts_unchanged": true,
+      "displayed_equations_unchanged": true,
+      "inline_math_unchanged": true,
+      "labels_unchanged": true
+    },
+    "discussion": {
+      "citation_keys_and_counts_unchanged": true,
+      "numerical_tokens_and_counts_unchanged": true,
+      "displayed_equations_unchanged": true,
+      "inline_math_unchanged": true,
+      "labels_unchanged": true
+    },
+    "methods": {
+      "citation_keys_and_counts_unchanged": true,
+      "numerical_tokens_and_counts_unchanged": true,
+      "displayed_equations_unchanged": true,
+      "inline_math_unchanged": true,
+      "labels_unchanged": true
+    },
+    "supplementary": {
+      "citation_keys_and_counts_unchanged": true,
+      "numerical_tokens_and_counts_unchanged": true,
+      "displayed_equations_unchanged": true,
+      "inline_math_unchanged": true,
+      "labels_unchanged": true
+    }
+  },
+  "pdf_pages": 20,
+  "build": "latexmk completed successfully",
+  "layout": "All 20 pages inspected after audit corrections. Figure 4 precedes Discussion; Appendix fits with availability text. Methods correction re-rendered and checked.",
+  "limits": "Editorial preservation checks only; no simulations rerun and no new literature verification.",
+  "latex_warnings": "No overfull boxes, undefined citations/references, or multiply defined labels.",
+  "figure_captions": "Unchanged",
+  "implementation_audit": {
+    "original_sources_unchanged": true,
+    "compiled_rewritten_inputs_confirmed": true,
+    "bibliography_identical": true,
+    "findings_corrected": 7,
+    "scope": "Checked editorial implementation against original manuscript and style profile; simulations and cited literature were not independently revalidated."
+  }
+}

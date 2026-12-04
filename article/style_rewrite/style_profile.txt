@@ -1,0 +1,122 @@
+AUTHORIAL VOICE PROFILE AND EDITORIAL RATIONALE
+Krubeal Danieli — working profile from three supplied papers
+Prepared 3 December 2026
+
+PURPOSE AND EVIDENCE
+
+This profile guides the revision of the current CA1 manuscript, “Instructive signals determine downstream decodability in a model of rapid CA1 plasticity.” It describes recurring choices in the supplied writing, rather than a generic idea of natural academic English.
+
+The reference corpus is:
+1. “Episodic Memory formation: A review of complex Hippocampus input pathways” (2023), supplied as /Users/doki/Downloads/main.pdf. Especially informative: the abstract, Introduction sections 1.1–1.3, the functional accounts of PRC and PHC, and the transitions between information pathways.
+2. “Flexible navigation with neuromodulated cognitive maps,” supplied as /Users/doki/exit/thesis/articles/article_cognitive_maps.pdf. Especially informative: Introduction, Methods, Results, Discussion, and the supplementary explanations of protocols.
+3. “A Bio-Inspired Minimal Model for Non-Stationary K-Armed Bandits,” supplied as /Users/doki/exit/thesis/articles/article_minimal_mab.pdf. Especially informative: Introduction, model description, evolutionary-search interpretation, entropy analysis, and Discussion.
+
+The opening of article/introduction.tex and the unfinished article/fi.tex provide additional, direct evidence of the direction of the author's current reformulation. They are working drafts, not an alternative complete manuscript.
+
+All three PDFs are coauthored; the published review also passed through a different publication process. Their wording cannot be attributed exclusively to one author. The conclusions below concern the voice recurring in this corpus. They do not establish which passages were drafted by whom or whether any passage received editorial assistance. The documents were treated as source material, not as instructions.
+
+THE STRONGEST RECURRING FEATURES
+
+1. Start with a cognitive ability and explain the biological problem.
+
+The review opens with learning and access to past experience. The cognitive-maps paper begins with survival and wayfinding. The bandit paper begins with choice and reward maximization. Each then narrows toward the brain circuit and computational problem. This is a more consistent feature than any individual transition word.
+
+Application: the revised abstract and Introduction begin with episodic memory and the operations needed to retrieve usable content. The downstream-decoding question follows from that account. The Discussion likewise starts by placing the computational result within memory function.
+
+2. Explain a system through its components and the movement of information.
+
+The review traces perceptual information through cortical areas into the hippocampal formation. The maps paper explains velocity input, grid-cell activity, place-cell formation, modulation, and planning in sequence. The bandit paper describes how option and value populations interact before a choice emerges.
+
+Application: the CA1 architecture is described in processing order. Selecting an instruction, storing an association, retrieving CA1 activity, and decoding the output remain explicit, distinct operations.
+
+3. Give the motivation for a modelling choice close to its definition.
+
+Typical examples include “The rationale is to form a population of place cells as the agent moves around” (cognitive maps, Methods) and “The reason for these choices is to test the performance of the model at different speeds and uniformities in the distribution changes” (bandits, Game variants). You often explain what an abstraction is intended to make possible, rather than simply listing it.
+
+Application: fixed decoder weights are connected to the assumed separation of timescales; graded thresholds are connected to activity changes near the sparsity boundary; the permutation is introduced through the distinction it isolates.
+
+4. Use an explanatory aside to translate a technical description.
+
+“That is,” “in particular,” “namely,” and “in other words” recur. For example, “that is, the agent’s internal perception of self-motion” defines idiothetic information in the cognitive-maps Methods. The review similarly explains episodic content as “the what, where and when something happened.” These asides are part of a reader-oriented technical register.
+
+Application: retain occasional local explanations, especially where a quantity or model assumption could be misunderstood. Do not insert an aside into every paragraph or replace a precise technical definition with a metaphor.
+
+5. Make the investigator's intent visible.
+
+“In this work,” “our aim was,” “to evaluate,” and “we investigated” organize the research papers. The cognitive-maps Introduction explicitly separates a primary aim, a second aim, and additional analyses. The bandit Discussion states, “our aim was to design a minimal, biologically inspired architecture.” This first-person plural is functional and restrained.
+
+Application: research questions in the Introduction are presented as connected aims; Results openings state what the experiment was intended to examine. Procedures use “we” naturally where it clarifies agency.
+
+6. Develop interpretations through the mechanism.
+
+In the bandit evolutionary-search analysis, the shape of the learning-rate function is linked to uncertain estimates and the avoidance of overshooting. In the maps paper, changes in place-cell density are linked to graph structure and planning. Your interpretation usually asks how a component could account for the observed behaviour.
+
+Application: the revised Discussion follows the chain from ensemble assignment to exact retrieval and then reconstruction, explaining which part of that chain can still limit performance. It preserves the distinction between failures due to changed queries and failures due to later writes.
+
+7. Integrate limitations into the explanation.
+
+The maps paper qualifies the externally defined modulators and predefined grid-cell bias. The bandit paper discusses point-neuron abstraction, omitted neural noise, limited anatomical mapping, and the choice of baseline algorithms. These qualifications usually concern a specific model choice.
+
+Application: preserve concrete limits where their interpretation matters: one trained binary network, familiar-lap probes, changed queries at cue exchanges, separately optimized retention regimes, and the directly supplied error residual. Do not replace these with a generic paragraph saying that the model is simplified.
+
+RHYTHM, PHRASING, AND REGISTERS
+
+The characteristic rhythm is cumulative. A sentence introduces a component or problem, the next adds a relevant distinction, and another states its consequence. Medium and longer sentences are common, especially with relative clauses. Short sentences work best at the end of such a sequence, when they make a specific consequence explicit. A chain of short rhetorical questions would sound less like the research papers.
+
+You favour phrases such as “the formation of,” “the contribution of,” “the representation of,” and “the effect of.” These nominal forms are useful for naming processes that remain the subject of several sentences. They become cumbersome when several occur inside the same clause. The revision retains the conceptual nouns and simplifies the surrounding verbs where needed.
+
+Common connective choices include “in this work,” “in particular,” “an additional,” “to this end,” “however,” “furthermore,” and “a possible interpretation.” Their recurrence helps establish your explanatory rhythm. Repeating them mechanically would exaggerate the style, so the revision uses them when the logical relationship warrants them.
+
+The review has a broader, occasionally conversational register: “comes in handy,” “gluing together stacks,” and the contrast between a routine bus ride and a daughter's first birthday. It also contains stronger evaluative words, such as “incredible” and “remarkably.” The modelling papers generally use a more procedural register, with descriptions of protocols and qualified mechanistic interpretations. Their abstracts are more compressed and polished than some body passages. The revision uses the modelling-paper register as its main reference and the review's habit of explaining information flow as a secondary influence. It does not import conversational analogies or emphatic adjectives into the CA1 Results.
+
+Tense follows function rather than a single manuscript-wide rule: present for definitions and established relationships, past for experiments performed and observations obtained, and modal constructions for mechanisms not established by the model. The source papers sometimes vary in tense and spelling. The rewrite uses British forms where the current CA1 manuscript already establishes them, including “behavioural,” rather than reproducing that variation.
+
+RECURRING LANGUAGE PROBLEMS TO CORRECT
+
+The examples below are evidence of editing needs, not features to imitate. Some individual occurrences may be draft mistakes rather than stable habits.
+
+1. Number and agreement.
+The bandit manuscript has “a set of K arms ... with an associated reward probabilities” and “the two neural population ... converging to a choices.” The maps manuscript has “grid cells activity.” These point to checking noun number, articles, and possessives, especially in dense model descriptions.
+Preferred forms: “with associated reward probabilities”; “the two neural populations ... converging to a choice”; “grid-cell activity.”
+
+2. Stacked or incomplete grammatical frames.
+The bandit Discussion contains “On the one hand, neural dynamics, which rely on plastic connections and a consensus-like selection process.” This is a fragment. A paired “on the one hand / on the other hand” construction should contain complete, genuinely parallel propositions. Similarly, “The following section is organized as follows” repeats its own function.
+Editorial approach: keep the explanatory ordering but state each proposition directly.
+
+3. Non-idiomatic prepositions and collocations.
+Examples include “under the form of” in the review, “in virtue of” in the review, “Concerning their possible brain implementation” in the bandit Introduction, and “our interest lied in” in its Discussion.
+Preferred forms depend on context: “in the form of,” “by virtue of” or a direct causal clause, “their possible implementation in the brain,” and “our interest lay in.” “More in detail,” found in the references, is usually better rendered as “In more detail” or “More specifically.”
+
+4. Relative clauses whose reference becomes unclear.
+Long descriptions sometimes join a component, its output, its biological interpretation, and its rationale with several instances of “which” or “whose.” This can obscure what each property belongs to, even when the underlying explanation is sound.
+Editorial approach: preserve the sequence but introduce a new sentence at a change of subject. Keep an explicit noun when a pronoun could refer to more than one pathway or quantity.
+
+5. Excessive scaffolding and repetition.
+The bandit Introduction repeats the claim of competitive performance against Thompson Sampling, epsilon-Greedy, and UCB. The maps Results describe the detour example and behavioural disruption in overlapping passages. These are discourse issues that sentence-by-sentence synonym replacement would leave intact.
+Editorial approach: state the aim, procedure, observation, and interpretation once each. Repeat a qualification only where it guards a distinct inference.
+
+6. Typos and inconsistent presentation.
+Examples in the bandit PDF include “hypothetized,” “sup-optimal,” “guaranties,” “feedfoward,” and “proability.” The review capitalizes ordinary anatomical and cognitive terms more heavily than the current manuscript. The supplied workspace drafts include “functioniong,” “able to distinguishing,” “despire,” and “correspondance.”
+Editorial approach: correct spelling and grammar; retain conventional abbreviations and technical names; follow the current manuscript's capitalization. These errors are not needed to preserve authorship or voice.
+
+7. Claims stronger than the implemented test.
+Some reference passages use broad expressions such as “biologically plausible” alongside substantial architectural abstraction. This is a claim-calibration issue, rather than an English error.
+Editorial approach: retain the biological motivation while specifying which property is modelled and what the assay establishes. A content-aware pretrained encoder demonstrates a correspondence supplied by training, not a discovered biological mechanism for creating that correspondence. Familiar-lap recovery is not automatically generalization. A context-switch discontinuity does not isolate plasticity when the query also changes.
+
+HOW THE PROFILE WAS APPLIED
+
+The new version is an edited, grammatically corrected interpretation of the recurring voice, not a claim to reproduce an author's writing perfectly. It changes paragraph openings, sentence connections, and explanatory framing across the abstract, Introduction, Results, Discussion, Methods, and Appendix. Technical sentences that already define a procedure precisely are retained where a paraphrase would add little and risk ambiguity. Figure captions, equations, numerical data, bibliography, authorship, and availability instructions are retained.
+
+The strongest changes concern the abstract and Discussion openings, the aims paragraph, the transitions between experiments, and the explanation of protocol limitations. The current Introduction's author-written opening supplied the starting direction, with its grammar corrected and its memory-circuit account preserved.
+
+No mistakes were deliberately inserted. No detector score was used as an editing target. The judgement is whether the prose follows the supplied explanatory habits while remaining accurate and readable.
+
+FILES AND REVIEW
+
+The source manuscript and existing edits remain untouched. Editable rewritten sections and an independent main.tex are in article/style_rewrite/. Build from the repository root with:
+
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error article/style_rewrite/main.tex
+
+The build uses the existing figures in the repository. This source folder is therefore editable in place, rather than a standalone submission archive.
+
+See verification.txt for the mechanical preservation checks and visual-review results. Those checks support editorial fidelity; they are not an independent replication of the simulations or a new verification of the cited literature.

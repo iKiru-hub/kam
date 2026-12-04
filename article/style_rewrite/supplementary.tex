@@ -1,0 +1,17 @@
+\appendix
+\section{Preserving instruction content while changing decoder coordinates}\label{app:permutation}
+In the random-instruction experiment, the association between the input and instruction is removed (Figure~\ref{fig:figure_1}). To examine the contribution of the coding scheme separately, we used a control that retained the same input-specific information while changing its CA1 coordinates. In the graded, 50-unit implementation, an autoencoder was trained for 1,024 epochs on 2,000 shuffled spatial--cue samples with 250 validation samples. Each of 20 seeds supplied 28 held-out patterns, written once in common order and tested after storage. Aligned targets, permuted targets and decoder controls shared inputs, write order and retrieval keys within each seed. The fixed EC--CA3 projection summed 29 independently sampled permutation matrices, each scaled by $1/50$. This balanced input participation across CA3 units and allowed repeated connections within a unit.
+
+The rationale for this control is that, for an encoder state $h$ and permutation matrix $P$, the permuted state $Ph$ still uniquely determines $h$. Nevertheless, a decoder with weights $D$ will generally produce different outputs for $h$ and $Ph$. Applying the corresponding column permutation $DP^{\mathsf T}$ restores the original mapping because $DP^{\mathsf T}Ph=Dh$. Starting from zero associative weights, the update equations also commute with row relabelling. The matched decoder therefore predicts the aligned reconstruction even when CA1 retrieves the stored instruction imperfectly.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Instruction and readout & Instruction-driven & Error-driven\\ \midrule
+Aligned & 0.880 & 0.872\\
+Permuted instruction & 0.247 & 0.178\\
+Permuted instruction and matched decoder & 0.880 & 0.872\\
+Instruction from a shuffled memory & 0.355 & 0.315\\
+No plasticity & 0.114 & 0.114\\ \bottomrule
+\end{tabular}
+\end{center}
+The values report mean output--target cosine, calculated by averaging over memories within seed and then across seeds. For both rules, restoring the correspondence between CA1 units and decoder weights recovered the aligned result. Thus, the control illustrates the contribution of decoder coordinates while preserving the information in the instruction.
