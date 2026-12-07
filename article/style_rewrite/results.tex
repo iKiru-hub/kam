@@ -1,55 +1,147 @@
 \section{Results}
 
 \subsection{Random instructive signals support storage but impair downstream reconstruction}
-We first investigated whether the formation of a CA1 field and retrieval of its population pattern are sufficient to reconstruct the original input. Behavioural timescale synaptic plasticity (BTSP) can induce and reshape CA1 place fields following dendritic plateaus \citep{bittner2017,milstein2021}. In our implementation, a plateau is approximated by an instructive signal (IS) that gates plasticity at the incoming synapses of a selected cell (Fig.~\ref{fig:figure_1}A--C). At each imposed write, weights from active CA3 inputs move towards one, while those from inactive inputs move towards zero. The learning rate $\alpha$ controls the contribution of the current pattern relative to the existing weights, while salience scales this update. With learning rate $\alpha=0.8$ and unit salience, the selected cell retains 20\% of its previous weight vector and incorporates 80\% of the current CA3 pattern (Eq.~\ref{eq:btsp}). This setting implements a strong single-presentation update; it does not determine how many neurons are recruited.
+We first investigated whether the formation of a CA1 field and retrieval of its population pattern are sufficient to reconstruct the original input.
+Behavioural timescale synaptic plasticity (BTSP) can induce and reshape CA1 place fields following dendritic plateaus \citep{bittner2017,milstein2021}.
+In our implementation, a plateau is approximated by an instructive signal (IS) that gates plasticity at the incoming synapses of a selected cell (Fig.~\ref{fig:figure_1}A--C).
+At each imposed write update event, weights from active CA3 inputs move towards 1, while those from inactive inputs move towards zero.
+The learning rate $\alpha$ controls the contribution of the current pattern relative to the existing weights, while a salience variable scales this update.
+With learning rate $\alpha=0.8$ and unit salience, the selected cell retains 20\% of its previous weight vector and incorporates 80\% of the current CA3 pattern (Eq.~\ref{eq:btsp}).
+This setting implements a strong single-presentation update paradigm.
 
-The architecture comprises an entorhinal input layer (EC-in), a fixed projection to CA3, plastic CA3-to-CA1 connections, and a fixed CA1-to-EC-out decoder (Fig.~\ref{fig:figure_1}D). To control population sparsity, we distinguish the number of available neurons from the number selected to respond strongly. The activation used during encoder training, termed \emph{sparsemoid}, ranks the weighted inputs to a population and places a sigmoid threshold between the $K$th and $(K+1)$th largest values. Here $K$ specifies a target count, while the sigmoid gain controls how sharply activity separates around that boundary. In these binary storage experiments, instructions and recalled states instead use hard top-$K$ selection, assigning one to the strongest $K$ neurons and zero to the remainder. The graded experiments below retain sparsemoid amplitudes (Methods, Section~\ref{sec:sparsemoid}).
+The architecture comprises an entorhinal input layer (EC-in), a fixed projection to CA3, plastic CA3-to-CA1 connections, and a fixed CA1-to-EC-out decoder (Fig.~\ref{fig:figure_1}D).
+In order to control population sparsity, we introduced a competition mechanism expressed through the activation functions, identifying a subset of strongly active neurons among the the available ones.
+The activation used during encoder training, termed \emph{sparsemoid}, ranks the weighted inputs to a population and places a sigmoid threshold between the $K$th and $(K+1)$th largest values.
+Here $K$ specifies a target count, while the sigmoid gain controls how sharply activity separates around that boundary.
+In these binary storage experiments, instructions and recalled states instead use hard top-$K$ selection, assigning one to the strongest $K$ neurons and zero to the remainder.
+The graded experiments below retain sparsemoid amplitudes (Methods, Section~\ref{sec:sparsemoid}).
 
-EC-in combines spatially structured activity and sensory binary patterns (Fig.~\ref{fig:figure_1}E), represented by 100 spatial and 160 sensory neurons, of which 8 and 40 are active, respectively. These input counts are imposed by the stimulus generator. Within the network, the chosen population sizes and hard selection counts give CA3 and CA1 codes with 48 of 260 and 64 of 512 active neurons. Thus, the reported counts specify the operating configuration; they are not population sizes or sparsities learned by sparsemoid. Using the same counts in both instruction conditions keeps ensemble size fixed while varying its membership.
+EC-in combines spatially structured activity and sensory binary patterns (Fig.~\ref{fig:figure_1}E), represented by 100 spatial and 160 sensory neurons, of which 8 and 40 are active, respectively.
+These input counts are imposed by the stimulus generator.
+Within the network, the chosen population sizes and hard selection counts give CA3 and CA1 codes with 48 of 260 and 64 of 512 active neurons.
+Thus, the reported counts specify the operating configuration; they are not population sizes or sparsities learned by sparsemoid.
+Using the same counts in both instruction conditions keeps ensemble size fixed while varying its membership.
 
-To represent a downstream pathway changing more slowly than BTSP, the pretrained decoder is held fixed during the memory experiments. Its sigmoid output is thresholded at 0.5 to obtain the binary EC-out pattern, without imposing a fixed output activity count. Reconstruction is quantified by the cosine similarity between EC-in and EC-out. For these binary patterns, a value of one denotes an exact nonempty match, while unrelated patterns can have a positive similarity because some active units overlap by chance. We therefore interpret reconstruction relative to random outputs with matched activity counts.
+To represent a downstream pathway changing more slowly than BTSP, the pretrained decoder is held fixed during the memory experiments.
+Its sigmoid output is thresholded at 0.5 to obtain the binary EC-out pattern, without imposing a fixed output activity count.
+Reconstruction is quantified by the cosine similarity between EC-in and EC-out.
+For these binary patterns, a value of 1 denotes an exact nonempty match, while unrelated patterns can have a positive similarity because some active units overlap by chance.
+We therefore interpret reconstruction relative to random outputs with matched activity counts.
 
-As an initial illustration, we examined field formation and relocation in a single CA1 neuron (Fig.~\ref{fig:figure_1}F1). We repeated the same spatial and sensory inputs over 16 laps of a 100-step circular track. The example neuron's incoming weights were restored to their original random values, while the competing population retained its familiarized weights, leaving the example cell silent at baseline. An instruction at step 25 of lap 3 induced a field near that location, which persisted on subsequent laps without further instruction. A second instruction at step 70 of lap 10 relocated the field. The incoming weights retained weaker connections from previous states alongside the newly imprinted CA3 pattern (Fig.~\ref{fig:figure_1}F2). This example illustrates targeted field formation with mixed spatial--sensory input. In particular, the ordering of CA3 neurons in F2 indexes the incoming connections and does not represent a spatial coordinate.
+As an initial illustration, we examined field formation and relocation in a single CA1 neuron (Fig.~\ref{fig:figure_1}F1).
+We repeated the same spatial and sensory inputs over 16 laps of a 100-step circular track.
+The example neuron's incoming weights were restored to their original random values, while the competing population retained its familiarized weights, leaving the example cell silent at baseline.
+An instruction at step 25 of lap 3 induced a field near that location, which persisted on subsequent laps without further instruction.
+A second instruction at step 70 of lap 10 relocated the field.
+The incoming weights retained weaker connections from previous states alongside the newly imprinted CA3 pattern (Fig.~\ref{fig:figure_1}F2).
+This example illustrates targeted field formation with mixed spatial--sensory input.
+In particular, the ordering of CA3 neurons in F2 indexes the incoming connections and does not represent a spatial coordinate.
 
 % Keep the overview and its caption together on a dedicated page.
 \newgeometry{top=1cm,bottom=1.2cm,right=2cm,left=2cm}
 \begin{figure}[p]
     \centering
     \includegraphics[width=0.95\linewidth]{../../figures/figure1plots/figure_1.pdf}
-    \caption{\textbf{BTSP forms receptive fields, but random instructions do not preserve decodability through a fixed decoder.} \textbf{A}, An instruction gates changes to incoming CA3--CA1 weights. \textbf{B}, In the model, instructed synapses move towards one for active CA3 inputs and zero for inactive inputs. \textbf{C}, Scalar weight update; at $\alpha=0.8$ and unit salience, a fully instructed cell retains 20\% of its previous weights. \textbf{D}, The retrieval circuit, shared by random and encoder instruction conditions. Only CA3--CA1 weights change during storage; recall uses no instruction or plasticity. \textbf{E}, Spatial and sensory input components. \textbf{F1}, One CA1 neuron's activity across 16 identical laps; instructions at lap 3/step 25 and lap 10/step 70 induce and relocate its field against a familiar competing population. \textbf{F2}, Its incoming weights before induction and after each instruction; the horizontal axis indexes CA3 neurons. \textbf{G1}, First prespecified input and immediate reconstruction under random instruction. \textbf{G2}, Reconstruction for 1,000 sequential write--replay trials and random outputs matched to target or decoded activity counts. CA1 retrieves every instruction exactly, while reconstruction remains near the output-count-matched null.}
+    \caption{\textbf{BTSP forms receptive fields, but random instructions do not preserve decodability through a fixed decoder.}
+    \textbf{A}: an instruction gates changes to incoming CA3--CA1 weights.
+    \textbf{B}: in the model, instructed synapses move towards 1 for active CA3 inputs and zero for inactive inputs.
+    \textbf{C}: scalar weight update; at $\alpha=0.8$ and unit salience, a fully instructed cell retains 20\% of its previous weights.
+    \textbf{D}: the retrieval circuit, shared by random and encoder instruction conditions. Only CA3--CA1 weights change during storage; recall uses no instruction or plasticity.
+    \textbf{E}: spatial and sensory input components.
+    \textbf{F1}: one CA1 neuron's activity across 16 identical laps; instructions at lap 3/step 25 and lap 10/step 70 induce and relocate its field against a familiar competing population.
+    \textbf{F2}: its incoming weights before induction and after each instruction; the horizontal axis indexes CA3 neurons.
+    \textbf{G1}: first prespecified input and immediate reconstruction under random instruction.
+    \textbf{G2}: reconstruction for 1,000 sequential write--replay trials and random outputs matched to target or decoded activity counts. CA1 retrieves every instruction exactly, while reconstruction remains near the output-count-matched null.}
     \label{fig:figure_1}
 \end{figure}
 \restoregeometry
-We then tested whether an arbitrary CA1 instruction could support both accurate retrieval and downstream reconstruction. Starting from the original random CA3-to-CA1 matrix, we sequentially presented 1,000 independently sampled inputs. Each input received one BTSP write with an independent random instruction activating 64 of 512 CA1 neurons. Immediately afterwards, the same input was presented without instruction or plasticity, before storing the next pattern. In this way, memories accumulated in a common network without resets, while the decoder remained unchanged. Figure~\ref{fig:figure_1}G1 shows the first sampled input and its immediate reconstruction; this example was selected before examining reconstruction quality.
+We then tested whether an arbitrary CA1 instruction could support both accurate retrieval and downstream reconstruction.
+Starting from the original random CA3-to-CA1 matrix, we sequentially presented 1,000 independently sampled inputs.
+Each input received one BTSP write with an independent random instruction activating 64 of 512 CA1 neurons.
+Immediately afterwards, the same input was presented without instruction or plasticity, before storing the next pattern.
+In this way, memories accumulated in a common network without resets, while the decoder remained unchanged.
+Figure~\ref{fig:figure_1}G1 shows the first sampled input and its immediate reconstruction; this example was selected before examining reconstruction quality.
 
-On all 1,000 immediate replays, CA1 reproduced the assigned random instruction exactly. Nevertheless, reconstruction of the original input in EC-out was poor. Mean input--output cosine was 0.203 (Fig.~\ref{fig:figure_1}G2), compared with 0.222 for independent random outputs with the target activity counts and 0.207 for a null matched to each decoded output's spatial and sensory counts. The latter control accounts for differences between target and decoded-output sparsity. Thus, an accurately retrieved CA1 instruction did not by itself allow the fixed decoder to recover the input. In this condition, the instruction was independent of input content and did not necessarily follow the decoder's learned coding scheme. We therefore considered whether content-aware instructions could specify CA1 patterns that the same readout could interpret.
+For all 1,000 immediate replays, CA1 reproduced the target random instruction exactly.
+Nevertheless, reconstruction of the original input in EC-out was poor.
+Mean input--output cosine was 0.203 (Fig.~\ref{fig:figure_1}G2), compared with 0.222 for independent random outputs with the target activity counts and 0.
+207 for a null matched to each decoded output's spatial and sensory counts.
+The latter control accounts for differences between target and decoded-output sparsity.
+Thus, an accurately retrieved CA1 instruction did not by itself allow the fixed decoder to recover the input.
+In this condition, the instruction was independent of input content and did not necessarily follow the decoder's learned coding scheme.
+We therefore considered whether content-sensitive instructions could specify CA1 patterns that the same readout could interpret.
 
 \subsection{Encoder-derived instructions support accurate immediate reconstruction}
-To examine the contribution of the instruction, we repeated the same 1,000 writes from the same initial weights, changing only the selection of the 64 instructed CA1 neurons. Here, a pretrained encoder generated an input-specific instruction in the coding scheme learned jointly with the fixed decoder (Fig.~\ref{fig:figure_2}A). During replay, the CA3 pathway had to recover this state without input from the encoder.
+To examine the contribution of the instruction, we repeated the same 1,000 write updates from the same initial weights, changing only the selection of the 64 instructed CA1 neurons.
+Here, a pretrained encoder generated an input-specific instruction in the coding scheme learned jointly with the fixed decoder (Fig.~\ref{fig:figure_2}A).
+During replay, the CA3 pathway had to recover this state without input from the encoder.
 
-For the first input, reconstruction cosine was 0.896 (Fig.~\ref{fig:figure_2}B). Across the full sequence, the mean increased from 0.203 with random instructions to 0.866 with encoder-derived instructions (SD 0.033 across inputs), while both random-output baselines remained low (Fig.~\ref{fig:figure_2}C). In both instruction conditions, CA1 recovered the assigned pattern exactly on every immediate replay. In the encoder-derived condition, decoding the retrieved state therefore produced the same output as decoding the encoder instruction directly. The remaining immediate reconstruction error originated in the pretrained pathway.
+For the first input, reconstruction cosine was 0.896 (Fig.~\ref{fig:figure_2}B).
+Across the full sequence, the mean increased from 0.
+203 with random instructions to 0.866 with encoder-derived instructions (SD 0.033 across inputs), while both random-output baselines remained low (Fig.~\ref{fig:figure_2}C).
+In both instruction conditions, CA1 recovered the assigned pattern exactly on every immediate replay.
+In the encoder-derived condition, decoding the retrieved state therefore produced the same output as decoding the encoder instruction directly.
+The remaining immediate reconstruction error originated in the pretrained pathway.
 
-An additional analysis concerned the effect of later writes on previously stored inputs. After each write, we probed every stored pattern, including the newest one, and compared the recalled CA1 activity with its original instruction. The first checkpoint contributes one probe, the second two, and so on, giving 500,500 pattern--checkpoint pairs from the same storage sequence. Across these pairs, greater alignment with the original instruction was associated with better reconstruction (Pearson $r=0.806$, Fig.~\ref{fig:figure_2}D). Both quantities declined with memory age. After 10, 50 and 100 subsequent writes, mean reconstruction cosine was 0.518, 0.267 and 0.253, respectively. Within the same age groups, the corresponding correlations between alignment and reconstruction were 0.660, 0.506 and 0.503. Thus, although the pooled relationship includes a shared age trend, the association was also present among memories of equal age in this sequence. A complementary control consistently permuted the encoder coordinates, retaining the information in each instruction but reducing reconstruction until the decoder columns were permuted to match (Appendix~\ref{app:permutation}).
+An additional analysis concerned the effect of later updates on previously stored inputs.
+After each write, we probed every learned input, including the newest one, and compared the recalled CA1 activity with its original instruction pattern.
+The first checkpoint contributes one probe, the second two, and so on, giving 500,500 pattern--checkpoint pairs from the same storage sequence.
+Across these pairs, greater alignment with the original instruction was associated with better reconstruction (Pearson $r=0.806$, Fig.~\ref{fig:figure_2}D).
+Both quantities decreased with memory age.
+After 10, 50 and 100 subsequent writes, mean reconstruction cosine was 0.518, 0.267 and 0.253, respectively.
+Within the same age groups, the corresponding correlations between alignment and reconstruction were 0.660, 0.506 and 0.503.
+Thus, although the pooled relationship includes a shared age trend, the association was also present among memories of equal age in this sequence.
+A complementary control was designed to consistently permuted the encoder coordinates, retaining the information in each instruction but reducing reconstruction until the decoder columns were permuted to match (Appendix~\ref{app:permutation}).
 
 \clearpage
 \begin{figure}[p]
     \centering
     \includegraphics[width=0.95\linewidth]{../../figures/figure2plots/figure_2.pdf}
-    \caption{\textbf{Encoder-derived instructions support immediate reconstruction and track later recall.} \textbf{A}, Write and recall phases. During writing, the input supplies both a CA3 key and a content-aware CA1 instruction through the encoder; these signals update the associative weights. The encoder and CA1-to-EC-out decoder are pretrained and held fixed during storage and recall; the EC-in-to-CA3 projection is also fixed. Recall proceeds through CA3 and CA1 without instruction or plasticity. \textbf{B}, First prespecified input and immediate EC-out reconstruction after one encoder-instructed BTSP write; input--output cosine similarity is 0.896. Green and orange indicate spatial and sensory neurons, respectively. \textbf{C}, Immediate reconstruction for 1,000 sequential write-and-replay trials with $\alpha=0.8$ and unit salience at each write. Encoder-derived instructions activate 64 of 512 CA1 neurons. The purple distribution has mean cosine similarity 0.866; random outputs matched to target activity counts or decoded output activity counts have means 0.222 and 0.216, respectively. These grey controls are random-output baselines, not the random-instruction experiment in Figure \ref{fig:figure_1}G2. \textbf{D}, Reconstruction versus alignment between recalled CA1 activity and the original encoding instruction across all stored-pattern probes at each of 1,000 successive storage checkpoints. Each point represents one pattern--checkpoint pair (500,500 pairs from one storage sequence); colour indicates the number of subsequent writes since that pattern was stored. Immediate replay has alignment 1, whereas later recall spans a range of alignments, with higher alignment associated with better reconstruction. In B--D, reconstruction is the cosine similarity between the original binary EC-in target and EC-out thresholded at 0.5, without output top-K selection; all retrieval cues are intact.}
+    \caption{\textbf{Encoder-derived instructions support immediate reconstruction and track later recall.}
+    \textbf{A}: write and recall phases. During writing, the input supplies both a CA3 key and a contextual CA1 instruction through the encoder; these signals update the associative weights. The encoder and CA1-to-EC-out decoder are pretrained and held fixed during storage and recall; the
+    projections from EC-in to CA3 are also fixed. Recall proceeds through CA3 and CA1 without instruction or plasticity.
+    \textbf{B}: first provided input and subsequent EC-out reconstruction after one encoder-instructed BTSP write; input--output cosine similarity is 0.896. Green and orange indicate spatial and sensory neurons, respectively.
+    \textbf{C}: immediate reconstruction for 1,000 sequential write-and-replay trials with $\alpha=0.8$ and unit salience at each write. Encoder-derived instructions activate 64 of 512 CA1 neurons. The purple distribution has mean cosine similarity 0.866; random outputs matched to target activity
+    counts or decoded output activity counts have means 0.222 and 0.216, respectively, with the grey controls being random-output baselines.
+    \textbf{D}: reconstruction versus alignment between recalled CA1 activity and the original encoding instruction across all probes of learned patterns at each of 1,000 successive memory checkpoints. Each point represents one pattern--checkpoint pair (500,500 pairs from one storage sequence);
+colour indicates the number of subsequent writes since that pattern was stored. Immediate replay has alignment 1, whereas later recall spans a range of alignments, with higher alignment associated with better reconstruction. In B--D, reconstruction is the cosine similarity between the original
+binary EC-in target and EC-out thresholded at 0.5, without output top-K selection; all retrieval cues stay intact.}
     \label{fig:figure_2}
 \end{figure}
 
 \FloatBarrier
 \subsection{Cue exchange changes CA1 tuning on a familiar track}
-We next investigated how CA1 tuning changes when the identity of familiar sensory cues is altered. For this purpose, we used a graded CA1 population on a circular track with two cue locations, exchanging the cues every ten laps (Fig.~\ref{fig:track}A). Separate channels represented medial entorhinal cortex (MEC)-like spatial activity and lateral entorhinal cortex (LEC)-like sensory input. Here, sparsemoid retains graded responses around the sparsity boundary rather than converting every neuron to an active or inactive state. This allows us to examine changes in response amplitude alongside changes in spatial tuning. At each position, the instruction-driven rule associated the current CA3 key with the encoder state. Frozen probes of the two contexts revealed a variety of responses: some neurons maintained a peak near the same position, while others shifted their field or changed their response amplitude. Figure~\ref{fig:track}B illustrates these changes using the same neuron order in both contexts.
+Next, we investigated how CA1 tuning changes when the identity of familiar sensory cues is altered.
+For this purpose, we used a graded CA1 population on a circular track with two cue locations, exchanging the cues every ten laps (Fig.~\ref{fig:track}A).
+The provided input vector was partitioned into a representation of medial entorhinal cortex (MEC)-like spatial activity and lateral entorhinal cortex (LEC)-like sensory content.
+Here, sparsemoid retains graded responses around the sparsity boundary rather than converting every neuron to an active or inactive state.
+This allows examination of changes in response amplitude alongside changes in spatial tuning.
+At each position, the instruction-driven rule associated the current CA3 key with the encoder state.
+Frozen vector probes of the two contexts revealed a variety of responses: a subset of neurons maintained an activation peak near the same location, while others shifted their field or changed their response amplitude.
+Figure~\ref{fig:track}B illustrates these changes using the same neuron order in both contexts.
 
-Tuning similarity compares each cell's mean-centred spatial profiles on consecutive laps: one indicates the same profile up to a positive scale, whereas lower values indicate less agreement in spatial shape. Across 20 paired seeds, mean consecutive-lap tuning similarity was 0.365 at the three exchanges, compared with 0.845 at the corresponding boundaries in a fixed-cue control (Fig.~\ref{fig:track}C). The mean paired difference was $-0.479$ (95\% CI $[-0.498,-0.461]$). In a second realization aligned to the exchanges, similarity decreased to 0.375 on the first lap with the new cues and recovered to 0.769 on the next lap (Fig.~\ref{fig:track}D). This recovery indicates increasing agreement between successive maps under the new cue assignment. However, the retrieval input itself also changes at each exchange. The boundary discontinuity therefore reflects both the different query and any changes introduced by intervening learning.
+Tuning similarity is used to compare each cell's mean-centred spatial profiles on consecutive laps, in which 1 indicates the same profile up to a positive scale, whereas lower values indicate less alignment in spatial shape.
+Across 20 paired seeds, mean consecutive-lap tuning similarity was 0.365 at the three exchanges, compared with 0.845 at the corresponding boundaries in a fixed-cue control (Fig.~\ref{fig:track}C).
+The mean paired difference was $-0.479$ (95\% CI $[-0.498,-0.461]$).
+In a second run aligned to the exchanges, similarity decreased to 0.375 on the first lap with the new cues and recovered to 0.769 on the next lap (Fig.~\ref{fig:track}D).
+This recovery indicates increasing agreement between successive maps under the new cue assignment.
+However, the retrieval input itself also changes at each exchange.
+The boundary discontinuity therefore reflects both the different query and any changes introduced by intervening learning.
 
-To characterize the final responses, we compared the frozen spatial profiles across contexts together with their changes in activity. Cross-context spatial similarity covered a broad range, with more similar profiles tending to accompany smaller activity changes (Fig.~\ref{fig:track}E). For each network, we correlated spatial similarity with mean absolute cue modulation across its 50 cells. The median Pearson correlation over 20 seeds was $-0.69$ (interquartile range $-0.76$ to $-0.64$). This relationship is descriptive, since both measurements are derived from the same pair of context maps.
+To characterize the final responses, the frozen spatial profiles are compared across contexts together with their changes in activity.
+Cross-context spatial similarity covered a broad range, with more similar profiles tending to accompany smaller activity changes (Fig.~\ref{fig:track}E).
+For each network, we correlated spatial similarity with mean absolute cue modulation across its 50 cells.
+The median Pearson correlation over 20 seeds was $-0.69$ (interquartile range $-0.76$ to $-0.64$).
+This relationship is descriptive, since both measurements are derived from the same pair of context maps.
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{../../figures/figure3plots/figure_3.pdf}
-\caption{\textbf{CA1 responses when two cues exchange positions.} \textbf{A}, Spatial (MEC-like) and cue (LEC-like) inputs on the circular track. \textbf{B}, Mean activity across 20 frozen probe laps per context in a separate 500-cell illustration. Cells are sorted by peak position in context A, with the same row order and colour limits for both contexts. Vertical lines mark the cue locations. \textbf{C}, Mean similarity between consecutive tuning curves with and without cue exchange. \textbf{D}, The same comparison aligned to the first lap after each exchange (lap zero), using separate simulation substreams. Curves and shading give the mean and SEM across 20 seeds, averaging the three exchanges within seed in D. \textbf{E}, Cross-context similarity of mean-centred tuning and mean absolute activity change for 50 cells in each of 20 seeds. Each point is one of 50 cells from one of 20 seeds. Cells from the same seed share a network. All panels use instruction-driven plasticity.}\label{fig:track}
+\caption{\textbf{CA1 responses when two cues exchange positions.}
+    \textbf{A}: spatial (MEC-like) and cue (LEC-like) inputs on the circular track.
+    \textbf{B}: mean activity across 20 frozen probe laps per context in a separate 500-cell illustration. Cells are sorted by peak position in context A, with the same row order and colour limits for both contexts. Vertical lines mark the cue locations.
+    \textbf{C}: mean similarity between consecutive tuning curves with and without cue exchange.
+    \textbf{D}: the same comparison aligned to the first lap after each exchange (lap zero), using separate simulation substreams. Curves and shading give the mean and SEM across 20 seeds, averaging the three exchanges within seed in D.
+    \textbf{E}: cross-context similarity of mean-centred tuning and mean absolute activity change for 50 cells in each of 20 seeds. Each point is one of 50 cells from one of 20 seeds. Cells from the same seed share a network. All panels use instruction-driven plasticity.}\label{fig:track}
 \end{figure}
 
 \subsection{The plasticity rule affects retention and the resolution of spatial recall}

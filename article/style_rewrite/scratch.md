@@ -1,0 +1,3 @@
+- [ ] change fan-in
+- [ ] change write
+- [ ] content-aware or context?

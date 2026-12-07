@@ -131,26 +131,37 @@ For memory age $a$, we summarized the $1000-a$ probes taken exactly $a$ writes a
 Within-age means and Pearson correlations describe inputs sharing the same network history.
 
 \subsection{Graded track model and update equations}
-For the graded experiments, the architecture contained 50 EC and 50 CA3 units. CA1 contained 50 units with target sparsity five, except in the 500-cell illustration with target sparsity 50.
+For the graded experiments, the architecture contained 50 EC and 50 CA3 units.
+CA1 contained 50 units with target sparsity five, except in the 500-cell illustration with target sparsity 50.
 Both CA1 configurations therefore have nominal sparsity 10\%, allowing the larger illustration to retain the same target fraction.
-Activity followed Eq.~\eqref{eq:sparsemoid}; these target counts identify the rank boundary rather than an exact number of nonzero responses. The finite gains permit differences in response amplitude that are absent from the hard binary code.
+Activity followed Eq.~\eqref{eq:sparsemoid}; these target counts identify the rank boundary rather than an exact number of nonzero responses.
+The finite gain values permit differences in response amplitude that are absent from the hard binary code.
 
-The bias-free autoencoder used gain 25 for both the sparse hidden activation and the sigmoid output. The hidden gain governs contrast around the population-relative threshold, while the output gain governs contrast around zero preactivation without fixing output sparsity. These gains were held at the reference values while encoder and decoder weights were learned by minimizing mean squared reconstruction error using Adam (step size 0.001, batch size 64). The optimizer step size controls pretraining and is separate from the associative learning rate used after the encoder and decoder are frozen.
+The bias-free autoencoder used gain 25 for both the sparse hidden activation and the sigmoid output.
+The hidden gain modulates contrast around the population-relative threshold, while the output gain modulates contrast around zero preactivation without fixing output sparsity.
+These gains were held at the reference values while encoder and decoder weights were learned by minimizing mean squared reconstruction error using the Adam optimizer (step size 0.001, batch size 64), whose step size controls pretraining and is separate from the associative learning rate used after the encoder and decoder are frozen.
 
-Track encoders were trained on the training laps for 256 epochs, after which both encoder and decoder weights were frozen. Minibatches were reshuffled at every epoch. We selected the final epoch and evaluated validation reconstruction error afterwards, without early stopping. For cue exchange, pretraining used the 40 alternating-context laps (2,000 position samples), with ten separately generated validation laps in the original context. The resulting encoder was shared by the exchange and fixed-context storage conditions. For dropout, pretraining used the 20 clean storage laps (1,000 samples), with five separately generated validation laps. The track assays therefore concern learning and retrieval within a familiar input distribution. In particular, the final-lap dropout test does not evaluate generalization to an unseen trajectory. Track output was evaluated using graded sigmoid activity, whereas Figures~\ref{fig:figure_1} and~\ref{fig:figure_2} used binary thresholding.
+Track encoders were trained on the training laps for 256 epochs, after which both encoder and decoder weights were frozen.
+Minibatches were reshuffled at every epoch.
+We selected the final epoch and evaluated validation reconstruction error afterwards, without early stopping.
+For cue exchange, pretraining used the 40 alternating-context laps (2,000 position samples), with ten separately generated validation laps in the original context.
+The resulting encoder was shared by the exchange and fixed-context storage conditions.
+For dropout, pretraining used the 20 clean storage laps (1,000 samples), with five separately generated validation laps.
+The track experiments therefore concern learning and retrieval within a familiar input distribution.
+In particular, the final-lap dropout test does not evaluate generalization to an unseen trajectory.
+Track output was evaluated using graded sigmoid activity, whereas Figures~\ref{fig:figure_1} and~\ref{fig:figure_2} used binary thresholding.
 
-The 50-dimensional track input was divided equally into 25 MEC-like and 25 LEC-like units, separating spatial and sensory features so that either modality could later be removed selectively. For position
-$p\in\{0,\ldots,L-1\}$ on a circular track of length $L=50$, circular distance
-was $d_L(p,\mu)=\min(|p-\mu|,L-|p-\mu|)$. MEC unit $i$ had a preferred position
-$\mu_i$ from an even tiling of the track and Gaussian activation probability
+The 50-dimensional track input was divided equally into 25 MEC-like and 25 LEC-like units, separating spatial and sensory features so that either modality could later be removed selectively.
+For position $p\in\{0,\ldots,L-1\}$ on a circular track of length $L=50$, circular distance was $d_L(p,\mu)=\min(|p-\mu|,L-|p-\mu|)$.
+MEC unit $i$ had a preferred position $\mu_i$ from an even tiling of the track and Gaussian activation probability
 \begin{equation}
 g_i(p)=\exp\!\left[-\frac{1}{2}
  \left(\frac{d_L(p,\mu_i)}{\sigma_{\mathrm{MEC}}}\right)^2\right],
 \qquad \sigma_{\mathrm{MEC}}=5.
 \end{equation}
-The width $\sigma_{\mathrm{MEC}}$ is measured in track-position bins and controls the spread of spatial activation probabilities, rather than enforcing a fixed number of active MEC units. We rounded $g_i(p)$ to three decimal places and used it as the probability of an independent Bernoulli draw for each MEC unit. Two fixed,
-non-overlapping 25-dimensional LEC cue templates $q_1$ and $q_2$ were centered
-at $c_1=10$ and $c_2=30$. Cue $j$ was present with probability
+The width $\sigma_{\mathrm{MEC}}$ is measured in track-position bins and controls the spread of spatial activation probabilities, rather than enforcing a fixed number of active MEC units.
+We rounded $g_i(p)$ to three decimal places and used it as the probability of an independent Bernoulli draw for each MEC unit.
+Two fixed, non-overlapping 25-dimensional LEC cue templates $q_1$ and $q_2$ were centered at $c_1=10$ and $c_2=30$. Cue $j$ was present with probability
 \begin{align}
 g_j^{\mathrm{cue}}(p)
  &=\exp\!\left[-\frac{1}{2}
@@ -158,37 +169,114 @@ g_j^{\mathrm{cue}}(p)
 P_j(p)&=\operatorname{clip}_{[0,1]}
  \left\{2\sigma\!\left(40[g_j^{\mathrm{cue}}(p)-0.1]\right)-1\right\}.
 \end{align}
-The cue envelope has width 4 position bins; its sigmoid gain 40 and offset 0.1 control the conversion from spatial proximity to cue-presence probability. These parameters belong to stimulus generation and are distinct from the neural sparsemoid gains. The LEC block started at zero at each position. We tested the two cue locations in order and assigned the template at each location whose Bernoulli draw was positive. The complete entorhinal target was the
-concatenation $x_{\mathrm{EC}}(p)=[x_{\mathrm{MEC}}(p);
-x_{\mathrm{LEC}}(p)]$. Through this stochastic construction, individual laps differed while retaining the same underlying spatial and cue statistics.
+The cue object has width 4 position bins; its sigmoid gain 40 and offset 0.1 control the conversion from spatial proximity to cue-presence probability.
+These parameters belong to stimulus generation and are distinct from the neural sparsemoid gains.
+The LEC block started at zero at each position.
+We tested the two cue locations in order and assigned the template at each location whose Bernoulli draw was positive.
+The complete entorhinal target was the concatenation $x_{\mathrm{EC}}(p)=[x_{\mathrm{MEC}}(p); x_{\mathrm{LEC}}(p)]$.
+Through this stochastic construction, individual laps differed while retaining the same underlying spatial and cue statistics.
 
-Each cue template activated a separate block of
-$\lfloor25/2\rfloor=12$ LEC units; the remaining unit was unused. Thus, the cue-template count follows from partitioning the sensory input between two non-overlapping identities, independently of CA1 target sparsity.
+Each cue template activated a separate block of $\lfloor25/2\rfloor=12$ LEC units, with the remaining unit being inactive.
+Thus, the cue-template count follows from partitioning the sensory input between two non-overlapping cue patterns, independently of CA1 target sparsity.
 
+In the graded track model, the wiring algorithm used 29 EC input indices per CA3 unit and preferentially drew from EC units with remaining connection level.
+When the pool contained fewer than 29 units, the algorithm filled the remaining slots from the full EC population.
+Repeated indices within a row defined a single synapse of weight $1/50$.
+The shared reference configuration used CA3 target sparsity three and gain $170.6$.
+Here, sparsity sets the rank boundary for the retrieval key, while gain sets the sharpness around that boundary.
+CA3--CA1 weights started at zero, with reference learning rate 0.092 and CA1 recall gain 41.8.
+The latter controls the activation of the recalled CA1 state and is distinct from the encoder gain used to generate its target.
+These convergence, sparsity, gain and learning-rate values specify a common operating basis for comparing update rules; they were fixed and shared across rules in the track experiments.
+The separately optimized retention regimes are described below.
 
-In the graded track model, the wiring algorithm requested 29 EC input indices per CA3 unit and preferentially drew from EC units with remaining connection quota. When the pool contained fewer than 29 units, the algorithm filled the remaining slots from the full EC population. Repeated indices within a row defined a single synapse of weight $1/50$. The shared reference configuration used CA3 target sparsity three and gain 170.6. Here, sparsity sets the rank boundary for the retrieval key, while gain sets the sharpness around that boundary. CA3--CA1 weights started at zero, with reference learning rate 0.092 and CA1 recall gain 41.8. The latter controls the activation of the recalled CA1 state and is distinct from the encoder gain used to generate its target. These fan-in, sparsity, gain and learning-rate values specify a common operating point for comparing update rules; they were fixed and shared across rules in these track assays. The separately optimized retention regimes are described below.
-
-The learning rate controls how far weights move on each presentation, whereas activation gain controls the response produced by the current weights. The instruction-driven rule used Eq.~\eqref{eq:btsp} with graded $\mathbf{x}_{\mathrm{IS}}$ and $\mathbf{x}_{\mathrm{ET}}$ and $R=1$. The error-driven rule computed pre-write $\mathbf{x}_{\mathrm{CA1}}$ and residual $\boldsymbol{\epsilon}=\mathbf{x}_{\mathrm{IS}}-\mathbf{x}_{\mathrm{CA1}}$. With $[u]_+=\max(u,0)$, it applied
+The learning rate controls how far weights move on each presentation, whereas activation gain influence the response produced by the current weights.
+The instruction-driven rule used Eq.~\eqref{eq:btsp} with graded $\mathbf{x}_{\mathrm{IS}}$ and $\mathbf{x}_{\mathrm{ET}}$ and $R=1$.
+The error-driven rule computed pre-write $\mathbf{x}_{\mathrm{CA1}}$ and residual $\boldsymbol{\epsilon}=\mathbf{x}_{\mathrm{IS}}-\mathbf{x}_{\mathrm{CA1}}$.
+With $[u]_+=\max(u,0)$, it applied
 \begin{equation}
 \Delta W_{ij}=\alpha x_{\mathrm{ET},j}\{[\epsilon_i]_+(1-W_{ij})-[-\epsilon_i]_+W_{ij}\},
 \end{equation}
-clipping the updated weights to $[0,1]$. Each position produced a sequential write. For evaluation, plasticity was paused so that probing did not alter the learned circuit.
+clipping the updated weights to $[0,1]$.
+Each position produced a sequential write.
+For evaluation, plasticity was paused so that probing did not alter the learned circuit.
 
 \subsection{Track probes, replication and uncertainty}
-To test cue exchange, we alternated assignments in ten-lap blocks over 40 laps. Within each seed, the fixed-assignment control shared the pretrained encoder and decoder, spatial trajectory, and EC--CA3 wiring. Forty laps divided into ten-lap context blocks produce the three exchange boundaries used in the analysis. After each training lap the scheduled context was probed with plasticity frozen. Consecutive-lap similarity was the cosine between each cell's position profiles after subtracting their respective means, averaged over cells. The three boundary transitions were averaged within each seed. The two context probe laps were generated once per seed with a common spatial random stream and reused after every learned lap; probes therefore did not introduce new sampling noise at each checkpoint. At an exchange boundary, the scheduled-context protocol changes both the probe context and the inputs used for intervening learning. The comparison therefore measures their combined effect and does not isolate the instantaneous sensory response from subsequent plasticity. The event-aligned analysis used the same design with separate random substreams. For the final two-context comparison, spatial stability used the same centred cosine across contexts, and cue modulation was the mean absolute between-context difference over positions. The 500-cell illustration used seed 51001 and 20 probe laps per context. The quantitative analyses used 50 cells per seed.
+To test cue exchange, we alternated assignments in ten-lap blocks over 40 laps.
+Within each seed, the fixed-assignment control shared the pretrained encoder and decoder, spatial trajectory, and EC--CA3 wiring.
+Forty laps divided into ten-lap context blocks produce the three exchange boundaries used in the analysis.
+After each training lap the scheduled context was probed with plasticity frozen.
+Consecutive-lap similarity was the cosine between each cell's position profiles after subtracting their respective means, averaged over cells.
+The three boundary transitions were averaged within each seed.
+The two context probe laps were generated once per seed with a common spatial random stream and reused after every learned lap; probes therefore did not introduce new sampling noise at each checkpoint.
+At an exchange boundary, the scheduled-context protocol changes both the probe context and the inputs used for intervening learning.
+The comparison therefore measures their combined effect and does not isolate the instantaneous sensory response from subsequent plasticity.
+The event-aligned analysis used the same design with separate random substreams.
+For the final two-context comparison, spatial stability used the same centred cosine across contexts, and cue modulation was the mean absolute between-context difference over positions.
+The 500-cell illustration used seed 51001 and 20 probe laps per context.
+The quantitative analyses used 50 cells per seed.
 
-To evaluate partial-input recall, the network first learned 20 laps with fixed cue assignments. Both the clean target and the input subjected to masking were taken from the final training lap. A mask removed 0, 6, 12, 19, 22 or 25 units of one modality, with the same mask at every position in a probe lap. At each cue location we assigned the recalled LEC output to the closer of the two cue templates by cosine. For exact-position accuracy we compared the MEC output at each position to every clean MEC target from the probe lap and selected the index with highest cosine, resolving ties by the lowest index. Uniform guessing gives accuracy $1/50$ for position and $1/2$ for cue identity. We also computed MEC output cosine against its target at the true position. Units to be removed were sampled uniformly without replacement. Their activity was set to zero, leaving the surviving inputs unscaled, and the same masks were used for both learning rules. Nominal fractions of 0, 0.25, 0.5, 0.75, 0.9 and 1 were converted to integer unit counts by rounding; the plotted percentages are therefore 0, 24, 48, 76, 88 and 100. Twelve masks were averaged per seed and fraction. Track exchange and dropout used 20 seeds (51001--51020). Error bands use the standard error across seeds, and the reported 95\% confidence intervals use a two-sided Student $t$ interval on paired seed differences. For sensitivity, ten paired seeds (55001--55010) were tested at multipliers of 0.1, 0.25, 0.5, 1, 2, 4 and 8 for one parameter at a time. Figure~\ref{fig:rules}F averages clean full-output cosine over track positions within seed.
+To evaluate partial-input recall, the network first learned 20 laps with fixed cue assignments.
+Both the clean target and the input subjected to masking were taken from the final training lap.
+A mask removed 0, 6, 12, 19, 22 or 25 units of one modality, with the same mask at every position in a probe lap.
+At each cue location we assigned the recalled LEC output to the closer of the two cue templates by cosine.
+For exact-position accuracy we compared the MEC output at each position to every clean MEC target from the probe lap and selected the index with highest cosine, resolving ties by the lowest index.
+Uniform guessing gives accuracy $1/50$ for position and $1/2$ for cue identity.
+We also computed MEC output cosine against its target at the true position.
+Units to be removed were sampled uniformly without replacement.
+Their activity was set to zero, leaving the surviving inputs unscaled, and the same masks were used for both learning rules.
+Nominal fractions of 0, 0.25, 0.5, 0.75, 0.9 and 1 were converted to integer unit counts by rounding; the plotted percentages are therefore 0, 24, 48, 76, 88 and 100.
+Twelve masks were averaged per seed and fraction.
+Track exchange and dropout used 20 seeds (51001--51020).
+Error bands use the standard error across seeds, and the reported 95\% confidence intervals use a two-sided Student $t$ interval on paired seed differences.
+For sensitivity, ten paired seeds (55001--55010) were tested at multipliers of 0.1, 0.25, 0.5, 1, 2, 4 and 8 for one parameter at a time.
+Figure~\ref{fig:rules}F averages clean full-output cosine over track positions within seed.
 
 \subsection{Selection and evaluation of retention regimes}
-The retention experiment in Figure~\ref{fig:rules}B used disjoint sets of 2,000 training, 250 validation and 200 storage patterns for each seed. Every pattern contained five active units among 50. Patterns were sampled uniformly without replacement within each pattern and rejected if already present in an earlier split. Each seed's autoencoder was trained for 256 epochs with the same optimizer, gains and target sparsity as the reference graded model. During model selection, encoder and decoder weights remained fixed. We performed separate covariance matrix adaptation evolution strategy searches \citep{hansen2016} to vary CA3 fan-in, CA3 target sparsity, CA3 gain, CA1 gain and learning rate. These parameters respectively control input convergence, the rank boundary of the key, the sharpness of CA3 and CA1 responses, and the size of the associative update. They were optimized jointly because changing the key or its amplitude can change how a given update affects later recall. Each search used a population of 18 candidate parameter sets over 40 generations, with each candidate evaluated on three development seeds (61001--61003). The respective search bounds were $[1,50]$, $[1,20]$, $[5,400]$, $[5,200]$ and $[0.001,0.8]$. Parameters were mapped logarithmically to a unit hypercube; proposed coordinates were clipped to this domain and the first two decoded values were rounded to integers. Both searches started at the reference parameter vector with initial search standard deviation 0.2 and optimizer seed 74001. To keep the evaluation consistent, the reference and subsequent candidates were scored on the same development patterns and frozen autoencoders. A candidate replaced the current best only with a strictly higher objective. Held-out scores were excluded from selection.
+The retention experiment in Figure~\ref{fig:rules}B used disjoint sets of 2,000 training, 250 validation and 200 storage patterns for each seed.
+Every pattern contained five active units among 50.
+Patterns were sampled uniformly without replacement within each pattern and rejected if already present in an earlier split.
+Each seed's autoencoder was trained for 256 epochs with the same optimizer, gains and target sparsity as the reference graded model.
+During model selection, encoder and decoder weights remained fixed.
+We performed separate covariance matrix adaptation evolution strategy searches \citep{hansen2016} to vary CA3 fan-in, CA3 target sparsity, CA3 gain, CA1 gain and learning rate $\alpha$.
+These parameters respectively control input convergence, the rank boundary of the key, the sharpness of CA3 and CA1 responses, and the size of the associative update.
+They were optimized jointly because changing the key or its amplitude can change how a given update affects later recall.
+Each search used a population of 18 candidate parameter sets over 40 generations, with each candidate evaluated on three development seeds (61001--61003).
+The respective search bounds were $[1,50]$, $[1,20]$, $[5,400]$, $[5,200]$ and $[0.001,0.8]$.
+Parameters were mapped logarithmically to a unit hypercube, proposed coordinates were clipped, and the first two decoded values were rounded to integers.
+Both searches started at the reference parameter vector with initial search standard deviation 0.2 and optimizer seed 74001.
+To keep the evaluation consistent, the reference and subsequent candidates were scored on the same development patterns and frozen autoencoders.
+A candidate replaced the current best only with a strictly higher objective.
+Held-out scores were excluded from selection.
 
-The optimization objective was the number of reconstructions reaching cosine at least 0.96 at loads of 20, 30, $\ldots$, 200. Each memory contributed at every checkpoint where it met this criterion. A bounded tie-breaker was included to favour near-threshold recalls. Specifically, for cosine $c$ the stored quality was $q=(c-0.2)/0.8$. This is a fixed affine scoring convention: 0.2 maps to zero and one maps to one. The offset is not a measured chance level for every stimulus family. Requiring $q\geq0.95$ gives $c\geq0.2+0.8\times0.95=0.96$, which explains the threshold used in Results. It is a criterion for high directional similarity, not a statement that 96\% of individual output units are correct. The score was the count with $q\geq0.95$ plus one quarter of the mean of $\operatorname{clip}_{[0,1]}[(q-0.90)/0.05]$ over scored probes. One additional threshold crossing therefore outweighed any tie-breaker gain. The selected parameter vectors, in the order above, were $(1,1,400,59.8,0.0431)$ for instruction-driven learning and $(1,2,400,12.2,0.8)$ for error-driven learning.
+The optimization objective was the number of reconstructions reaching cosine at least 0.96 at loads of 20, 30, $\ldots$, 200.
+Each memory contributed at every checkpoint where it met this criterion.
+A bounded tie-breaker was included to favour near-threshold recalls.
+Specifically, for cosine $c$ the stored quality was $q=(c-0.2)/0.8$.
+This is a fixed scoring calibration such that 0.2 maps to zero and one maps to one.
+The offset is not a measured chance level for every stimulus kind but rather a criterion for high directional similarity.
+The selected parameter vectors, in the order above, were $(1,1,400,59.8,0.0431)$ for instruction-driven learning and $(1,2,400,12.2,0.8)$ for error-driven learning.
 
-After parameter selection, we evaluated every memory after every write using three disjoint seeds (62001--62003). Each heat-map entry is the mean of the corresponding cosine over these seeds. The reported counts average threshold crossings across the 19 scored loads and three seeds.
+After parameter selection, we evaluated every memory after every write using three disjoint seeds (62001--62003).
+Each heat-map entry is the mean of the corresponding cosine over these seeds.
+The reported counts average threshold crossings across the 19 scored loads and three seeds.
 
 \subsection{Summary metrics and reproducibility}
-Cosine similarity measures agreement in the direction of two population vectors, independently of a common positive scaling. For nonnegative activity, one indicates proportional nonzero patterns and zero indicates no overlap; it does not by itself establish equality of graded amplitudes. For vectors $u$ and $v$, cosine similarity was $u^{\mathsf T}v/(\lVert u\rVert_2\lVert v\rVert_2)$. The graded implementation bounded the denominator below by $10^{-12}$, giving zero when either vector was zero. Centred tuning cosine used the same calculation after subtracting each cell's mean over positions; constant profiles therefore contributed zero. Unlike uncentred similarity between nonnegative patterns, this centred measure can be negative, with larger positive values indicating more similar spatial profiles. Mean subtraction reduces the contribution of a uniform activity offset when comparing tuning shapes. In the final-context analysis, cue modulation for a cell was $L^{-1}\sum_p|a^{(1)}(p)-a^{(2)}(p)|$. The spatial-stability--cue-modulation correlation was computed across cells within each seed, then summarized by its median and interquartile range across seeds. Because both quantities are obtained from the same tuning maps, their association is treated as descriptive.
+Cosine similarity measures agreement in the direction of two population vectors, independently of a common positive scaling.
+For nonnegative activity, one indicates proportional nonzero patterns and zero indicates no overlap; it does not by itself establish equality of graded amplitudes.
+For vectors $u$ and $v$, cosine similarity was $u^{\mathsf T}v/(\lVert u\rVert_2\lVert v\rVert_2)$.
+The graded implementation bounded the denominator below by $10^{-12}$, giving zero when either vector was zero.
+Centred tuning cosine used the same calculation after subtracting each cell's mean over positions; constant profiles therefore contributed zero.
+Unlike uncentred similarity between nonnegative patterns, this centred measure can be negative, with larger positive values indicating more similar spatial profiles.
+Mean subtraction reduces the contribution of a uniform activity offset when comparing tuning shapes.
+In the final-context analysis, cue modulation for a cell was $L^{-1}\sum_p|a^{(1)}(p)-a^{(2)}(p)|$.
+The correlation between spatial-stability and cue-modulation was computed across cells within each seed, then summarized by its median and interquartile range across seeds.
+Because both quantities are obtained from the same tuning maps, their association is treated as descriptive.
 
-In the graded experiments, independent root seeds were the replication unit. Positions, cells, dropout masks, and successive recall checkpoints within a network were treated as repeated observations. We first averaged within each seed, then estimated uncertainty across seeds. For paired differences $d_r$ over $n$ seeds, the reported interval was $\overline d\pm t_{0.975,n-1}s_d/\sqrt n$. The binary experiments used one pretrained network and one storage sequence. Their pattern-level distributions and correlations therefore do not estimate variability across independently trained networks, and the 500,500 retention probes were not treated as independent replicates in an inferential test.
+In the graded experiments, independent root seeds were the replication unit.
+Positions, cells, dropout masks, and successive recall checkpoints within a network were treated as repeated observations.
+We first averaged within each seed, then estimated uncertainty across seeds.
+For paired differences $d_r$ over $n$ seeds, the reported interval was $\overline d\pm t_{0.975,n-1}s_d/\sqrt n$.
+The binary experiments used one pretrained network and one storage sequence.
+Their pattern-level distributions and correlations therefore do not estimate variability across independently trained networks, and the 500,500 retention probes were not treated as independent replicates in an inferential test.
 
 The model was implemented in Python using NumPy and PyTorch. Graded simulations used CPU float32 tensors, with deterministic substream seeds separating stimulus generation, network initialization, and probe masks. Saved configurations specify seeds, dimensions and protocol choices, while archived arrays supply the figure data. The binary rerun regenerates inputs and initial random pathways before comparing its outputs with the archive. Figure generation is separate from simulation, and measured outcomes are neither fitted, replaced, nor smoothed during plotting. Reproduction details follow in Data and code availability.
