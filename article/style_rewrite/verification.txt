@@ -1,59 +1,70 @@
 {
+  "review_date": "2026-12-07",
+  "scope": "Explanatory background for activation functions, parameter roles and numerical summaries; working manuscript in article/style_rewrite/. Comparison baseline is the local manuscript immediately before this edit, including author edits.",
   "sections": {
     "abstract": {
-      "citation_keys_and_counts_unchanged": true,
-      "numerical_tokens_and_counts_unchanged": true,
-      "displayed_equations_unchanged": true,
-      "inline_math_unchanged": true,
-      "labels_unchanged": true
+      "citations_unchanged": true,
+      "original_numeric_tokens_retained": true,
+      "original_displayed_equations_retained": true,
+      "source_unchanged": true
     },
     "introduction": {
-      "citation_keys_and_counts_unchanged": true,
-      "numerical_tokens_and_counts_unchanged": true,
-      "displayed_equations_unchanged": true,
-      "inline_math_unchanged": true,
-      "labels_unchanged": true
+      "citations_unchanged": true,
+      "original_numeric_tokens_retained": true,
+      "original_displayed_equations_retained": true,
+      "source_unchanged": true
     },
     "results": {
-      "citation_keys_and_counts_unchanged": true,
-      "numerical_tokens_and_counts_unchanged": true,
-      "displayed_equations_unchanged": true,
-      "inline_math_unchanged": true,
-      "labels_unchanged": true
+      "citations_unchanged": true,
+      "original_numeric_tokens_retained": true,
+      "original_displayed_equations_retained": true,
+      "source_unchanged": false
     },
     "discussion": {
-      "citation_keys_and_counts_unchanged": true,
-      "numerical_tokens_and_counts_unchanged": true,
-      "displayed_equations_unchanged": true,
-      "inline_math_unchanged": true,
-      "labels_unchanged": true
+      "citations_unchanged": true,
+      "original_numeric_tokens_retained": true,
+      "original_displayed_equations_retained": true,
+      "source_unchanged": true
     },
     "methods": {
-      "citation_keys_and_counts_unchanged": true,
-      "numerical_tokens_and_counts_unchanged": true,
-      "displayed_equations_unchanged": true,
-      "inline_math_unchanged": true,
-      "labels_unchanged": true
+      "citations_unchanged": true,
+      "original_numeric_tokens_retained": true,
+      "original_displayed_equations_retained": true,
+      "source_unchanged": false
     },
     "supplementary": {
-      "citation_keys_and_counts_unchanged": true,
-      "numerical_tokens_and_counts_unchanged": true,
-      "displayed_equations_unchanged": true,
-      "inline_math_unchanged": true,
-      "labels_unchanged": true
+      "citations_unchanged": true,
+      "original_numeric_tokens_retained": true,
+      "original_displayed_equations_retained": true,
+      "source_unchanged": false
+    },
+    "main": {
+      "citations_unchanged": true,
+      "original_numeric_tokens_retained": true,
+      "original_displayed_equations_retained": true,
+      "source_unchanged": true
     }
   },
-  "pdf_pages": 20,
-  "build": "latexmk completed successfully",
-  "layout": "All 20 pages inspected after audit corrections. Figure 4 precedes Discussion; Appendix fits with availability text. Methods correction re-rendered and checked.",
-  "limits": "Editorial preservation checks only; no simulations rerun and no new literature verification.",
-  "latex_warnings": "No overfull boxes, undefined citations/references, or multiply defined labels.",
-  "figure_captions": "Unchanged",
-  "implementation_audit": {
-    "original_sources_unchanged": true,
-    "compiled_rewritten_inputs_confirmed": true,
-    "bibliography_identical": true,
-    "findings_corrected": 7,
-    "scope": "Checked editorial implementation against original manuscript and style profile; simulations and cited literature were not independently revalidated."
-  }
+  "new_material": "Added sparsemoid equation and explanatory derivations. Original numerical tokens and displayed equations retained; original citation counts and complete figure blocks unchanged. Token checks supplemented by direct prose review.",
+  "code_checked": [
+    "src/core/functions.py:sparsemoid",
+    "src/core/binary/utils.py:sparsemoid,binary_topk",
+    "src/core/binary/model.py:activation routing",
+    "src/experiments/preprint_common.py:reference settings and quality scale",
+    "src/results/binary/configs.json",
+    "src/results/preprint/figure_2/config.json"
+  ],
+  "numerical_verification": [
+    "Actual sparsemoid implementations agree with documented formula at multiple gains",
+    "Distinct rank boundary yields K activities above 0.5 in the checked examples",
+    "Boundary ties yield 0.5; binary top-K resolves equal scores by lower index",
+    "Initialization density (48/260)*(64/512)=6/260",
+    "Target-count random cosine expectation approximately 0.222",
+    "Sum of checkpoint probe counts is 500500",
+    "Quality threshold 0.95 maps to cosine 0.96"
+  ],
+  "build": "latexmk -cd -pdf -synctex=1 -interaction=nonstopmode -halt-on-error article/style_rewrite/main.tex; successful, no warnings.",
+  "pdf_pages": 24,
+  "layout": "All pages rendered and inspected. New activation equation, Results context, search description and Appendix reviewed at larger scale. Appendix rationale and table kept together.",
+  "limits": "No simulations rerun or outcomes changed. This review explains the documented configuration; it does not establish that reference values are uniquely optimal or biologically estimated."
 }
