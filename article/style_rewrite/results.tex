@@ -1,4 +1,5 @@
 \section{Results}
+
 \subsection{Random instructive signals support storage but impair downstream reconstruction}
 We first investigated whether the formation of a CA1 field and retrieval of its population pattern are sufficient to reconstruct the original input. Behavioural timescale synaptic plasticity (BTSP) can induce and reshape CA1 place fields following dendritic plateaus \citep{bittner2017,milstein2021}. In our implementation, a plateau is approximated by an instructive signal (IS) that gates plasticity at the incoming synapses of a selected cell (Fig.~\ref{fig:figure_1}A--C). At each imposed write, weights from active CA3 inputs move towards one, while those from inactive inputs move towards zero. With learning rate $\alpha=0.8$ and unit salience, the selected cell retains 20\% of its previous weight vector and incorporates 80\% of the current CA3 pattern (Eq.~\ref{eq:btsp}).
 
