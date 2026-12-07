@@ -1,22 +1,87 @@
 \section{Discussion}
-Episodic memory depends on the formation and retrieval of neural representations that convey the features of an experience. In this work, our aim was to examine how rapid CA1 storage interacts with an existing downstream readout. We used a feedforward model in which the assignment of a CA1 ensemble, the retrieval of that ensemble, and the reconstruction of the input could be assessed separately. The binary network recovered its assigned ensemble on every immediate replay under both instruction conditions. However, accurate reconstruction was obtained only when the encoder selected the ensemble. With random recruitment, mean reconstruction cosine (0.203) remained close to the output-count-matched null (0.207). Since the other components were shared, this difference could be traced to the assignment of CA1 neurons during encoding.
+Episodic memory relies on the formation and retrieval of neural representations that convey relevant features of an experience.
+In this work, our aim was to examine how rapid CA1 storage interacts with an existing downstream readout.
+We used a feedforward model in which the emergence of a CA1 ensemble, the retrieval of that ensemble, and the reconstruction of the input could be assessed separately.
+The binary network recovered its learned ensemble on every immediate replay under both instruction conditions.
+However, accurate reconstruction was obtained only when the encoder selected the ensemble.
+With random recruitment, mean reconstruction cosine (0.203) remained close to the output-count-matched null (0.207).
+Since the other components were shared, this difference could be traced to the assignment of CA1 neurons during encoding.
 
-An important consequence of exact immediate retrieval is that it also identifies the remaining limit on reconstruction in this network. Once CA1 reproduces the original instruction, further improvement in CA3--CA1 recall cannot correct errors already present in the pretrained decoding pathway. Previous BTSP models have examined the robustness of downstream classifications and used plastic feedback connections to reconstruct stored inputs \citep{wu2025}. Here, the reconstruction pathway was pretrained and then held fixed, allowing us to distinguish intact-input replay fidelity from the accuracy of the resulting readout.
+An important consequence of exact immediate retrieval is that it also identifies the remaining limit on reconstruction in this network.
+Once CA1 reproduces the original instruction signal, further improvement in CA3--CA1 recall cannot correct errors already present in the pretrained decoding pathway.
+Previous BTSP models have examined the robustness of downstream classifications and used plastic feedback connections to reconstruct stored inputs \citep{wu2025}.
+Here, the reconstruction pathway was pretrained and then held fixed, allowing us to distinguish intact-input replay fidelity from the accuracy of the resulting readout.
 
-The random-instruction experiment changes two properties simultaneously: the instruction no longer depends on the input, and it no longer follows the decoder's learned coding scheme. To separate these effects, we used a complementary permutation control. A consistent relabelling of CA1 coordinates retains the information in the encoder pattern, but reduces reconstruction when the decoder keeps its original weights. Applying the corresponding relabelling to the decoder restores the mapping. This result also qualifies the interpretation of Figure~\ref{fig:figure_2}D. Maintaining a cell-by-cell match to an earlier instruction is one way of preserving reconstruction, although different states may produce similar outputs. Moreover, a plastic downstream circuit could adapt to a changing code \citep{rule2022}. These alternatives cannot be distinguished from CA1 activity alone.
+In the random-instruction experiment, the instruction no longer depends on the input, and it can not follow the decoder's learned coding scheme.
+To separate these effects, we used a complementary permutation control.
+A consistent relabelling of CA1 coordinates retains the information in the encoder pattern, but reduces reconstruction when the decoder keeps its original weights.
+Applying the corresponding relabelling to the decoder restores the mapping.
+This result also qualifies the interpretation of Figure~\ref{fig:figure_2}D.
+Maintaining a cell-by-cell match to an earlier instruction is one way of preserving reconstruction, although different states may produce similar outputs.
+Moreover, a plastic downstream circuit could adapt to a changing code \citep{rule2022}.
+These alternatives can not however be distinguished from CA1 activity alone.
 
-This dependence on the readout is consistent with previous work on changing population representations. In parietal cortex, structured drift allowed an approximate readout across days, although some components impaired a fixed decoder \citep{rule2020}. In sensorimotor cortex, alignment of latent population dynamics supported stable behavioural decoding despite turnover in the recorded neurons \citep{gallego2020}. Both findings emphasize the correspondence between a representation and the mapping through which it is interpreted. Our permutation experiment tests this correspondence directly. However, coordinated relabelling is an algebraic control; a biological circuit would require a mechanism to learn or maintain the same relationship, as proposed in models of adaptive readout \citep{rule2022}.
+This dependence on the readout is consistent with previous work on changing population representations.
+In parietal cortex, structured drift allowed an approximate readout across days, although some components impaired a fixed decoder \citep{rule2020}.
+In sensorimotor cortex, alignment of latent population dynamics supported stable behavioural decoding despite turnover in the recorded neurons \citep{gallego2020}.
+Both findings emphasize the correspondence between a representation and the mapping through which it is interpreted.
+The permutation experiment in this work tests this correspondence directly.
+However, coordinated relabelling remains an algebraic control, while a biological circuit would require a mechanism to learn or maintain the same relationship, as proposed in models of adaptive readout \citep{rule2022}.
 
-An additional question concerned the stability of CA1 tuning after a change in familiar sensory cues. Experimental studies distinguish changes in firing rate within a stable field from changes in the location of firing \citep{leutgeb2005}. We considered both aspects through the spatial-similarity and modulation measurements in Figure~\ref{fig:track}E. The separation of MEC-like spatial and LEC-like cue inputs was inspired by differences in the information carried by these pathways \citep{hargreaves2005}. Nevertheless, LEC neurons also carry object-related and spatial signals \citep{deshmukh2011}, making our two-channel input a simplification of a more mixed biological representation. Exchanging the cues changed the sensory evidence reaching both the retrieval and instructive pathways. Similarity between consecutive tuning profiles decreased at exchange boundaries, while some cells retained similar spatial profiles in the final two-context probes. A limitation of this protocol is that the changed query and intervening learning both contribute to the boundary effect. Their contributions could be separated by probing both cue assignments at fixed weights immediately before and after each exchange. The present results therefore support a context effect without isolating its underlying cause.
+An additional question concerned the stability of CA1 tuning after a change in familiar sensory cues.
+Experimental studies make a distinction between changes in firing rate within a stable field and those in the location of firing \citep{leutgeb2005}.
+We considered both aspects through the spatial-similarity and modulation measurements in Figure~\ref{fig:track}E.
+The separation of MEC-like spatial and LEC-like cue inputs was inspired by differences in the information carried by these pathways \citep{hargreaves2005}.
+Nevertheless, LEC neurons also carry object-related and spatial signals \citep{deshmukh2011}, making our two-partition input a simplification of the more mixed biological representation.
+Exchanging the cues changed the sensory evidence reaching both the retrieval and instructive pathways.
+Similarity between consecutive tuning profiles decreased at exchange boundaries, while some cells retained similar spatial profiles in the final two-context probes.
+A limitation of this protocol is that the changed query and intervening learning both contribute to the boundary effect.
+Their contributions could be separated by probing both cue assignments at fixed weights immediately before and after each exchange.
+The present results therefore support a context effect without pointing to its underlying cause.
 
-Further learning can also change the response to an unchanged query. Devalle et al.\ modelled representational drift as a consequence of ongoing memory storage, showing that synaptic turnover associated with new storage could reproduce CA1 drift statistics \citep{devalle2025}. In a similar direction, our sequential-write experiment records how later storage changes a previously learned CA1 response and its reconstruction through a fixed decoder. The simulation timescale is expressed in writes and has no calibration to days or behavioural episodes. Thus, the experiment characterizes interference under a specified update, while a connection to longitudinal drift would require assumptions about the frequency and content of learning.
+Further learning can also affect the response to an unchanged query.
+Devalle et al. modelled representational drift as a consequence of ongoing memory storage, showing that synaptic turnover associated with new storage could reproduce CA1 drift statistics \citep{devalle2025}.
+In a similar direction, our sequential-write experiment records how later storage changes a previously learned CA1 response and its reconstruction through a fixed decoder.
+The simulation timescale is expressed in writes and has no calibration to days or behavioural episodes.
+Thus, the experiment characterizes interference under a specified update, while a connection to longitudinal drift would require assumptions about the frequency and content of learning.
 
-We also investigated the contribution of the learning rule by comparing instruction-driven plasticity with an error-driven update. Error-driven hippocampal learning has been explored previously: Zheng et al.\ used differences between pathway-driven activity states as teaching signals in CA1 and CA3, obtaining improvements in capacity and learning speed \citep{zheng2022}. In our implementation, both rules receive the same encoder target, while the error-driven rule additionally uses the pre-write CA1 response. At the shared reference parameters, this residual improved discrimination among the 50 positions of a previously stored lap. However, the assay measures recovery of familiar position patterns under input loss; generalization to a newly sampled lap would require an additional test. The advantage also diminished when most spatial units were removed, with both rules approaching the same low accuracy.
+We also investigated the contribution of the learning rule by comparing instruction-driven plasticity with variant relying on an error term.
+Error-driven hippocampal learning has been explored previously.
+Zheng et al. used differences between pathway-driven activity states as teaching signals in CA1 and CA3, obtaining improvements in capacity and learning speed \citep{zheng2022}.
+In our implementation, both rules receive the same encoder target, while the error-driven rule additionally uses the pre-update CA1 activity.
+At the shared reference parameters, this residual improved discrimination among the 50 positions of a previously stored lap.
+However, the experiments measures recovery of familiar position patterns under input loss; generalization to a newly sampled lap would require an additional test.
+The advantage also diminished when most spatial units were removed, with both rules approaching the same low accuracy level.
 
-The retention and dropout experiments illustrate two distinct sources of recall failure. A partial query changes the CA3 key available during retrieval, whereas a later write can change the response to the original, intact key. In the retention experiment, we optimized the parameters separately for each rule. The resulting regimes differed in key sparsity, gain, and learning rate, as well as in their update equations. Consequently, the difference in retention cannot be attributed uniquely to the postsynaptic error signal. This distinction is relevant when comparing an optimized regime with the matched-parameter track experiments.
+The memory retention and dropout experiments illustrate two distinct sources of recall failure.
+A partial query changes the CA3 key available during retrieval, whereas a later write can change the response to the original, intact key.
+In the retention experiment, we optimized the parameters separately for each rule through an evolutionary algorithm.
+The emerging parameters regimes differed in key sparsity, gain, and learning rate, as well as in their update equations.
+Consequently, the difference in retention cannot be attributed uniquely to the postsynaptic error signal.
+This distinction is relevant when comparing an optimized regime with the matched-parameter track experiments.
 
-A related issue is the biological origin of the teaching signal. In a retrosplenial neurofeedback task, dendritic signals depended on individual neurons' contributions to performance, and perturbing them impaired learning \citep{francioni2026}. This provides experimental support for teaching signals tailored to the receiving neurons. In our error-driven rule, however, the residual is supplied directly as the difference between the encoder target and pre-write CA1 activity. How CA1 could compute this quantity, and whether such a residual is used during BTSP, remain open experimental questions.
+A related issue is the biological origin of the teaching signal.
+In a retrosplenial neurofeedback task, dendritic signals depended on individual neurons' contributions to performance, and external perturbations impaired learning \citep{francioni2026}.
+This provides experimental support for teaching signals tailored to the receiving neurons.
+In our error-driven rule, however, the residual is supplied directly as the difference between the encoder target and pre-write CA1 activity.
+How CA1 could compute this quantity, and whether such a residual is used during BTSP, remain open experimental questions.
 
-There are also limitations arising from the design of the reconstruction pathway. The encoder was trained to generate states readable by the decoder, and immediate replay used the complete original input. The result therefore establishes the sufficiency of this assignment in one pretrained binary network. The graded implementation extends the analysis to other initializations and partial inputs, but differs in population sizes, activation functions, and stimulus statistics. Its numerical results cannot establish how the binary network would behave under the same manipulations. Furthermore, our probes measure evoked reconstruction with a fixed decoder. In generative accounts of consolidation, offline hippocampal replay trains the reconstruction pathway itself \citep{spens2024}. Incorporating this process would allow the decoder to change with stored activity, extending the present separation of timescales.
+There are also limitations arising from the design of the reconstruction pathway.
+The encoder was trained to generate states readable by the decoder, and immediate replay used the complete original input.
+The result therefore establishes the sufficiency of this assignment in one pretrained binary network.
+The graded implementation extends the analysis to other initializations and partial inputs, but differs in population sizes, activation functions, and stimulus statistics.
+Its numerical results cannot establish how the binary network would behave under the same manipulations.
+Furthermore, our probes measure evoked reconstruction with a fixed decoder.
+In generative accounts of consolidation, offline hippocampal replay trains the reconstruction pathway itself \citep{spens2024}.
+Incorporating this process would allow the decoder to change with stored activity, requring an extension of the present separation of timescales.
 
-A possible experimental prediction concerns the selection of recruited cells. If dendritic events preferentially recruit neurons whose output weights already convey an experience, ensembles with similar reactivation fidelity may differ in the information expressed downstream. This could be tested by estimating a decoder from a familiar stimulus set, comparing content-matched and shuffled recruitment at equal ensemble size, and evaluating reconstruction on a later presentation while measuring reactivation independently. Such a protocol would address the correspondence supplied here by pretraining. Its biological origin and longer-term maintenance remain open questions, in which local circuit mechanisms are likely to matter. LEC input can promote CA1 dendritic spikes through disinhibition \citep{bilash2023}, and delayed dendritic CaMKII activation has been shown to be required for BTSP induction \citep{jain2024}. Our model reduces these processes to an instructed weight change at a single step and supplies the instruction directly from an encoder. It also omits recurrent CA3 dynamics implicated in memory storage and updating \citep{li2024}. Within these constraints, the results support measuring ensemble recruitment, reactivation fidelity, and downstream reconstruction separately, since equally well reinstated ensembles can produce different reconstructions through the same readout.
+A possible experimental prediction concerns the selection process of recruited cells.
+If dendritic events preferentially target neurons whose output weights already convey an experience, ensembles with similar reactivation fidelity may differ in the information expressed downstream.
+This could be tested by estimating a decoder from a familiar stimulus set, comparing content-matched and shuffled recruitment at equal ensemble size, and evaluating reconstruction on a later presentation while measuring reactivation independently.
+Such a protocol would address the correspondence supplied here by pretraining.
+Its biological origin and longer-term maintenance remain open to debate, in which local circuit mechanisms are likely to matter.
+LEC input can promote CA1 dendritic spikes through disinhibition \citep{bilash2023}, and delayed dendritic CaMKII activation has been shown to be required for BTSP induction \citep{jain2024}.
+Our model reduces these processes to an instructed weight change at a single step and supplies the instruction directly from an encoder.
+It also omits recurrent CA3 dynamics implicated in memory storage and updating \citep{li2024}.
+Within these constraints, the results support measuring ensemble recruitment, reactivation fidelity, and later reconstruction separately, since equally well reinstated ensembles can produce different reconstructions through the same readout.
+
