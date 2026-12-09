@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-08",
+  "verified_at_utc": "2026-12-08T18:50:58.385872+00:00",
+  "status": "complete",
+  "scope": "Targeted interpretation of retention validation; exploratory same-distribution frozen-weight diagnostic",
+  "active_entry_point": "article/style_rewrite/main.tex",
+  "canonical_pdf": "article/output/readout_compatible_ca1_preprint.pdf",
+  "pdf_pages": 38,
+  "pdf_sha256": "fe05826a3c6ce65eaa78e611e50c52f7c211ff6ac943ff21baeb06f900865bd6",
+  "compiled_pdf_sha256": "fe05826a3c6ce65eaa78e611e50c52f7c211ff6ac943ff21baeb06f900865bd6",
+  "source_sha256": {
+    "article/style_rewrite/abstract.tex": "36488c0ac3457d7ae5d39d2e54ef7c0f8586ac6d316684c28b8813b46679b26b",
+    "article/style_rewrite/discussion.tex": "9407a2137d0b1312455375ac2965bb0cdd2e67b6b204e963c49a79732b14cab9",
+    "article/style_rewrite/introduction.tex": "39cc6e7e4702b162d4771443c2b2a5619551164595c256dfd663f230d162788d",
+    "article/style_rewrite/main.tex": "402e7faddaa908eb61f8f6e7cd6a6249924f100ebb176bdf59eaca5d4eaf13a0",
+    "article/style_rewrite/methods.tex": "204762c7779590901d6deca888df7c63e7d0310c7df9655a1f7625609642fea7",
+    "article/style_rewrite/results.tex": "32b424da91dd1f924f9fc4e9f02148408b37724e4b38b9b14e2815088ec8c421",
+    "article/style_rewrite/supplementary.tex": "5c8d1200b50616cba855514c63ee6824a6cac55ac567a6c64ae87673a0b17572",
+    "article/style_rewrite/references.bib": "4b5e4f9cca955a23f2b07aadaab40e45b69ef9b5b4d7341693cdcc23a463789a"
+  },
+  "diagnostic_archive": "src/results/retention_frozen_diagnostic",
+  "diagnostic_audit_sha256": "de99d4c0d6b584d608fe16907de52b79b6d2c8954c647569c62e4e8fb37f5581",
+  "diagnostic_manifest_sha256": "100bbc7ca823f265136c207467a06f267a95558335d5e77fbf50bf2379a9ed8c",
+  "checks": {
+    "status": "passed",
+    "historical_files_unchanged": 720,
+    "changed_manuscript_files": [
+      "article/style_rewrite/discussion.tex",
+      "article/style_rewrite/main.tex",
+      "article/style_rewrite/methods.tex",
+      "article/style_rewrite/results.tex",
+      "article/style_rewrite/supplementary.tex"
+    ],
+    "existing_numbers_math_citations_labels_references_preserved": true,
+    "original_reference_results_and_binary_appendix_verbatim": true,
+    "independently_recomputed_all_network_summaries": {
+      "50": {
+        "stored_cosine": 0.9971218380874719,
+        "nonstored_cosine": 0.9962871883676085,
+        "stored_threshold_fraction": 0.9880000000000001,
+        "nonstored_threshold_fraction": 0.9819999999999999
+      },
+      "100": {
+        "stored_cosine": 0.9744347547444214,
+        "nonstored_cosine": 0.9437142972904253,
+        "stored_threshold_fraction": 0.7620000000000001,
+        "nonstored_threshold_fraction": 0.49240000000000006
+      },
+      "200": {
+        "stored_cosine": 0.973298742813134,
+        "nonstored_cosine": 0.9258992780073209,
+        "stored_threshold_fraction": 0.747,
+        "nonstored_threshold_fraction": 0.3836
+      }
+    }
+  },
+  "visual_review": "All 38 rendered pages inspected; detailed review of new Methods on pages 25\u201326 and supplementary Figure 7 and Table 5 on pages 35\u201336; no clipping or layout problems. Clean build with no warnings or unresolved references.",
+  "unresolved_execution_requirements": [],
+  "scientific_limits": [
+    "Post-hoc same-distribution diagnostic, not OOD or a prespecified endpoint",
+    "Nonstored reconstruction supports mapping generalisation; stored counts do not directly measure episodic-memory capacity",
+    "Diagnostic does not decompose the performance gain over the reference regime"
+  ],
+  "no_training_search_or_retuning": true,
+  "final_recheck": {
+    "verified_at_utc": "2026-12-08T19:14:54.916414+00:00",
+    "all_30_network_diagnostic_summaries_reproduced_exactly": true,
+    "diagnostic_manifest_and_input_source_hashes_verified": true,
+    "active_sources_and_canonical_pdf_hashes_verified": true,
+    "latexmk_build": "up to date; no warnings or unresolved references in main.log",
+    "rendered_pages_reviewed": 38,
+    "additional_training_search_or_retuning": false
+  }
+}

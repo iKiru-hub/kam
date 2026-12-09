@@ -4,13 +4,13 @@
 We first investigated whether the formation of a CA1 field and retrieval of its population pattern are sufficient to reconstruct the original input.
 Behavioural timescale synaptic plasticity (BTSP) can induce and reshape CA1 place fields following dendritic plateaus \citep{bittner2017,milstein2021}.
 In our implementation, a plateau is approximated by an instructive signal (IS) that gates plasticity at the incoming synapses of a selected cell (Fig.~\ref{fig:figure_1}A--C).
-At each imposed write update event, weights from active CA3 inputs move towards 1, while those from inactive inputs move towards zero.
+At each imposed synaptic update, weights from active CA3 inputs move towards 1, while those from inactive inputs move towards zero.
 The learning rate $\alpha$ controls the contribution of the current pattern relative to the existing weights, while a salience variable scales this update.
 With learning rate $\alpha=0.8$ and unit salience, the selected cell retains 20\% of its previous weight vector and incorporates 80\% of the current CA3 pattern (Eq.~\ref{eq:btsp}).
 This setting implements a strong single-presentation update paradigm.
 
 The architecture comprises an entorhinal input layer (EC-in), a fixed projection to CA3, plastic CA3-to-CA1 connections, and a fixed CA1-to-EC-out decoder (Fig.~\ref{fig:figure_1}D).
-In order to control population sparsity, we introduced a competition mechanism expressed through the activation functions, identifying a subset of strongly active neurons among the the available ones.
+In order to control population sparsity, we introduced a competition mechanism expressed through the activation functions, identifying a subset of strongly active neurons among the available ones.
 The activation used during encoder training, termed \emph{sparsemoid}, ranks the weighted inputs to a population and places a sigmoid threshold between the $K$th and $(K+1)$th largest values.
 Here $K$ specifies a target count, while the sigmoid gain controls how sharply activity separates around that boundary.
 In these binary storage experiments, instructions and recalled states instead use hard top-$K$ selection, assigning one to the strongest $K$ neurons and zero to the remainder.
@@ -51,63 +51,80 @@ In particular, the ordering of CA3 neurons in F2 indexes the incoming connection
     \textbf{F1}: one CA1 neuron's activity across 16 identical laps; instructions at lap 3/step 25 and lap 10/step 70 induce and relocate its field against a familiar competing population.
     \textbf{F2}: its incoming weights before induction and after each instruction; the horizontal axis indexes CA3 neurons.
     \textbf{G1}: first prespecified input and immediate reconstruction under random instruction.
-    \textbf{G2}: reconstruction for 1,000 sequential write--replay trials and random outputs matched to target or decoded activity counts. CA1 retrieves every instruction exactly, while reconstruction remains near the output-count-matched null.}
+    \textbf{G2}: reconstruction for 1,000 sequential storage--replay trials and random outputs matched to target or decoded activity counts. CA1 retrieves every instruction exactly, while reconstruction remains near the output-count-matched null.}
     \label{fig:figure_1}
 \end{figure}
 \restoregeometry
 We then tested whether an arbitrary CA1 instruction could support both accurate retrieval and downstream reconstruction.
 Starting from the original random CA3-to-CA1 matrix, we sequentially presented 1,000 independently sampled inputs.
-Each input received one BTSP write with an independent random instruction activating 64 of 512 CA1 neurons.
+Each input received one BTSP update with an independent random instruction activating 64 of 512 CA1 neurons.
 Immediately afterwards, the same input was presented without instruction or plasticity, before storing the next pattern.
 In this way, memories accumulated in a common network without resets, while the decoder remained unchanged.
 Figure~\ref{fig:figure_1}G1 shows the first sampled input and its immediate reconstruction; this example was selected before examining reconstruction quality.
 
 For all 1,000 immediate replays, CA1 reproduced the target random instruction exactly.
 Nevertheless, reconstruction of the original input in EC-out was poor.
-Mean input--output cosine was 0.203 (Fig.~\ref{fig:figure_1}G2), compared with 0.222 for independent random outputs with the target activity counts and 0.
-207 for a null matched to each decoded output's spatial and sensory counts.
+Mean input--output cosine was 0.203 (Fig.~\ref{fig:figure_1}G2), compared with 0.222 for independent random outputs with the target activity counts and 0.207 for a null matched to each decoded output's spatial and sensory counts.
 The latter control accounts for differences between target and decoded-output sparsity.
 Thus, an accurately retrieved CA1 instruction did not by itself allow the fixed decoder to recover the input.
 In this condition, the instruction was independent of input content and did not necessarily follow the decoder's learned coding scheme.
 We therefore considered whether content-sensitive instructions could specify CA1 patterns that the same readout could interpret.
 
 \subsection{Encoder-derived instructions support accurate immediate reconstruction}
-To examine the contribution of the instruction, we repeated the same 1,000 write updates from the same initial weights, changing only the selection of the 64 instructed CA1 neurons.
+To examine the contribution of the instruction, we repeated the same 1,000 synaptic updates from the same initial weights, changing only the selection of the 64 instructed CA1 neurons.
 Here, a pretrained encoder generated an input-specific instruction in the coding scheme learned jointly with the fixed decoder (Fig.~\ref{fig:figure_2}A).
 During replay, the CA3 pathway had to recover this state without input from the encoder.
 
 For the first input, reconstruction cosine was 0.896 (Fig.~\ref{fig:figure_2}B).
-Across the full sequence, the mean increased from 0.
-203 with random instructions to 0.866 with encoder-derived instructions (SD 0.033 across inputs), while both random-output baselines remained low (Fig.~\ref{fig:figure_2}C).
+Across the full sequence, the mean increased from 0.203 with random instructions to 0.866 with encoder-derived instructions (SD 0.033 across inputs), while both random-output baselines remained low (Fig.~\ref{fig:figure_2}C).
 In both instruction conditions, CA1 recovered the assigned pattern exactly on every immediate replay.
 In the encoder-derived condition, decoding the retrieved state therefore produced the same output as decoding the encoder instruction directly.
 The remaining immediate reconstruction error originated in the pretrained pathway.
 
 An additional analysis concerned the effect of later updates on previously stored inputs.
-After each write, we probed every learned input, including the newest one, and compared the recalled CA1 activity with its original instruction pattern.
+After each storage event, we probed every learned input, including the newest one, and compared the recalled CA1 activity with its original instruction pattern.
 The first checkpoint contributes one probe, the second two, and so on, giving 500,500 pattern--checkpoint pairs from the same storage sequence.
 Across these pairs, greater alignment with the original instruction was associated with better reconstruction (Pearson $r=0.806$, Fig.~\ref{fig:figure_2}D).
 Both quantities decreased with memory age.
-After 10, 50 and 100 subsequent writes, mean reconstruction cosine was 0.518, 0.267 and 0.253, respectively.
+After 10, 50 and 100 subsequent storage events, mean reconstruction cosine was 0.518, 0.267 and 0.253, respectively.
 Within the same age groups, the corresponding correlations between alignment and reconstruction were 0.660, 0.506 and 0.503.
 Thus, although the pooled relationship includes a shared age trend, the association was also present among memories of equal age in this sequence.
-A complementary control was designed to consistently permuted the encoder coordinates, retaining the information in each instruction but reducing reconstruction until the decoder columns were permuted to match (Appendix~\ref{app:permutation}).
+A complementary control was designed to consistently permute the encoder coordinates, retaining the information in each instruction but reducing reconstruction until the decoder columns were permuted to match (Appendix~\ref{app:permutation}).
 
 \clearpage
 \begin{figure}[p]
     \centering
     \includegraphics[width=0.95\linewidth]{../../figures/figure2plots/figure_2.pdf}
     \caption{\textbf{Encoder-derived instructions support immediate reconstruction and track later recall.}
-    \textbf{A}: write and recall phases. During writing, the input supplies both a CA3 key and a contextual CA1 instruction through the encoder; these signals update the associative weights. The encoder and CA1-to-EC-out decoder are pretrained and held fixed during storage and recall; the
+    \textbf{A}: storage and recall phases. During storage, the input supplies both a CA3 key and a contextual CA1 instruction through the encoder; these signals update the associative weights. The encoder and CA1-to-EC-out decoder are pretrained and held fixed during storage and recall; the
     projections from EC-in to CA3 are also fixed. Recall proceeds through CA3 and CA1 without instruction or plasticity.
-    \textbf{B}: first provided input and subsequent EC-out reconstruction after one encoder-instructed BTSP write; input--output cosine similarity is 0.896. Green and orange indicate spatial and sensory neurons, respectively.
-    \textbf{C}: immediate reconstruction for 1,000 sequential write-and-replay trials with $\alpha=0.8$ and unit salience at each write. Encoder-derived instructions activate 64 of 512 CA1 neurons. The purple distribution has mean cosine similarity 0.866; random outputs matched to target activity
+    \textbf{B}: first provided input and subsequent EC-out reconstruction after one encoder-instructed BTSP update; input--output cosine similarity is 0.896. Green and orange indicate spatial and sensory neurons, respectively.
+    \textbf{C}: immediate reconstruction for 1,000 sequential storage-and-replay trials with $\alpha=0.8$ and unit salience at each storage event. Encoder-derived instructions activate 64 of 512 CA1 neurons. The purple distribution has mean cosine similarity 0.866; random outputs matched to target activity
     counts or decoded output activity counts have means 0.222 and 0.216, respectively, with the grey controls being random-output baselines.
     \textbf{D}: reconstruction versus alignment between recalled CA1 activity and the original encoding instruction across all probes of learned patterns at each of 1,000 successive memory checkpoints. Each point represents one pattern--checkpoint pair (500,500 pairs from one storage sequence);
-colour indicates the number of subsequent writes since that pattern was stored. Immediate replay has alignment 1, whereas later recall spans a range of alignments, with higher alignment associated with better reconstruction. In B--D, reconstruction is the cosine similarity between the original
+colour indicates the number of subsequent storage events since that pattern was stored. Immediate replay has alignment 1, whereas later recall spans a range of alignments, with higher alignment associated with better reconstruction. In B--D, reconstruction is the cosine similarity between the original
 binary EC-in target and EC-out thresholded at 0.5, without output top-K selection; all retrieval cues stay intact.}
     \label{fig:figure_2}
 \end{figure}
+
+\FloatBarrier
+\subsection{Independent binary pretraining preserves the instruction-dependent reconstruction contrast}
+We next examined whether the distinction between ensemble retrieval and reconstruction depended on the single pretrained network used in Figures~\ref{fig:figure_1} and~\ref{fig:figure_2}.
+For this purpose, we independently pretrained ten new binary networks with the same population sizes and storage settings, then paired random and encoder-derived instructions within each network (Methods, Section~\ref{sec:binary-replication}).
+In every network, both conditions retrieved the assigned instruction exactly on all 1,000 immediate probes (Appendix~\ref{app:binary-replication}; Fig.~\ref{fig:binary-replication}A).
+Nevertheless, mean reconstruction cosine was 0.270 with random instructions and 0.787 with encoder-derived instructions.
+The paired encoder-derived minus random difference was 0.518 (95\% CI 0.516 to 0.519).
+Random-instruction reconstruction remained close to its output-count-matched null of 0.270; the corresponding null for encoder-derived recall was 0.255, while the common target-count-matched null was 0.221 (Fig.~\ref{fig:binary-replication}B).
+
+Direct reconstruction from the hard binary encoder instruction also gave mean cosine 0.787.
+Exact immediate retrieval therefore reproduced the reconstruction obtained by decoding the binary instruction directly.
+In contrast, direct reconstruction from the graded encoder state gave cosine 0.99996 with continuous output and 0.99999 after applying the same output threshold used for recall.
+Thus, converting the graded state to the hard binary instruction introduced reconstruction error before associative recall contributed any further error.
+The historical checkpoint does not preserve the complete training history, so this replication used a newly specified procedure. Its absolute reconstruction scores should therefore be distinguished from those of the original network.
+
+Further storage reduced encoder-instructed reconstruction to 0.587, 0.327 and 0.317 at memory ages of 10, 50 and 100 subsequent storage events, respectively (Fig.~\ref{fig:binary-replication}C--E).
+After all 1,000 events, mean reconstruction over the full stored set was 0.324 for encoder-derived instructions and 0.271 for random instructions, with a paired difference of 0.052 (95\% CI 0.050 to 0.054; Fig.~\ref{fig:binary-replication}F).
+These observations extend the instruction-dependent reconstruction contrast to independently instantiated networks while retaining the distinction between immediate retrieval and later interference.
 
 \FloatBarrier
 \subsection{Cue exchange changes CA1 tuning on a familiar track}
@@ -146,11 +163,11 @@ This relationship is descriptive, since both measurements are derived from the s
 
 \subsection{The plasticity rule affects retention and the resolution of spatial recall}
 The instruction determines the CA1 state to be stored, but the update may also depend on how much of that state is already present.
-With the intent to investigate this aspect, the instruction-driven rule and the an error-driven rule are compared using the difference between the instruction and pre-write CA1 activity (Fig.~\ref{fig:rules}A).
+With the intent to investigate this aspect, the instruction-driven rule and an error-driven rule are compared using the difference between the instruction and pre-update CA1 activity (Fig.~\ref{fig:rules}A).
 Retention during continued storage and robustness to missing input were evaluated in separate experiments.
 
-For memory retention, each model stored 200 distinct sparse random patterns, once each, and recalled all stored patterns after every write (Fig.~\ref{fig:rules}B).
-Parameters were optimized separately for each rule such to maximize high-fidelity reconstruction as memory load increased.
+For memory retention, each model stored 200 distinct sparse random patterns, once each, and recalled all stored patterns after every storage event (Fig.~\ref{fig:rules}B).
+Parameters were optimized separately for each rule so as to maximize high-fidelity reconstruction as memory load increased.
 A reconstruction was counted when its output cosine reached 0.96, the prespecified high-similarity criterion used by the search.
 This threshold concerns the direction of the graded output vector rather than the percentage of correctly reconstructed units; its relation to the search score is reported in Methods.
 The checkpoint average weights all 19 loads from 20 to 200 equally, with each memory counted at every scored load where it meets the criterion.
@@ -182,8 +199,54 @@ These changes suggest that the relative performance at a single operating point 
 \begin{figure}[htbp]\centering
 \includegraphics[width=\linewidth]{../../figures/figure4plots/figure_4.pdf}
 \caption{\textbf{Retention and recall under two plasticity rules.}
-    \textbf{A}: solid arrows denote CA3--CA1 signalling, dashed arrows the signals governing plasticity. The comparator computes a mismatch measure. CA3 activity $x_{\mathrm{ET},j}$ provides the eligibility trace, the instruction is $x_{\mathrm{IS},i}$, and the pre-write CA1 response is $x_{\mathrm{CA1},i}$.
-    \textbf{B}: mean full-output cosine after each sequential write, over three held-out seeds in separately optimized regimes. Columns index memories, rows index cumulative writes and grey cells precede storage.
+    \textbf{A}: solid arrows denote CA3--CA1 signalling, dashed arrows the signals governing plasticity. The comparator computes a mismatch measure. CA3 activity $x_{\mathrm{ET},j}$ provides the eligibility trace, the instruction is $x_{\mathrm{IS},i}$, and the pre-update CA1 response is $x_{\mathrm{CA1},i}$.
+    \textbf{B}: mean full-output cosine after each sequential storage event, over three held-out seeds in separately optimized regimes. Columns index memories, rows index cumulative storage events and grey cells precede storage.
     \textbf{C--E}: recall under matched reference parameters with selective input dropout. C measures cue accuracy and D spatial-output cosine under LEC-like dropout. E measures exact-position accuracy on the final stored lap under MEC-like dropout. The abscissae give realized fractions of units removed. Dotted lines in C and E indicate chance.
     \textbf{F}: clean full-output cosine across learning rates and CA1 gains. Dotted lines mark the shared reference values. Curves and shading show mean and SEM across 20 paired seeds in C--E (12 masks per fraction averaged within seed) and ten paired seeds in F.}\label{fig:rules}
 \end{figure}
+
+\FloatBarrier
+\subsection{The rule comparison persists across tested CA1 sizes but depends on storage load}
+To test dependence on CA1 population size, we repeated sequential storage at the fixed reference parameters with 50, 100 and 200 CA1 units, keeping EC and CA3 at 50 units and nominal CA1 sparsity at 10\%.
+For each size, we independently pretrained ten networks and used each pretrained network for both plasticity rules (Methods, Section~\ref{sec:population-methods}).
+Decoding the encoder instruction directly gave mean cosine 0.999, 0.997 and 0.999 across the three sizes, whereas reconstruction from immediate recall remained lower under both rules (Appendix~\ref{app:population}; Fig.~\ref{fig:population-size}A).
+
+The relationship between rules depended on storage load at every tested size.
+The instruction-driven rule gave higher mean reconstruction at the earliest loads, while the error-driven rule gave higher reconstruction after all 200 patterns had been stored (Fig.~\ref{fig:population-size}B--E).
+At the final load, the mean cosines for instruction-driven and error-driven learning were 0.510 versus 0.620, 0.554 versus 0.650, and 0.584 versus 0.685 at CA1 sizes 50, 100 and 200, respectively.
+To summarize performance over the full sequence, we gave equal weight to the mean reconstruction at each load.
+Across all 200 loads, the paired error-driven minus instruction-driven differences were 0.015 (95\% CI 0.005 to 0.024), 0.038 (0.023 to 0.053) and 0.045 (0.032 to 0.057), respectively (Fig.~\ref{fig:population-size}F).
+Thus, the error-driven rule had higher later-load and overall mean reconstruction across the tested sizes, although it did not outperform the instruction-driven rule at every load.
+
+The mean final counts above cosine 0.96 were only 0.0 versus 3.0, 2.2 versus 4.9, and 5.6 versus 10.7 out of 200 memories.
+These fixed-parameter results should therefore be distinguished from the much higher threshold counts obtained in the separately optimized regimes of Figure~\ref{fig:rules}B.
+
+\subsection{A shared selected regime improves stored-input reconstruction unevenly across rules}
+We then investigated whether selecting an additional operating regime could improve high-fidelity reconstruction of stored inputs on independent networks.
+For this purpose, we selected one common parameter vector at CA1 size 50, using both rules symmetrically across five new development networks, then froze the vector before evaluating ten new test networks at each of the three sizes (Methods, Section~\ref{sec:retention-validation}).
+The selected settings were one EC input per CA3 neuron, CA3 target count one, CA3 gain 400, CA1 recall gain 13.9 and learning rate 0.8 (Appendix~\ref{app:retention-validation}).
+Each test network compared these settings with the original reference vector, using the same pretrained encoder--decoder, held-out patterns and zero initial memory for both configurations.
+The selected EC--CA3 projection was a scaled permutation of the EC inputs.
+With five active EC inputs, tied preactivations at the sparsemoid threshold produced five CA3 responses of 0.5, despite the nominal target count of one (Methods).
+Thus, the nominal target count did not impose a one-unit activity pattern.
+
+The improvement in strict retention was concentrated in the error-driven rule (Fig.~\ref{fig:retention-validation}A--C).
+At CA1 size 50, the mean count of memories reaching cosine 0.96 across the 19 scored checkpoints increased from 1.17 under the reference settings to 85.27 under the selected settings.
+The paired increase was 84.10 memories per checkpoint (95\% CI 82.27 to 85.93).
+At sizes 100 and 200, the respective reference and selected counts were 3.36 versus 69.46 and 7.24 versus 73.65.
+All ten test networks showed an increase in this checkpoint summary at every size.
+Final-load counts likewise increased from 1.9 to 197.6, 5.6 to 152.4 and 9.8 to 149.4 out of 200 memories at sizes 50, 100 and 200, respectively (Table~\ref{tab:retention-validation}).
+
+For instruction-driven learning, the selected settings produced only small increases in the mean checkpoint count: 0.14 to 1.49, 1.06 to 3.44 and 3.19 to 5.81 across the three sizes.
+At size 200, the final-load paired change was 0.6 memories, with an interval spanning zero (95\% CI $-1.74$ to 2.94).
+Moreover, the selected regime reduced instruction-driven mean reconstruction cosine over the sequence from 0.584 to 0.512, 0.611 to 0.561 and 0.645 to 0.589 (Fig.~\ref{fig:retention-validation}D--F).
+For instruction-driven learning, the change in MSE also depended on size: it decreased under the selected settings at size 50, showed little average change at size 100, and increased at size 200. Error-driven MSE instead decreased at all three sizes (Fig.~\ref{fig:retention-validation}G--I).
+Direct instruction reconstruction remained high, with mean cosine 0.99986, 0.99731 and 0.99858.
+Thus, selection improved the declared strict-retention objective on new networks, but did not yield a uniform improvement in reconstruction for both rules or reproduce the same absolute retention across sizes.
+
+To examine whether successful reconstruction was specific to stored inputs, we subsequently probed the final selected error-driven weights with the 200 stored inputs and 250 disjoint validation inputs never used for associative storage.
+This was an exploratory, post-hoc diagnostic using the same stimulus distribution, rather than an out-of-distribution test or a prespecified validation endpoint.
+Across ten independent networks at each size, mean stored versus nonstored cosine was 0.9971 versus 0.9963, 0.9744 versus 0.9437, and 0.9733 versus 0.9259 at CA1 sizes 50, 100 and 200, respectively.
+The corresponding fractions reaching 0.96 were 98.8\% versus 98.2\%, 76.2\% versus 49.2\%, and 74.7\% versus 38.4\% (Table~\ref{tab:frozen-diagnostic}).
+High reconstruction of nonstored inputs supports generalisation of the learned mapping across this stimulus family.
+Stored inputs had higher mean reconstruction, particularly at sizes 100 and 200; this diagnostic does not establish how much of the gain over the reference regime arises from generalisation.

@@ -1,70 +1,53 @@
 {
   "review_date": "2026-12-07",
-  "scope": "Explanatory background for activation functions, parameter roles and numerical summaries; working manuscript in article/style_rewrite/. Comparison baseline is the local manuscript immediately before this edit, including author edits.",
-  "sections": {
-    "abstract": {
-      "citations_unchanged": true,
-      "original_numeric_tokens_retained": true,
-      "original_displayed_equations_retained": true,
-      "source_unchanged": true
+  "scope": "Minimal terminology changes and proofreading of the current author-edited manuscript.",
+  "terminology": {
+    "fan-in": "number of EC inputs per CA3 neuron",
+    "write/writing": "storage event, storage, or synaptic update as appropriate",
+    "pre-write": "pre-update"
+  },
+  "preservation_checks": {
+    "supplementary.tex": {
+      "numeric_values_preserved_after_joining_split_decimals": true,
+      "citations_preserved": true,
+      "displayed_and_inline_math_unchanged": true
     },
-    "introduction": {
-      "citations_unchanged": true,
-      "original_numeric_tokens_retained": true,
-      "original_displayed_equations_retained": true,
-      "source_unchanged": true
+    "discussion.tex": {
+      "numeric_values_preserved_after_joining_split_decimals": true,
+      "citations_preserved": true,
+      "displayed_and_inline_math_unchanged": true
     },
-    "results": {
-      "citations_unchanged": true,
-      "original_numeric_tokens_retained": true,
-      "original_displayed_equations_retained": true,
-      "source_unchanged": false
+    "main.tex": {
+      "numeric_values_preserved_after_joining_split_decimals": true,
+      "citations_preserved": true,
+      "displayed_and_inline_math_unchanged": true
     },
-    "discussion": {
-      "citations_unchanged": true,
-      "original_numeric_tokens_retained": true,
-      "original_displayed_equations_retained": true,
-      "source_unchanged": true
+    "abstract.tex": {
+      "numeric_values_preserved_after_joining_split_decimals": true,
+      "citations_preserved": true,
+      "displayed_and_inline_math_unchanged": true
     },
-    "methods": {
-      "citations_unchanged": true,
-      "original_numeric_tokens_retained": true,
-      "original_displayed_equations_retained": true,
-      "source_unchanged": false
+    "results.tex": {
+      "numeric_values_preserved_after_joining_split_decimals": true,
+      "citations_preserved": true,
+      "displayed_and_inline_math_unchanged": true
     },
-    "supplementary": {
-      "citations_unchanged": true,
-      "original_numeric_tokens_retained": true,
-      "original_displayed_equations_retained": true,
-      "source_unchanged": false
+    "introduction.tex": {
+      "numeric_values_preserved_after_joining_split_decimals": true,
+      "citations_preserved": true,
+      "displayed_and_inline_math_unchanged": true
     },
-    "main": {
-      "citations_unchanged": true,
-      "original_numeric_tokens_retained": true,
-      "original_displayed_equations_retained": true,
-      "source_unchanged": true
+    "methods.tex": {
+      "numeric_values_preserved_after_joining_split_decimals": true,
+      "citations_preserved": true,
+      "displayed_and_inline_math_unchanged": true
     }
   },
-  "new_material": "Added sparsemoid equation and explanatory derivations. Original numerical tokens and displayed equations retained; original citation counts and complete figure blocks unchanged. Token checks supplemented by direct prose review.",
-  "code_checked": [
-    "src/core/functions.py:sparsemoid",
-    "src/core/binary/utils.py:sparsemoid,binary_topk",
-    "src/core/binary/model.py:activation routing",
-    "src/experiments/preprint_common.py:reference settings and quality scale",
-    "src/results/binary/configs.json",
-    "src/results/preprint/figure_2/config.json"
-  ],
-  "numerical_verification": [
-    "Actual sparsemoid implementations agree with documented formula at multiple gains",
-    "Distinct rank boundary yields K activities above 0.5 in the checked examples",
-    "Boundary ties yield 0.5; binary top-K resolves equal scores by lower index",
-    "Initialization density (48/260)*(64/512)=6/260",
-    "Target-count random cosine expectation approximately 0.222",
-    "Sum of checkpoint probe counts is 500500",
-    "Quality threshold 0.95 maps to cosine 0.96"
-  ],
-  "build": "latexmk -cd -pdf -synctex=1 -interaction=nonstopmode -halt-on-error article/style_rewrite/main.tex; successful, no warnings.",
-  "pdf_pages": 24,
-  "layout": "All pages rendered and inspected. New activation equation, Results context, search description and Appendix reviewed at larger scale. Appendix rationale and table kept together.",
-  "limits": "No simulations rerun or outcomes changed. This review explains the documented configuration; it does not establish that reference values are uniquely optimal or biologically estimated."
+  "proofreading": "Corrected spelling, agreement, duplicate words, two split decimals (0.207 and 0.203), and the condition label beside the binary top-64 instruction. Preserved source structure and author wording elsewhere.",
+  "figure_changes": "Updated label text in Figures 1 and 2, their affected panel assets and plotting-label sources. SVG geometry and styles verified unchanged. No simulation or scientific data changes.",
+  "build": "Successful latexmk build, no warnings. All 24 rendered pages and the updated figures inspected.",
+  "pdf_pages": 24
 }
+
+2026-12-08 — Targeted retention interpretation update
+Methods, Results, Discussion and supplementary captions updated; added Table 5 and diagnostic availability path. No broad rewrite. Reproduced 13,500 frozen scalar probes across all 30 selected/error-driven test networks, checked against independent NumPy outputs and raw-array summaries. Scaled permutation and five tied 0.5 CA3 responses verified. All 720 pre-existing source/data/figure files unchanged; existing numbers, mathematics, citations, labels and cross-references preserved. Original reference Results and binary Appendix unchanged. Clean 38-page build and all rendered pages inspected. Canonical and compiled PDFs identical. Current hashes and remaining scientific limits: retention_interpretation_verification.json.

@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-08",
+  "verified_at_utc": "2026-12-08T18:50:58.385872+00:00",
+  "status": "complete",
+  "scope": "Independent binary pretraining and development-selected shared retention validation",
+  "active_entry_point": "article/style_rewrite/main.tex",
+  "canonical_pdf": "article/output/readout_compatible_ca1_preprint.pdf",
+  "pdf_pages": 38,
+  "pdf_sha256": "fe05826a3c6ce65eaa78e611e50c52f7c211ff6ac943ff21baeb06f900865bd6",
+  "compiled_pdf_sha256": "fe05826a3c6ce65eaa78e611e50c52f7c211ff6ac943ff21baeb06f900865bd6",
+  "source_sha256": {
+    "article/style_rewrite/abstract.tex": "36488c0ac3457d7ae5d39d2e54ef7c0f8586ac6d316684c28b8813b46679b26b",
+    "article/style_rewrite/discussion.tex": "9407a2137d0b1312455375ac2965bb0cdd2e67b6b204e963c49a79732b14cab9",
+    "article/style_rewrite/introduction.tex": "39cc6e7e4702b162d4771443c2b2a5619551164595c256dfd663f230d162788d",
+    "article/style_rewrite/main.tex": "402e7faddaa908eb61f8f6e7cd6a6249924f100ebb176bdf59eaca5d4eaf13a0",
+    "article/style_rewrite/methods.tex": "204762c7779590901d6deca888df7c63e7d0310c7df9655a1f7625609642fea7",
+    "article/style_rewrite/results.tex": "32b424da91dd1f924f9fc4e9f02148408b37724e4b38b9b14e2815088ec8c421",
+    "article/style_rewrite/supplementary.tex": "5c8d1200b50616cba855514c63ee6824a6cac55ac567a6c64ae87673a0b17572",
+    "article/style_rewrite/references.bib": "4b5e4f9cca955a23f2b07aadaab40e45b69ef9b5b4d7341693cdcc23a463789a"
+  },
+  "experiments": {
+    "binary_replication": {
+      "final_networks": 10,
+      "ca1_size": 512,
+      "root_seeds": [
+        81001,
+        81002,
+        81003,
+        81004,
+        81005,
+        81006,
+        81007,
+        81008,
+        81009,
+        81010
+      ],
+      "all_included": true,
+      "failed_final_runs": 0,
+      "archive": "src/results/binary_replication/"
+    },
+    "retention_validation": {
+      "development_networks": 5,
+      "test_networks": 30,
+      "networks_per_test_size": 10,
+      "test_sizes": [
+        50,
+        100,
+        200
+      ],
+      "candidate_evaluations": 721,
+      "selected_before_test_pretraining": true,
+      "all_included": true,
+      "archive": "src/results/retention_validation/"
+    }
+  },
+  "checks": {
+    "unit_tests": {
+      "passed": 18,
+      "command": "PYTHONPATH=src python -m unittest experiments.test_followup_validation experiments.population_size.test_run experiments.retention_evolution.test_search -v",
+      "log": "runs/followup_validation/tests.log"
+    },
+    "binary_core_replay": {
+      "passed": true,
+      "scalar_probes": 22020,
+      "all_storage_updates_replayed": true,
+      "audit_sha256": "48903ae862e8e3db73760c39b528f2280d7741489b61bd3f881d0e1849f27d28"
+    },
+    "graded_core_replay": {
+      "passed": true,
+      "scalar_probes": 292740,
+      "all_storage_updates_replayed": true,
+      "maximum_scalar_batch_errors": {
+        "cosine": 5.8710575103759766e-06,
+        "alignment": 2.384185791015625e-06,
+        "mse": 1.862645149230957e-06
+      },
+      "threshold_edge_cases": [
+        {
+          "stage": "test",
+          "size": 100,
+          "seed": 83006,
+          "condition": 3,
+          "load": 70,
+          "memory": 26,
+          "scalar_cosine": 0.9599998593330383,
+          "batched_cosine": 0.9599999785423279
+        }
+      ],
+      "checkpoint_mean_roundoff_shifts": [
+        {
+          "stage": "test",
+          "size": 100,
+          "seed": 83006,
+          "condition": 3,
+          "network_checkpoint_mean_shift": -0.05263157894736992,
+          "group_checkpoint_mean_shift": -0.005263157894736992
+        }
+      ],
+      "audit_sha256": "e82f13abca5828bea908f21cb3319847ffd9979747ebf3ec6a7db78be1a8dec7"
+    },
+    "historical_preservation": {
+      "sources": {
+        "supplementary.tex": {
+          "existing_display_equations_unchanged": true,
+          "existing_inline_math_preserved_in_order": true,
+          "original_numerical_values_citations_labels_references_and_figures_preserved": true,
+          "changed": true
+        },
+        "discussion.tex": {
+          "existing_display_equations_unchanged": true,
+          "existing_inline_math_preserved_in_order": true,
+          "original_numerical_values_citations_labels_references_and_figures_preserved": true,
+          "changed": true
+        },
+        "main.tex": {
+          "existing_display_equations_unchanged": true,
+          "existing_inline_math_preserved_in_order": true,
+          "original_numerical_values_citations_labels_references_and_figures_preserved": true,
+          "changed": true
+        },
+        "abstract.tex": {
+          "existing_display_equations_unchanged": true,
+          "existing_inline_math_preserved_in_order": true,
+          "original_numerical_values_citations_labels_references_and_figures_preserved": true,
+          "changed": false
+        },
+        "results.tex": {
+          "existing_display_equations_unchanged": true,
+          "existing_inline_math_preserved_in_order": true,
+          "original_numerical_values_citations_labels_references_and_figures_preserved": true,
+          "changed": true
+        },
+        "introduction.tex": {
+          "existing_display_equations_unchanged": true,
+          "existing_inline_math_preserved_in_order": true,
+          "original_numerical_values_citations_labels_references_and_figures_preserved": true,
+          "changed": false
+        },
+        "methods.tex": {
+          "existing_display_equations_unchanged": true,
+          "existing_inline_math_preserved_in_order": true,
+          "original_numerical_values_citations_labels_references_and_figures_preserved": true,
+          "changed": true
+        }
+      },
+      "protected_archive_files": 229,
+      "historical_evaluation_values_unchanged": true,
+      "abstract_and_introduction_unchanged": true
+    },
+    "original_figure_files_preserved": 63,
+    "figure_pipeline": "python reproduce.py figures --out runs/followup_validation/figures passed, rebuilding main and available supplementary figures",
+    "evaluation_pipeline": "python reproduce.py evaluate --out runs/followup_validation/evaluation passed; all original values preserved",
+    "latex": {
+      "passed": true,
+      "warnings": false,
+      "unresolved_references": false,
+      "overfull_or_underfull_boxes": false,
+      "command": "latexmk -cd -pdf -synctex=1 -interaction=nonstopmode -halt-on-error article/style_rewrite/main.tex"
+    },
+    "visual_review": "All 38 rendered pages inspected; detailed review of new Methods on pages 25\u201326 and supplementary Figure 7 and Table 5 on pages 35\u201336; no clipping or layout problems. Clean build with no warnings or unresolved references.",
+    "retention_interpretation": {
+      "verification": "article/style_rewrite/retention_interpretation_verification.json",
+      "historical_files_unchanged": 720,
+      "frozen_scalar_probes": 13500,
+      "independent_numpy_max_output_difference": 2.228433023221399e-06
+    }
+  },
+  "bounded_outcome": "Binary instruction-dependent reconstruction replicated across ten newly pretrained 512-cell networks. One shared retention regime transferred large error-driven threshold-count gains, while instruction-driven gains were small and mean cosine decreased. All negative and size-dependent findings retained. Exploratory frozen-weight probes show high same-distribution nonstored reconstruction, supporting mapping generalisation while preventing a direct episodic-capacity reading of stored counts; the gain is not decomposed.",
+  "limits": [
+    "No binary population-size sweep",
+    "New binary pretraining procedure differs from the incompletely archived historical training",
+    "Shared selection at size 50 does not establish either rule optimum or a capacity law",
+    "No residual-isolating structural ablation",
+    "Stored-pattern probes do not separate association preservation from generalization across the same stimulus family",
+    "One float32 threshold-edge discrepancy quantified and documented; declared measurements retained"
+  ],
+  "unresolved_execution_requirements": [],
+  "latest_prose_revision": {
+    "date": "2026-12-08",
+    "scope": "Only the immediately preceding follow-up diff; prior author prose unchanged",
+    "preservation_checks": "runs/followup_style/checks.json",
+    "review": "Scientific meaning and condition assignments reviewed; numbers, math, citations, labels, cross-references, commands, code, data and figures preserved. Clean normal build; all 36 pages inspected.",
+    "unresolved_questions": [],
+    "historical_revision": true
+  },
+  "prior_document_revisions": [
+    {
+      "pdf_pages": 36,
+      "pdf_sha256": "5244d5695a406c2504aba3541b215980d7d3b8e9ba069b777b2407873b74cea2",
+      "source_sha256": {
+        "article/style_rewrite/supplementary.tex": "516d0b119871f302a07f19f1c2ae202cc223a00354682fe16e00f19956c42a64",
+        "article/style_rewrite/discussion.tex": "f648a0a20441172845e9b377e2aece5a2ae11a46f4e5dd85b148c2545f85d8b7",
+        "article/style_rewrite/main.tex": "64cf4e24e998e09517198e0c65b6df08a21d4a451b4725074ebc09d7502ab3cf",
+        "article/style_rewrite/abstract.tex": "36488c0ac3457d7ae5d39d2e54ef7c0f8586ac6d316684c28b8813b46679b26b",
+        "article/style_rewrite/results.tex": "7f6a3d76c0ef40452689e102e558f7059701ae61516d0b3bf5856de42049838c",
+        "article/style_rewrite/introduction.tex": "39cc6e7e4702b162d4771443c2b2a5619551164595c256dfd663f230d162788d",
+        "article/style_rewrite/methods.tex": "f6f310a937e7d8652d64e12c229d878823add8fb777bcebcf6a26ee259660842",
+        "article/style_rewrite/references.bib": "4b5e4f9cca955a23f2b07aadaab40e45b69ef9b5b4d7341693cdcc23a463789a"
+      },
+      "latest_prose_revision": {
+        "date": "2026-12-08",
+        "scope": "Only the immediately preceding follow-up diff; prior author prose unchanged",
+        "preservation_checks": "runs/followup_style/checks.json",
+        "review": "Scientific meaning and condition assignments reviewed; numbers, math, citations, labels, cross-references, commands, code, data and figures preserved. Clean normal build; all 36 pages inspected.",
+        "unresolved_questions": [],
+        "historical_revision": true
+      }
+    }
+  ],
+  "document_last_verified": "2026-12-08 after retention interpretation update",
+  "current_document_verification": "article/style_rewrite/retention_interpretation_verification.json",
+  "latest_interpretation_revision": {
+    "date": "2026-12-08",
+    "scope": "Targeted interpretation of retention validation; exploratory same-distribution frozen-weight diagnostic",
+    "verification": "article/style_rewrite/retention_interpretation_verification.json",
+    "diagnostic_archive": "src/results/retention_frozen_diagnostic",
+    "diagnostic_audit_sha256": "de99d4c0d6b584d608fe16907de52b79b6d2c8954c647569c62e4e8fb37f5581",
+    "no_training_search_or_retuning": true
+  },
+  "final_recheck": {
+    "verified_at_utc": "2026-12-08T19:14:54.916414+00:00",
+    "all_30_network_diagnostic_summaries_reproduced_exactly": true,
+    "diagnostic_manifest_and_input_source_hashes_verified": true,
+    "active_sources_and_canonical_pdf_hashes_verified": true,
+    "latexmk_build": "up to date; no warnings or unresolved references in main.log",
+    "rendered_pages_reviewed": 38,
+    "additional_training_search_or_retuning": false
+  }
+}

@@ -12,14 +12,20 @@ Once CA1 reproduces the original instruction signal, further improvement in CA3-
 Previous BTSP models have examined the robustness of downstream classifications and used plastic feedback connections to reconstruct stored inputs \citep{wu2025}.
 Here, the reconstruction pathway was pretrained and then held fixed, allowing us to distinguish intact-input replay fidelity from the accuracy of the resulting readout.
 
-In the random-instruction experiment, the instruction no longer depends on the input, and it can not follow the decoder's learned coding scheme.
+The independent-pretraining replication shows that this distinction also holds beyond the original binary network.
+All ten newly instantiated networks retrieved both random and encoder-derived instructions exactly on immediate recall, while only encoder-derived instructions supported reconstruction well above the corresponding activity-count-matched null.
+The direct reconstruction baselines also identify a limitation before associative storage. Graded encoder states could be decoded almost perfectly, but converting them to hard binary instructions reduced reconstruction through the same frozen decoder, even at the same output threshold.
+Consequently, a low pretraining MSE does not by itself ensure equally accurate reconstruction from the binary storage instruction.
+This result qualifies the absolute reconstruction scores without changing the distinction between recovering an assigned ensemble and reading its content.
+
+In the random-instruction experiment, the instruction no longer depends on the input, and it cannot follow the decoder's learned coding scheme.
 To separate these effects, we used a complementary permutation control.
 A consistent relabelling of CA1 coordinates retains the information in the encoder pattern, but reduces reconstruction when the decoder keeps its original weights.
 Applying the corresponding relabelling to the decoder restores the mapping.
 This result also qualifies the interpretation of Figure~\ref{fig:figure_2}D.
 Maintaining a cell-by-cell match to an earlier instruction is one way of preserving reconstruction, although different states may produce similar outputs.
 Moreover, a plastic downstream circuit could adapt to a changing code \citep{rule2022}.
-These alternatives can not however be distinguished from CA1 activity alone.
+These alternatives cannot, however, be distinguished from CA1 activity alone.
 
 This dependence on the readout is consistent with previous work on changing population representations.
 In parietal cortex, structured drift allowed an approximate readout across days, although some components impaired a fixed decoder \citep{rule2020}.
@@ -41,39 +47,68 @@ The present results therefore support a context effect without pointing to its u
 
 Further learning can also affect the response to an unchanged query.
 Devalle et al. modelled representational drift as a consequence of ongoing memory storage, showing that synaptic turnover associated with new storage could reproduce CA1 drift statistics \citep{devalle2025}.
-In a similar direction, our sequential-write experiment records how later storage changes a previously learned CA1 response and its reconstruction through a fixed decoder.
-The simulation timescale is expressed in writes and has no calibration to days or behavioural episodes.
+In a similar direction, our sequential-storage experiment records how later storage changes a previously learned CA1 response and its reconstruction through a fixed decoder.
+The simulation timescale is expressed in storage events and has no calibration to days or behavioural episodes.
 Thus, the experiment characterizes interference under a specified update, while a connection to longitudinal drift would require assumptions about the frequency and content of learning.
 
-We also investigated the contribution of the learning rule by comparing instruction-driven plasticity with variant relying on an error term.
+We also investigated the contribution of the learning rule by comparing instruction-driven plasticity with a variant relying on an error term.
 Error-driven hippocampal learning has been explored previously.
 Zheng et al. used differences between pathway-driven activity states as teaching signals in CA1 and CA3, obtaining improvements in capacity and learning speed \citep{zheng2022}.
 In our implementation, both rules receive the same encoder target, while the error-driven rule additionally uses the pre-update CA1 activity.
-At the shared reference parameters, this residual improved discrimination among the 50 positions of a previously stored lap.
-However, the experiments measures recovery of familiar position patterns under input loss; generalization to a newly sampled lap would require an additional test.
+At the shared reference parameters, the error-driven update improved discrimination among the 50 positions of a previously stored lap.
+However, the experiment measures recovery of familiar position patterns under input loss; generalization to a newly sampled lap would require an additional test.
 The advantage also diminished when most spatial units were removed, with both rules approaching the same low accuracy level.
 
 The memory retention and dropout experiments illustrate two distinct sources of recall failure.
-A partial query changes the CA3 key available during retrieval, whereas a later write can change the response to the original, intact key.
+A partial query changes the CA3 key available during retrieval, whereas a later storage event can change the response to the original, intact key.
 In the retention experiment, we optimized the parameters separately for each rule through an evolutionary algorithm.
-The emerging parameters regimes differed in key sparsity, gain, and learning rate, as well as in their update equations.
+The emerging parameter regimes differed in key sparsity, gain, and learning rate, as well as in their update equations.
 Consequently, the difference in retention cannot be attributed uniquely to the postsynaptic error signal.
 This distinction is relevant when comparing an optimized regime with the matched-parameter track experiments.
+
+The update equations reveal further differences between the rules (Appendix~\ref{app:rule-analysis}).
+The error-driven update stops when the CA1 response matches its instruction and can depress active afferents to an uninstructed cell that responds inappropriately.
+The instruction-driven update can continue after a response matches its target and also depresses inactive afferents to an instructed cell.
+With repeated presentation of a fixed pattern, the instruction-driven rule moves instructed rows towards the presynaptic key, so convergence in weight space is distinct from matching postsynaptic activity.
+These properties could explain performance differences, although their causal contributions were not isolated.
+Even with matched parameters, access to the residual changes together with the rest of the update structure.
+The scalar analysis likewise does not establish a general ordering of the rules or monotonic improvement in reconstruction.
+
+The population-size sweep further qualifies the comparison between the rules.
+At CA1 sizes 50, 100 and 200 with fixed reference parameters and 10\% nominal sparsity, the error-driven rule retained higher mean reconstruction at the final load and across the full sequence, while the instruction-driven rule performed better at the earliest loads.
+Direct instruction reconstruction remained high at every size, so the gap between this baseline and recalled reconstruction identifies an additional limitation in associative recall under these settings.
+The low counts of high-fidelity recalls also show that the optimized retention results do not transfer directly to the reference settings.
+Increasing CA1 size changed the number of plastic connections, available code combinations and pretrained parameters together.
+The sweep therefore supports robustness of this load-dependent relationship under the specified scaling procedure, without establishing a pure neuron-count effect, an anatomical size estimate or a capacity law.
+
+The additional parameter-selection experiment shows how much this comparison can change at another operating point.
+A shared vector selected using both rules on development networks substantially improved error-driven high-fidelity reconstruction of stored inputs on new test networks, including at the larger CA1 sizes where it had not been selected.
+Instruction-driven learning showed much smaller gains in threshold counts and lower mean reconstruction cosine under the same selected settings; its MSE changes also depended on size.
+Thus, an improvement in the declared high-fidelity objective does not establish an improvement in every reconstruction metric or for each rule.
+The shared objective selected a configuration for the pair of rules at one population size, rather than establishing either rule's optimum.
+The selected regime also changes the effective CA3 representation: its scaled permutation preserves the EC coordinates, with five responses at 0.5 rather than a single active CA3 unit.
+The exploratory frozen-weight diagnostic showed high reconstruction of nonstored inputs from the same stimulus distribution, supporting generalisation of the learned mapping.
+Consequently, the stored-pattern threshold counts measure successful reconstruction after storage but cannot be read directly as episodic-memory capacity or selective preservation of individual associations.
+Stored inputs nevertheless had higher mean reconstruction, particularly at sizes 100 and 200; this diagnostic does not establish how much of the gain over the reference regime arises from generalisation.
+No diagnostic outcomes were used to retune the selected parameters.
+These results add a validated regime to the reference comparison. The early-versus-late trade-off observed at the reference settings remains a valid finding under those conditions.
+They also retain the mechanistic limitation of the comparison: the update equations differ in presynaptic gating and potentiation--depression structure as well as in their use of a residual.
 
 A related issue is the biological origin of the teaching signal.
 In a retrosplenial neurofeedback task, dendritic signals depended on individual neurons' contributions to performance, and external perturbations impaired learning \citep{francioni2026}.
 This provides experimental support for teaching signals tailored to the receiving neurons.
-In our error-driven rule, however, the residual is supplied directly as the difference between the encoder target and pre-write CA1 activity.
+In our error-driven rule, however, the residual is supplied directly as the difference between the encoder target and pre-update CA1 activity.
 How CA1 could compute this quantity, and whether such a residual is used during BTSP, remain open experimental questions.
 
 There are also limitations arising from the design of the reconstruction pathway.
 The encoder was trained to generate states readable by the decoder, and immediate replay used the complete original input.
-The result therefore establishes the sufficiency of this assignment in one pretrained binary network.
+The original binary result and its independent-pretraining replication support this assignment under the tested input statistics.
+The replication retained 512 CA1 units, so binary population-size dependence remains untested.
 The graded implementation extends the analysis to other initializations and partial inputs, but differs in population sizes, activation functions, and stimulus statistics.
 Its numerical results cannot establish how the binary network would behave under the same manipulations.
 Furthermore, our probes measure evoked reconstruction with a fixed decoder.
 In generative accounts of consolidation, offline hippocampal replay trains the reconstruction pathway itself \citep{spens2024}.
-Incorporating this process would allow the decoder to change with stored activity, requring an extension of the present separation of timescales.
+Incorporating this process would allow the decoder to change with stored activity, requiring an extension of the present separation of timescales.
 
 A possible experimental prediction concerns the selection process of recruited cells.
 If dendritic events preferentially target neurons whose output weights already convey an experience, ensembles with similar reactivation fidelity may differ in the information expressed downstream.

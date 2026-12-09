@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-08",
+  "status": "complete",
+  "scope": [
+    "graded CA1 population-size robustness",
+    "local analytical comparison of instruction-driven and error-driven rules"
+  ],
+  "selected_sweep": {
+    "sizes": [
+      50,
+      100,
+      200
+    ],
+    "target_counts": [
+      5,
+      10,
+      20
+    ],
+    "ec_and_ca3": 50,
+    "networks_per_size": 10,
+    "root_seeds": [
+      63001,
+      63002,
+      63003,
+      63004,
+      63005,
+      63006,
+      63007,
+      63008,
+      63009,
+      63010
+    ],
+    "storage_patterns": 200,
+    "pretraining_epochs": 256,
+    "parameters": "shared reference, no size-specific optimization"
+  },
+  "checks": {
+    "population_and_equation_tests": {
+      "passed": 8,
+      "command": "PYTHONPATH=src python -m unittest discover -s src/experiments/population_size -v"
+    },
+    "existing_retention_tests": {
+      "passed": 3,
+      "command": "python -m unittest discover -s src/experiments/retention_evolution -p 'test_*.py' -v"
+    },
+    "archive_audit": "passed for all 30 networks and 60 rule conditions; source and artifact hashes in src/results/population_size/audit.json",
+    "reference_evaluation": "passed; existing archived numerical results unchanged",
+    "figure_reproduction": "python reproduce.py figures --out runs/strengthening_figures passed, including new supplementary figure",
+    "latex": "latexmk -g -cd -pdf -synctex=1 -interaction=nonstopmode -halt-on-error article/style_rewrite/main.tex passed without warnings, unresolved references or overfull/underfull boxes",
+    "visual_review": "Current 36-page document inspected after follow-up integration; see followup_verification.json. Original review retained under historical_document_snapshot."
+  },
+  "result": "load-dependent relationship at all tested sizes: instruction-driven higher at earliest loads; error-driven higher at final load and on the equal-load average; direct reconstruction near cosine one",
+  "limits": [
+    "graded sweep only; binary population-size replication remains outside selected scope",
+    "scaling changes plastic connection count, code space and pretrained parameters together",
+    "matched numerical parameters do not isolate the residual contribution",
+    "fixed reference settings do not reproduce the optimized high-fidelity retention counts"
+  ],
+  "manuscript": "article/output/readout_compatible_ca1_preprint.pdf",
+  "pdf_pages": 38,
+  "pdf_sha256": "fe05826a3c6ce65eaa78e611e50c52f7c211ff6ac943ff21baeb06f900865bd6",
+  "preserved_work": "Existing author edits and historical experiment archives retained; new experiment saved in src/results/population_size/",
+  "source_sha256": {
+    "article/style_rewrite/abstract.tex": "36488c0ac3457d7ae5d39d2e54ef7c0f8586ac6d316684c28b8813b46679b26b",
+    "article/style_rewrite/discussion.tex": "9407a2137d0b1312455375ac2965bb0cdd2e67b6b204e963c49a79732b14cab9",
+    "article/style_rewrite/introduction.tex": "39cc6e7e4702b162d4771443c2b2a5619551164595c256dfd663f230d162788d",
+    "article/style_rewrite/main.tex": "402e7faddaa908eb61f8f6e7cd6a6249924f100ebb176bdf59eaca5d4eaf13a0",
+    "article/style_rewrite/methods.tex": "204762c7779590901d6deca888df7c63e7d0310c7df9655a1f7625609642fea7",
+    "article/style_rewrite/results.tex": "32b424da91dd1f924f9fc4e9f02148408b37724e4b38b9b14e2815088ec8c421",
+    "article/style_rewrite/supplementary.tex": "5c8d1200b50616cba855514c63ee6824a6cac55ac567a6c64ae87673a0b17572",
+    "article/style_rewrite/references.bib": "4b5e4f9cca955a23f2b07aadaab40e45b69ef9b5b4d7341693cdcc23a463789a"
+  },
+  "historical_document_snapshot": {
+    "pdf_pages": 29,
+    "pdf_sha256": "acf0b89743b9a3667a5504e23a9ec69fc04e9ded7fb1a4d50d0bd4e472f13b5c",
+    "source_sha256": {
+      "article/style_rewrite/main.tex": "3d6c557771356f300b65c8b5eb3acd70f8c46fd371093be25a1a09caa71ad749",
+      "article/style_rewrite/methods.tex": "c5019c1af56dc717ad9820d39fb5a18ad220690bd3c895d5d4b59f462a328ca0",
+      "article/style_rewrite/results.tex": "6662e764c52656472ce219487f0305e834928e86d3eb5377f2fd3531c147f88c",
+      "article/style_rewrite/discussion.tex": "2138ef53ec32064a92811d13aab5cf7f41812ea9e517146f711501126cdde965",
+      "article/style_rewrite/supplementary.tex": "2f0e5cfd7a8fb1977957235d60403483726033f7417c44d95b276e0e87fd760e"
+    },
+    "visual_review": "all 29 rendered pages inspected; analytical equations, robustness table and figure also inspected at full render size"
+  },
+  "document_last_verified": "2026-12-08 after retention interpretation update",
+  "current_document_verification": "article/style_rewrite/retention_interpretation_verification.json",
+  "scope_note": "The experiment scope and outcomes below describe the original strengthening phase. Subsequent binary replication and shared-regime validation are documented in followup_verification.json. Top-level document fingerprints refer to the current canonical PDF; earlier fingerprints are retained under historical_document_snapshot.",
+  "latest_prose_revision": {
+    "date": "2026-12-08",
+    "scope": "Only the immediately preceding follow-up diff; prior author prose unchanged",
+    "preservation_checks": "runs/followup_style/checks.json",
+    "review": "Scientific meaning and condition assignments reviewed; numbers, math, citations, labels, cross-references, commands, code, data and figures preserved. Clean normal build; all 36 pages inspected.",
+    "unresolved_questions": [],
+    "historical_revision": true
+  },
+  "prior_document_revisions": [
+    {
+      "pdf_pages": 36,
+      "pdf_sha256": "5244d5695a406c2504aba3541b215980d7d3b8e9ba069b777b2407873b74cea2",
+      "source_sha256": {
+        "article/style_rewrite/supplementary.tex": "516d0b119871f302a07f19f1c2ae202cc223a00354682fe16e00f19956c42a64",
+        "article/style_rewrite/discussion.tex": "f648a0a20441172845e9b377e2aece5a2ae11a46f4e5dd85b148c2545f85d8b7",
+        "article/style_rewrite/main.tex": "64cf4e24e998e09517198e0c65b6df08a21d4a451b4725074ebc09d7502ab3cf",
+        "article/style_rewrite/abstract.tex": "36488c0ac3457d7ae5d39d2e54ef7c0f8586ac6d316684c28b8813b46679b26b",
+        "article/style_rewrite/results.tex": "7f6a3d76c0ef40452689e102e558f7059701ae61516d0b3bf5856de42049838c",
+        "article/style_rewrite/introduction.tex": "39cc6e7e4702b162d4771443c2b2a5619551164595c256dfd663f230d162788d",
+        "article/style_rewrite/methods.tex": "f6f310a937e7d8652d64e12c229d878823add8fb777bcebcf6a26ee259660842",
+        "article/style_rewrite/references.bib": "4b5e4f9cca955a23f2b07aadaab40e45b69ef9b5b4d7341693cdcc23a463789a"
+      },
+      "latest_prose_revision": {
+        "date": "2026-12-08",
+        "scope": "Only the immediately preceding follow-up diff; prior author prose unchanged",
+        "preservation_checks": "runs/followup_style/checks.json",
+        "review": "Scientific meaning and condition assignments reviewed; numbers, math, citations, labels, cross-references, commands, code, data and figures preserved. Clean normal build; all 36 pages inspected.",
+        "unresolved_questions": [],
+        "historical_revision": true
+      }
+    }
+  ],
+  "latest_interpretation_revision": {
+    "date": "2026-12-08",
+    "scope": "Targeted interpretation of retention validation; exploratory same-distribution frozen-weight diagnostic",
+    "verification": "article/style_rewrite/retention_interpretation_verification.json",
+    "diagnostic_archive": "src/results/retention_frozen_diagnostic",
+    "diagnostic_audit_sha256": "de99d4c0d6b584d608fe16907de52b79b6d2c8954c647569c62e4e8fb37f5581",
+    "no_training_search_or_retuning": true
+  },
+  "final_recheck": {
+    "verified_at_utc": "2026-12-08T19:14:54.916414+00:00",
+    "all_30_network_diagnostic_summaries_reproduced_exactly": true,
+    "diagnostic_manifest_and_input_source_hashes_verified": true,
+    "active_sources_and_canonical_pdf_hashes_verified": true,
+    "latexmk_build": "up to date; no warnings or unresolved references in main.log",
+    "rendered_pages_reviewed": 38,
+    "additional_training_search_or_retuning": false
+  }
+}

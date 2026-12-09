@@ -22,13 +22,13 @@ In autoassociative theories, the recurrent connectivity of CA3 supports content-
 This proposal is consistent with impaired partial-cue recall after selective disruption of CA3 NMDA-receptor function \citep{nakazawa2002}.
 CA3 and CA1 also exhibit distinct population responses to environmental changes \citep{leutgeb2004}.
 Intracellular recording and circuit perturbation have implicated behavioural timescale synaptic plasticity (BTSP) at recurrent CA3 synapses in place field formation and attractor-like dynamics \citep{li2024}.
-Computational models have also suggested complementary functions to these anatomical pathways.
+Computational models have also suggested complementary functions for these anatomical pathways.
 In one hippocampal complementary-learning-systems model, the monosynaptic pathway is designed to learn statistical structures, while the trisynaptic pathway supports memory for individual episodes \citep{schapiro2017}.
-Other approaches separate between content storage and the dynamics producing stable retrieval states \citep{chandra2025}, or utilize hippocampal replay to train a cortical generative model of sensory experience \citep{spens2024}.
+Other approaches distinguish between content storage and the dynamics producing stable retrieval states \citep{chandra2025}, or utilize hippocampal replay to train a cortical generative model of sensory experience \citep{spens2024}.
 Within this picture, our interest lies in the CA1 activity patterns that can be rapidly stored and subsequently interpreted by a pre-trained readout.
 
 A possible mechanism for assigning these patterns is BTSP.
-A single dendritic plateau can induce a spatial tuning in CA1 neurons, while subsequent events can bidirectionally reshape existing fields \citep{bittner2017,milstein2021}.
+A single dendritic plateau can induce spatial tuning in CA1 neurons, while subsequent events can bidirectionally reshape existing fields \citep{bittner2017,milstein2021}.
 Input from EC layer 3 has been implicated in learning-dependent CA1 reorganization and proposed to be a teaching-related signal \citep{grienberger2022}.
 In addition, experimental and computational studies connect BTSP-like dynamics to trial-by-trial place field shifts and stabilization of task-relevant spatial codes \citep{madar2025,vaidya2025}, and BTSP-inspired rules have already been used for rapid content-addressable storage \citep{wu2025}.
 In an odour-cued task, large plateau-like calcium events preceded new CA1 odour responses, which could also be produced by optogenetically induced events \citep{dorian2026a}.
@@ -36,7 +36,7 @@ These findings support considering an EC-related instructive signal acting on CA
 
 Another relevant aspect is the specific state of the neurons targeted by the entorhinal instruction.
 In CA1, neuronal excitability and ensemble overlap influence the linking of contextual memories acquired close in time \citep{cai2016}.
-Selective activation of place cells representing behaviourally relevant locations can also bias spatial memory behaviour \citep{robinson2020}, connecting the partecipation within an ensemble to memory expression.
+Selective activation of place cells representing behaviourally relevant locations can also bias spatial memory behaviour \citep{robinson2020}, connecting the participation within an ensemble to memory expression.
 Here, we examine the contribution of this organization to reconstruction while controlling ensemble size, retrieval accuracy, and the downstream decoder.
 
 To this end, we use a decoder whose weights remain fixed while new inputs are learned.

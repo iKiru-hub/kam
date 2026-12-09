@@ -1,3 +1,4 @@
 - [ ] change fan-in
 - [ ] change write
 - [ ] content-aware or context?
+- [ ]  generalization to a newly sampled lap would require an additional test. ?

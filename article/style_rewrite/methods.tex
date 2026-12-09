@@ -73,7 +73,7 @@ The projection therefore fixed the number of incoming connections per CA3 neuron
 Its connectivity remained unchanged throughout storage and recall and was shared across the instruction conditions.
 With binary EC input and equal connection weights, CA3 neurons were ranked by the number of active afferents they received.
 Hard top-$K$ selection then retained the strongest responses to determine the retrieval key.
-Consequently, input convergence and population sparsity were controlled separately, in which the former identified which EC signals each CA3 neuron integrated, whereas the latter determined how many CA3 neurons partecipated in forming the key.
+Consequently, input convergence and population sparsity were controlled separately: the former identified which EC signals each CA3 neuron integrated, while the latter determined how many CA3 neurons participated in forming the key.
 
 For instructive signal $\mathbf{x}_{\mathrm{IS}}$, the update to synapse $j\to i$ was:
 
@@ -87,22 +87,22 @@ W_{ij}(t+1)=W_{ij}(t)+\Delta W_{ij}(t).
 
 Here, the parameter $R$ controls the strength of the update, while $x_{\mathrm{IS},i}$ specifies the postsynaptic cells receiving the instruction.
 For a fully instructed cell, the update forms a weighted average of the previous row and the current key, with the contribution of the key given by $\alpha R$.
-With $\alpha=0.8$ and $R=1$, a selected row shifts $4/5$ of the way with respect to the current key.
+With $\alpha=0.8$ and $R=1$, a selected row shifts $4/5$ of the way towards the current key.
 This accounts for the 20\% retained and 80\% newly learned contributions reported in the Results section; these fractions follow from the update design rather than from sparsemoid.
 The presynaptic pattern represents eligibility at the time of instruction.
 This formulation approximates the potentiation and depression associated with BTSP, without implementing its continuous temporal kernel.
 
 Both instruction conditions used the EC encoder and decoder from the same saved autoencoder.
-The pretained network was treated as a fixed input to the experiments, and was not trained again for each new memory.
+The pretrained network was treated as a fixed input to the experiments, and was not trained again for each new memory.
 Its encoder component did not have a bias parameter and was trained with the sparsemoid activation defined in Eq.~\eqref{eq:sparsemoid}, whereas instructions and CA1 recall in the reported storage experiments were binary top-$K$ patterns.
-The decoder used its previous learned sigmoid gain.
-Accordingly, reproduction begins with the saved learned parameters and does not include retraining the historical binary autoencoder.
+The decoder used its previously learned sigmoid gain.
+Accordingly, reproduction of these historical experiments begins with the saved learned parameters and does not include retraining the historical binary autoencoder.
 The fixed EC--CA3 projection was regenerated with seed 31415, sampling 48 distinct EC indices independently for each CA3 row.
 Initial CA3--CA1 weights were independent Bernoulli draws with probability $6/260$, using seed 19.
 This probability equals the product of the nominal binary CA3 and CA1 active fractions, $(48/260)(64/512)$, and sets the initialization density; the draws do not however impose an exact number of nonzero synapses per cell.
 Binary CA3 ranking used integer counts of active connected inputs.
 
-In the graded input condition, the encoder generated a binary top-64 instruction.
+In the encoder-derived condition, the encoder generated a binary top-64 instruction.
 For the field-induction example, the network first completed four familiarization laps.
 We then repeated the first 100-position input lap for 16 laps.
 The competing cells retained their receptive weights, whereas cell 0's incoming row was restored to its original random values.
@@ -124,11 +124,43 @@ Under target-count matching, the expected random overlap in each block is the sq
 The expected cosine is therefore $[8^2/100+40^2/160]/(8+40)\simeq0.222$, explaining why an unrelated sparse output need not have cosine near zero.
 Matching the decoded counts instead accounts for the unconstrained output sparsity.
 
-In order to assess retention, all $t$ stored inputs were probed after write event $t$, with plasticity paused.
+In order to assess retention, all $t$ stored inputs were probed after storage event $t$, with plasticity paused.
 The resulting $1000\times1001/2$ observations arise because checkpoint $t$ contributes $t$ stored-pattern probes.
 Their sum gives the 500,500 pattern--checkpoint pairs reported in Results, all from one storage sequence.
-For memory age $a$, we summarized the $1000-a$ probes taken exactly $a$ writes after storage.
+For memory age $a$, we summarized the $1000-a$ probes taken exactly $a$ storage events after storage.
 Within-age means and Pearson correlations describe inputs sharing the same network history.
+
+\subsection{Independent pretraining of binary networks}\label{sec:binary-replication}
+To test the reconstruction contrast beyond one pretrained network, we trained ten new encoder--decoders using independent root seeds 81001--81010.
+We retained the binary architecture: 260 EC units, 260 CA3 units with 48 distinct EC afferents and 48 active neurons, and 512 CA1 units with a hard target count of 64 during storage and recall.
+The original checkpoint records a training step of 12,000 and the learned gains, while its accompanying notebook names three training stages.
+The scripts and per-stage configurations needed to reconstruct that history are absent from the archive.
+We therefore specified a new replication protocol, keeping its training procedure distinct from the incompletely archived historical procedure.
+
+Each root seed supplied disjoint sets of 8,192 training, 1,024 validation and 1,000 storage patterns from the replay stimulus family described above.
+Exact duplicate input vectors were excluded across the splits.
+The bias-free encoder--decoder was trained through its graded sparsemoid latent activation using MSE and Adam with step size 0.001, batch size 128 and 192 epochs, giving 12,288 optimizer steps.
+The encoder and output gains started at 5 and 1, respectively, and were learned as positive exponentials of trainable logarithms.
+We selected the final epoch and evaluated validation error afterwards, without early stopping or filtering networks by their reconstruction scores.
+Associative weights remained exactly zero during pretraining, as required by the binary trainer.
+A separate development seed, 81999, established timing and a usable mapping before the final ten-network run; it was excluded from the reported estimates.
+
+After pretraining, we froze the encoder, decoder and learned gains, generated a new EC--CA3 projection, and initialized associative weights by independent Bernoulli draws with probability $(48/260)(64/512)=6/260$.
+Separate deterministic streams controlled datasets, pretraining, projection, memory initialization, random instructions and null outputs.
+Within each root seed, the two instruction conditions shared the frozen network, projection, original memory and 1,000-pattern storage sequence.
+Random instructions activated 64 uniformly sampled CA1 neurons, matching the encoder's hard top-64 instruction count.
+Each pattern was stored once with learning rate 0.8 and unit salience, followed by frozen probes of all patterns stored so far.
+These separate random streams allowed the replication to assess variability across independently instantiated networks; they did not isolate the effect of encoder initialization alone.
+No binary population-size sweep was performed.
+
+We measured exact instruction retrieval, instruction cosine and reconstruction separately.
+Direct reconstruction from the graded encoder state was recorded as a pretraining diagnostic, using both continuous sigmoid output and output thresholded at 0.5.
+To establish the reconstruction baseline for associative recall, we decoded the hard binary instruction directly using the same output threshold.
+Both activity-count-matched nulls followed the original construction.
+Network summaries averaged memories at each load or age before estimating uncertainty across the ten root seeds; paired intervals used Student $t$ with nine degrees of freedom.
+We verified that probes left all weights unchanged.
+Batched probes used scalar core-model calls to resolve hard-rank or decoder-threshold decisions close to numerical ties, and were checked against scalar retrieval.
+Archived associative states at loads 1, 100 and 1,000 support independent replay through the core model.
 
 \subsection{Graded track model and update equations}
 For the graded experiments, the architecture contained 50 EC and 50 CA3 units.
@@ -179,7 +211,7 @@ Through this stochastic construction, individual laps differed while retaining t
 Each cue template activated a separate block of $\lfloor25/2\rfloor=12$ LEC units, with the remaining unit being inactive.
 Thus, the cue-template count follows from partitioning the sensory input between two non-overlapping cue patterns, independently of CA1 target sparsity.
 
-In the graded track model, the wiring algorithm used 29 EC input indices per CA3 unit and preferentially drew from EC units with remaining connection level.
+In the graded track model, the wiring algorithm used 29 EC input indices per CA3 unit and preferentially drew from EC units with remaining connection quota.
 When the pool contained fewer than 29 units, the algorithm filled the remaining slots from the full EC population.
 Repeated indices within a row defined a single synapse of weight $1/50$.
 The shared reference configuration used CA3 target sparsity three and gain $170.6$.
@@ -189,15 +221,16 @@ The latter controls the activation of the recalled CA1 state and is distinct fro
 These convergence, sparsity, gain and learning-rate values specify a common operating basis for comparing update rules; they were fixed and shared across rules in the track experiments.
 The separately optimized retention regimes are described below.
 
-The learning rate controls how far weights move on each presentation, whereas activation gain influence the response produced by the current weights.
+The learning rate controls how far weights move on each presentation, whereas activation gain influences the response produced by the current weights.
 The instruction-driven rule used Eq.~\eqref{eq:btsp} with graded $\mathbf{x}_{\mathrm{IS}}$ and $\mathbf{x}_{\mathrm{ET}}$ and $R=1$.
-The error-driven rule computed pre-write $\mathbf{x}_{\mathrm{CA1}}$ and residual $\boldsymbol{\epsilon}=\mathbf{x}_{\mathrm{IS}}-\mathbf{x}_{\mathrm{CA1}}$.
+The error-driven rule computed pre-update $\mathbf{x}_{\mathrm{CA1}}$ and residual $\boldsymbol{\epsilon}=\mathbf{x}_{\mathrm{IS}}-\mathbf{x}_{\mathrm{CA1}}$.
 With $[u]_+=\max(u,0)$, it applied
 \begin{equation}
 \Delta W_{ij}=\alpha x_{\mathrm{ET},j}\{[\epsilon_i]_+(1-W_{ij})-[-\epsilon_i]_+W_{ij}\},
+\label{eq:error-driven}
 \end{equation}
 clipping the updated weights to $[0,1]$.
-Each position produced a sequential write.
+Each position produced a sequential storage event.
 For evaluation, plasticity was paused so that probing did not alter the learned circuit.
 
 \subsection{Track probes, replication and uncertainty}
@@ -237,7 +270,7 @@ Every pattern contained five active units among 50.
 Patterns were sampled uniformly without replacement within each pattern and rejected if already present in an earlier split.
 Each seed's autoencoder was trained for 256 epochs with the same optimizer, gains and target sparsity as the reference graded model.
 During model selection, encoder and decoder weights remained fixed.
-We performed separate covariance matrix adaptation evolution strategy searches \citep{hansen2016} to vary CA3 fan-in, CA3 target sparsity, CA3 gain, CA1 gain and learning rate $\alpha$.
+We performed separate covariance matrix adaptation evolution strategy searches \citep{hansen2016} to vary the number of EC inputs per CA3 neuron, CA3 target sparsity, CA3 gain, CA1 gain and learning rate $\alpha$.
 These parameters respectively control input convergence, the rank boundary of the key, the sharpness of CA3 and CA1 responses, and the size of the associative update.
 They were optimized jointly because changing the key or its amplitude can change how a given update affects later recall.
 Each search used a population of 18 candidate parameter sets over 40 generations, with each candidate evaluated on three development seeds (61001--61003).
@@ -256,9 +289,88 @@ This is a fixed scoring calibration such that 0.2 maps to zero and one maps to o
 The offset is not a measured chance level for every stimulus kind but rather a criterion for high directional similarity.
 The selected parameter vectors, in the order above, were $(1,1,400,59.8,0.0431)$ for instruction-driven learning and $(1,2,400,12.2,0.8)$ for error-driven learning.
 
-After parameter selection, we evaluated every memory after every write using three disjoint seeds (62001--62003).
+After parameter selection, we evaluated every memory after every storage event using three disjoint seeds (62001--62003).
 Each heat-map entry is the mean of the corresponding cosine over these seeds.
 The reported counts average threshold crossings across the 19 scored loads and three seeds.
+
+\subsection{Population-size robustness at matched parameters}\label{sec:population-methods}
+We varied the available CA1 population across 50, 100 and 200 neurons, scaling the target counts to 5, 10 and 20 to preserve 10\% nominal sparsity in both instructions and recall.
+EC and CA3 remained at 50 units each.
+
+We fixed ten independent pretraining replicates per size before inspecting condition differences (root seeds 63001--63010).
+For each root seed, all sizes shared the same disjoint sets of 2,000 training, 250 validation and 200 storage patterns, each with five active EC units, and the same EC--CA3 projection.
+Separate deterministic streams controlled data generation, pretraining and projection construction.
+We pretrained a separate encoder--decoder for each CA1 size, using the corresponding dimension, reference gains, MSE objective, Adam step size 0.001, batch size 64 and 256 epochs.
+The final epoch was retained and validation error evaluated afterwards, without early stopping.
+Since changing CA1 size changes the encoder--decoder dimensions, the initial encoder weights could not be identical across sizes.
+Within each size and replicate, however, both rules used the same pretrained network and zero initial associative matrix.
+
+All sizes used the reference associative settings specified above, with unit salience and no size-specific or rule-specific optimization.
+The 200 held-out patterns were stored once each in a common order.
+After every event, we probed all patterns stored so far with plasticity frozen, verifying that weights remained unchanged and that batched and sequential retrieval agreed.
+To measure reconstruction before associative recall contributed error, we also decoded the graded encoder instructions through the same sigmoid output pathway.
+The saved arrays also record immediate and later reconstruction, CA1 instruction alignment and MSE.
+
+The primary measurement averaged output--target cosine over memories within network at each absolute storage load, before estimating uncertainty across networks.
+For the scalar paired summary, we averaged these means equally over all 200 loads, then calculated error-driven minus instruction-driven performance within each root seed and size.
+Figure bands show SEM, while the paired 95\% intervals use Student $t$ with nine degrees of freedom.
+Secondary high-fidelity counts retain the cosine threshold of 0.96.
+This assay is separate from the optimized regimes in Figure~\ref{fig:rules}B and does not replicate the historical binary experiment.
+
+\subsection{Selection and held-out validation of a shared retention regime}\label{sec:retention-validation}
+We retained the fixed-reference population-size experiment and evaluated parameter selection in a separate experiment.
+For the additional selected regime, we used five new development seeds (82001--82005) at CA1 size 50 and ten new test seeds (83001--83010) at each size 50, 100 and 200.
+These sets were disjoint from one another, from the pilot seed 82999, and from the previously inspected size-sweep seeds.
+Pretraining and stimuli followed Section~\ref{sec:population-methods}: disjoint 2,000/250/200 training, validation and storage splits, fixed 50-unit EC and CA3 populations, nominal CA1 sparsity 10\%, encoder/output gains 25, and the same MSE/Adam procedure and 256-epoch budget.
+Each encoder--decoder was trained once and frozen across all candidate or evaluation conditions within size and seed.
+
+We selected a single associative parameter vector shared by the two rules.
+The five parameters and bounds were EC inputs per CA3 neuron $[1,50]$, CA3 target count $[1,20]$, CA3 gain $[5,400]$, CA1 recall gain $[5,200]$ and learning rate $[0.001,0.8]$.
+A single CMA-ES search used 18 candidates over 40 generations, with initial search standard deviation 0.2 and optimizer seed 84001.
+Candidates used bounded logarithmic coordinates, rounding the two count parameters, with a squared penalty for proposed coordinates outside the bounds in optimizer ranking.
+The exact reference vector was evaluated first and retained unless a candidate improved the unpenalized objective.
+
+The symmetric objective was $C+0.25T$.
+Here $C$ counted reconstructions with cosine at least 0.96 over both rules, all five development networks and loads 20, 30, $\ldots$, 200, giving equal weight to each successful memory--checkpoint probe.
+For cosine $c$, $T$ was the mean of $\operatorname{clip}_{[0,1]}[((c-0.2)/0.8-0.90)/0.05]$ over exactly the same probes.
+Thus $0\leq T\leq1$, and one additional threshold crossing outweighed the entire tie-breaker range.
+The affine quality transformation was a scoring convention, not a universal chance correction.
+We saved the development outcomes for each rule alongside the combined objective, since symmetric selection does not guarantee improvement for each rule separately.
+
+The selected vector and its configuration and history hashes were frozen before any final test networks were prepared.
+At all three sizes, each new test network compared reference and selected settings under both plasticity rules, sharing its pretrained encoder--decoder, input sequence and zero initial memory across these four conditions.
+The same derived projection seed was used across configurations within root seed, giving identical projections between rules within a configuration; changing the number of EC afferents changed the projection between reference and selected regimes.
+Threshold, storage horizon and plasticity equations remained fixed.
+
+With one EC afferent per CA3 neuron, the balanced projection generator assigned each of the 50 EC inputs to exactly one CA3 neuron, with connection weight $1/50$.
+The selected projection was therefore a scaled permutation.
+For a five-active binary input, five CA3 preactivations were $1/50$ and the remaining 45 were zero.
+Sparsemoid places its threshold halfway between the preactivations ranked $K$ and $K+1$; at nominal target count $K=1$, both were $1/50$.
+The five tied responses were consequently 0.5, while the other responses were approximately $\operatorname{sigmoid}(-8)=0.000335$ at gain 400.
+Thus, the configured target count sets the sparsity boundary but does not guarantee that exactly one unit responds.
+Every stored pattern was probed after every event with plasticity frozen, recording direct reconstruction, immediate recall, continuous cosine, MSE and strict-retention counts.
+
+We use strict retention here operationally for high-fidelity reconstruction of previously stored inputs; the count alone does not establish memory-specific preservation.
+The primary retention summary was the mean count across the 19 declared checkpoints, with final-load counts reported separately.
+We calculated selected-minus-reference differences within each rule and error-driven-minus-instruction-driven differences within each regime, using networks as the replication unit and paired 95\% Student $t$ intervals across the ten test seeds.
+These intervals describe uncertainty at each size or load separately; they are not simultaneous bounds across the tested sizes or loads.
+Raw arrays retain every pattern--checkpoint measurement and all individual network summaries.
+Independent replay checked archived states and recomputed summary statistics; no test outcomes were used to revise the selected vector.
+
+Scalar core-model replay reproduced all archived associative states exactly.
+Across 292,740 graded probe comparisons, the largest scalar--batch cosine difference was $5.9\times10^{-6}$, with one threshold-edge discrepancy at cosine 0.96.
+Using the scalar decision for that probe would lower the selected error-driven checkpoint mean at size 100 by 0.0053 memories; the validation summaries retain the declared batched float32 measurements.
+This numerical sensitivity does not change the pattern of transfer between rules and sizes.
+
+\paragraph{Exploratory frozen-weight diagnostic.}
+After the validation analysis, we compared all 200 stored inputs with all 250 disjoint validation inputs at the final selected error-driven weights in each of the 30 test networks.
+Both sets contained five-active patterns drawn from the same 50-dimensional stimulus distribution.
+Validation inputs had never been used for associative storage or encoder weight updates; they had been used to evaluate reconstruction after the fixed final pretraining epoch.
+We froze plasticity and used sequential core-model calls, verifying that all weights remained unchanged.
+We measured continuous cosine and the fraction reaching the unchanged threshold of 0.96 within each set and network, then averaged across the ten networks per size.
+All individual summaries and paired stored-minus-nonstored differences are archived.
+An independent NumPy implementation checked the frozen pathway, and summaries were recomputed from saved per-pattern arrays.
+This diagnostic was exploratory and post hoc, not an out-of-distribution experiment or a prespecified endpoint; no outcomes were used for selection or retuning.
 
 \subsection{Summary metrics and reproducibility}
 Cosine similarity measures agreement in the direction of two population vectors, independently of a common positive scaling.
@@ -272,11 +384,11 @@ In the final-context analysis, cue modulation for a cell was $L^{-1}\sum_p|a^{(1
 The correlation between spatial-stability and cue-modulation was computed across cells within each seed, then summarized by its median and interquartile range across seeds.
 Because both quantities are obtained from the same tuning maps, their association is treated as descriptive.
 
-In the graded experiments, independent root seeds were the replication unit.
+In the graded experiments and the binary replication, independent root seeds were the replication unit.
 Positions, cells, dropout masks, and successive recall checkpoints within a network were treated as repeated observations.
 We first averaged within each seed, then estimated uncertainty across seeds.
 For paired differences $d_r$ over $n$ seeds, the reported interval was $\overline d\pm t_{0.975,n-1}s_d/\sqrt n$.
-The binary experiments used one pretrained network and one storage sequence.
+The original binary experiments in Figures~\ref{fig:figure_1} and~\ref{fig:figure_2} used one pretrained network and one storage sequence.
 Their pattern-level distributions and correlations therefore do not estimate variability across independently trained networks, and the 500,500 retention probes were not treated as independent replicates in an inferential test.
 
 The model was implemented in Python using NumPy and PyTorch. Graded simulations used CPU float32 tensors, with deterministic substream seeds separating stimulus generation, network initialization, and probe masks. Saved configurations specify seeds, dimensions and protocol choices, while archived arrays supply the figure data. The binary rerun regenerates inputs and initial random pathways before comparing its outputs with the archive. Figure generation is separate from simulation, and measured outcomes are neither fitted, replaced, nor smoothed during plotting. Reproduction details follow in Data and code availability.

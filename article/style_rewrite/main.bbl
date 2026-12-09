@@ -5,42 +5,60 @@
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-\bibitem[Bilash et~al.(2023)Bilash, Chavlis, Johnson, Poirazi, and Basu]{bilash2023}
-Olesia~M. Bilash, Spyridon Chavlis, Cara~D. Johnson, Panayiota Poirazi, and Jayeeta Basu.
-\newblock Lateral entorhinal cortex inputs modulate hippocampal dendritic excitability by recruiting a local disinhibitory microcircuit.
+\bibitem[Bilash et~al.(2023)Bilash, Chavlis, Johnson, Poirazi, and
+  Basu]{bilash2023}
+Olesia~M. Bilash, Spyridon Chavlis, Cara~D. Johnson, Panayiota Poirazi, and
+  Jayeeta Basu.
+\newblock Lateral entorhinal cortex inputs modulate hippocampal dendritic
+  excitability by recruiting a local disinhibitory microcircuit.
 \newblock \emph{Cell Reports}, 42\penalty0 (1):\penalty0 111962, January 2023.
 \newblock ISSN 2211-1247.
 \newblock \doi{10.1016/j.celrep.2022.111962}.
 
-\bibitem[Bittner et~al.(2017)Bittner, Milstein, Grienberger, Romani, and Magee]{bittner2017}
-Katie~C. Bittner, Aaron~D. Milstein, Christine Grienberger, Sandro Romani, and Jeffrey~C. Magee.
-\newblock Behavioral time scale synaptic plasticity underlies {{CA1}} place fields.
-\newblock \emph{Science}, 357\penalty0 (6355):\penalty0 1033--1036, September 2017.
+\bibitem[Bittner et~al.(2017)Bittner, Milstein, Grienberger, Romani, and
+  Magee]{bittner2017}
+Katie~C. Bittner, Aaron~D. Milstein, Christine Grienberger, Sandro Romani, and
+  Jeffrey~C. Magee.
+\newblock Behavioral time scale synaptic plasticity underlies {{CA1}} place
+  fields.
+\newblock \emph{Science}, 357\penalty0 (6355):\penalty0 1033--1036, September
+  2017.
 \newblock ISSN 0036-8075, 1095-9203.
 \newblock \doi{10.1126/science.aan3846}.
 
-\bibitem[Cai et~al.(2016)Cai, Aharoni, Shuman, Shobe, Biane, Song, Wei, Veshkini, La-Vu, Lou, Flores, Kim, Sano, Zhou, Baumgaertel, Lavi, Kamata, Tuszynski, Mayford, Golshani, and Silva]{cai2016}
-Denise~J. Cai, Daniel Aharoni, Tristan Shuman, Justin Shobe, Jeremy Biane, Weilin Song, Brandon Wei, Michael Veshkini, Mimi La-Vu, Jerry Lou, Sergio~E. Flores, Isaac Kim, Yoshitake Sano, Miou Zhou, Karsten Baumgaertel, Ayal Lavi, Masakazu Kamata, Mark Tuszynski, Mark Mayford, Peyman Golshani, and Alcino~J. Silva.
-\newblock A shared neural ensemble links distinct contextual memories encoded close in time.
+\bibitem[Cai et~al.(2016)Cai, Aharoni, Shuman, Shobe, Biane, Song, Wei,
+  Veshkini, La-Vu, Lou, Flores, Kim, Sano, Zhou, Baumgaertel, Lavi, Kamata,
+  Tuszynski, Mayford, Golshani, and Silva]{cai2016}
+Denise~J. Cai, Daniel Aharoni, Tristan Shuman, Justin Shobe, Jeremy Biane,
+  Weilin Song, Brandon Wei, Michael Veshkini, Mimi La-Vu, Jerry Lou, Sergio~E.
+  Flores, Isaac Kim, Yoshitake Sano, Miou Zhou, Karsten Baumgaertel, Ayal Lavi,
+  Masakazu Kamata, Mark Tuszynski, Mark Mayford, Peyman Golshani, and Alcino~J.
+  Silva.
+\newblock A shared neural ensemble links distinct contextual memories encoded
+  close in time.
 \newblock \emph{Nature}, 534:\penalty0 115--118, 2016.
 \newblock \doi{10.1038/nature17955}.
 
-\bibitem[Chandra et~al.(2025)Chandra, Sharma, Chaudhuri, and Fiete]{chandra2025}
+\bibitem[Chandra et~al.(2025)Chandra, Sharma, Chaudhuri, and
+  Fiete]{chandra2025}
 Sarthak Chandra, Sugandha Sharma, Rishidev Chaudhuri, and Ila Fiete.
-\newblock Episodic and associative memory from spatial scaffolds in the hippocampus.
+\newblock Episodic and associative memory from spatial scaffolds in the
+  hippocampus.
 \newblock \emph{Nature}, 638:\penalty0 739--751, January 2025.
 \newblock ISSN 1476-4687.
 \newblock \doi{10.1038/s41586-024-08392-y}.
 
 \bibitem[Climer et~al.(2025)Climer, Davoudi, Oh, and Dombeck]{climer2025}
 Jason~R. Climer, Heydar Davoudi, Jun~Young Oh, and Daniel~A. Dombeck.
-\newblock Hippocampal representations drift in stable multisensory environments.
+\newblock Hippocampal representations drift in stable multisensory
+  environments.
 \newblock \emph{Nature}, 645:\penalty0 457--465, 2025.
 \newblock \doi{10.1038/s41586-025-09245-y}.
 
 \bibitem[Deshmukh and Knierim(2011)]{deshmukh2011}
 Sachin~S. Deshmukh and James~J. Knierim.
-\newblock Representation of non-spatial and spatial information in the lateral entorhinal cortex.
+\newblock Representation of non-spatial and spatial information in the lateral
+  entorhinal cortex.
 \newblock \emph{Frontiers in Behavioral Neuroscience}, 5:\penalty0 69, 2011.
 \newblock \doi{10.3389/fnbeh.2011.00069}.
 
@@ -52,27 +70,37 @@ Federico Devalle, Licheng Zou, Gloria Cecchini, and Alex Roxin.
 
 \bibitem[Dorian et~al.(2026)Dorian, Taxidis, Arac, and Golshani]{dorian2026a}
 Conor~C. Dorian, Jiannis Taxidis, Ahmet Arac, and Peyman Golshani.
-\newblock Rapid formation of non-spatial hippocampal representations consistent with behavioral timescale synaptic plasticity is modulated by entorhinal input.
-\newblock \emph{Nature Communications}, 17\penalty0 (1):\penalty0 5098, April 2026.
+\newblock Rapid formation of non-spatial hippocampal representations consistent
+  with behavioral timescale synaptic plasticity is modulated by entorhinal
+  input.
+\newblock \emph{Nature Communications}, 17\penalty0 (1):\penalty0 5098, April
+  2026.
 \newblock ISSN 2041-1723.
 \newblock \doi{10.1038/s41467-026-71503-y}.
 
-\bibitem[Francioni et~al.(2026)Francioni, Tang, Toloza, Ding, Brown, and Harnett]{francioni2026}
-Valerio Francioni, Vincent~D. Tang, Enrique H.~S. Toloza, Zilan Ding, Norma~J. Brown, and Mark~T. Harnett.
+\bibitem[Francioni et~al.(2026)Francioni, Tang, Toloza, Ding, Brown, and
+  Harnett]{francioni2026}
+Valerio Francioni, Vincent~D. Tang, Enrique H.~S. Toloza, Zilan Ding, Norma~J.
+  Brown, and Mark~T. Harnett.
 \newblock Vectorized instructive signals in cortical dendrites.
 \newblock \emph{Nature}, 652:\penalty0 1254--1263, February 2026.
 \newblock \doi{10.1038/s41586-026-10190-7}.
 
-\bibitem[Gallego et~al.(2020)Gallego, Perich, Chowdhury, Solla, and Miller]{gallego2020}
-Juan~A. Gallego, Matthew~G. Perich, Raeed~H. Chowdhury, Sara~A. Solla, and Lee~E. Miller.
-\newblock Long-term stability of cortical population dynamics underlying consistent behavior.
-\newblock \emph{Nature Neuroscience}, 23\penalty0 (2):\penalty0 260--270, February 2020.
+\bibitem[Gallego et~al.(2020)Gallego, Perich, Chowdhury, Solla, and
+  Miller]{gallego2020}
+Juan~A. Gallego, Matthew~G. Perich, Raeed~H. Chowdhury, Sara~A. Solla, and
+  Lee~E. Miller.
+\newblock Long-term stability of cortical population dynamics underlying
+  consistent behavior.
+\newblock \emph{Nature Neuroscience}, 23\penalty0 (2):\penalty0 260--270,
+  February 2020.
 \newblock ISSN 1546-1726.
 \newblock \doi{10.1038/s41593-019-0555-4}.
 
 \bibitem[Grienberger and Magee(2022)]{grienberger2022}
 Christine Grienberger and Jeffrey~C. Magee.
-\newblock Entorhinal cortex directs learning-related changes in {{CA1}} representations.
+\newblock Entorhinal cortex directs learning-related changes in {{CA1}}
+  representations.
 \newblock \emph{Nature}, 611\penalty0 (7936):\penalty0 554--562, November 2022.
 \newblock ISSN 1476-4687.
 \newblock \doi{10.1038/s41586-022-05378-6}.
@@ -83,100 +111,142 @@ Nikolaus Hansen.
 \newblock \emph{arXiv preprint arXiv:1604.00772}, 2016.
 \newblock \doi{10.48550/arXiv.1604.00772}.
 
-\bibitem[Hargreaves et~al.(2005)Hargreaves, Rao, Lee, and Knierim]{hargreaves2005}
+\bibitem[Hargreaves et~al.(2005)Hargreaves, Rao, Lee, and
+  Knierim]{hargreaves2005}
 Eric~L. Hargreaves, Geeta Rao, Inah Lee, and James~J. Knierim.
-\newblock Major dissociation between medial and lateral entorhinal input to dorsal hippocampus.
+\newblock Major dissociation between medial and lateral entorhinal input to
+  dorsal hippocampus.
 \newblock \emph{Science}, 308\penalty0 (5729):\penalty0 1792--1794, 2005.
 \newblock \doi{10.1126/science.1110449}.
 
-\bibitem[Jain et~al.(2024)Jain, Nakahata, Pancani, Watabe, Rusina, South, Adachi, Yan, Simorowski, Furukawa, and Yasuda]{jain2024}
-Anant Jain, Yoshihisa Nakahata, Tristano Pancani, Tetsuya Watabe, Polina Rusina, Kelly South, Kengo Adachi, Long Yan, Noriko Simorowski, Hiro Furukawa, and Ryohei Yasuda.
-\newblock Dendritic, delayed, stochastic {{CaMKII}} activation in behavioural time scale plasticity.
+\bibitem[Jain et~al.(2024)Jain, Nakahata, Pancani, Watabe, Rusina, South,
+  Adachi, Yan, Simorowski, Furukawa, and Yasuda]{jain2024}
+Anant Jain, Yoshihisa Nakahata, Tristano Pancani, Tetsuya Watabe, Polina
+  Rusina, Kelly South, Kengo Adachi, Long Yan, Noriko Simorowski, Hiro
+  Furukawa, and Ryohei Yasuda.
+\newblock Dendritic, delayed, stochastic {{CaMKII}} activation in behavioural
+  time scale plasticity.
 \newblock \emph{Nature}, 635\penalty0 (8037):\penalty0 151--159, November 2024.
 \newblock ISSN 1476-4687.
 \newblock \doi{10.1038/s41586-024-08021-8}.
 
-\bibitem[Leutgeb et~al.(2004)Leutgeb, Leutgeb, Treves, Moser, and Moser]{leutgeb2004}
-Stefan Leutgeb, Jill~K. Leutgeb, Alessandro Treves, May-Britt Moser, and Edvard~I. Moser.
+\bibitem[Leutgeb et~al.(2004)Leutgeb, Leutgeb, Treves, Moser, and
+  Moser]{leutgeb2004}
+Stefan Leutgeb, Jill~K. Leutgeb, Alessandro Treves, May-Britt Moser, and
+  Edvard~I. Moser.
 \newblock Distinct ensemble codes in hippocampal areas {{CA3}} and {{CA1}}.
 \newblock \emph{Science}, 305\penalty0 (5688):\penalty0 1295--1298, 2004.
 \newblock \doi{10.1126/science.1100265}.
 
-\bibitem[Leutgeb et~al.(2005)Leutgeb, Leutgeb, Barnes, Moser, McNaughton, and Moser]{leutgeb2005}
-Stefan Leutgeb, Jill~K. Leutgeb, Carol~A. Barnes, Edvard~I. Moser, Bruce~L. McNaughton, and May-Britt Moser.
-\newblock Independent codes for spatial and episodic memory in hippocampal neuronal ensembles.
+\bibitem[Leutgeb et~al.(2005)Leutgeb, Leutgeb, Barnes, Moser, McNaughton, and
+  Moser]{leutgeb2005}
+Stefan Leutgeb, Jill~K. Leutgeb, Carol~A. Barnes, Edvard~I. Moser, Bruce~L.
+  McNaughton, and May-Britt Moser.
+\newblock Independent codes for spatial and episodic memory in hippocampal
+  neuronal ensembles.
 \newblock \emph{Science}, 309\penalty0 (5734):\penalty0 619--623, 2005.
 \newblock \doi{10.1126/science.1114037}.
 
 \bibitem[Li et~al.(2024)Li, Briguglio, Romani, and Magee]{li2024}
 Yiding Li, John~J. Briguglio, Sandro Romani, and Jeffrey~C. Magee.
-\newblock Mechanisms of memory-supporting neuronal dynamics in hippocampal area {{CA3}}.
-\newblock \emph{Cell}, 187\penalty0 (24):\penalty0 6804--6819.e21, November 2024.
+\newblock Mechanisms of memory-supporting neuronal dynamics in hippocampal area
+  {{CA3}}.
+\newblock \emph{Cell}, 187\penalty0 (24):\penalty0 6804--6819.e21, November
+  2024.
 \newblock ISSN 0092-8674.
 \newblock \doi{10.1016/j.cell.2024.09.041}.
 
 \bibitem[Madar et~al.(2025)Madar, Jiang, Dong, and Sheffield]{madar2025}
 Antoine~D. Madar, Anqi Jiang, Can Dong, and Mark E.~J. Sheffield.
-\newblock Synaptic plasticity rules driving representational shifting in the hippocampus.
-\newblock \emph{Nature Neuroscience}, 28\penalty0 (4):\penalty0 848--860, April 2025.
+\newblock Synaptic plasticity rules driving representational shifting in the
+  hippocampus.
+\newblock \emph{Nature Neuroscience}, 28\penalty0 (4):\penalty0 848--860, April
+  2025.
 \newblock ISSN 1546-1726.
 \newblock \doi{10.1038/s41593-025-01894-6}.
 
 \bibitem[Marr(1971)]{marr1971}
 D.~Marr.
 \newblock Simple memory: A theory for archicortex.
-\newblock \emph{Philosophical Transactions of the Royal Society of London. B, Biological Sciences}, 262\penalty0 (841):\penalty0 23--81, July 1971.
+\newblock \emph{Philosophical Transactions of the Royal Society of London. B,
+  Biological Sciences}, 262\penalty0 (841):\penalty0 23--81, July 1971.
 \newblock ISSN 0080-4622.
 \newblock \doi{10.1098/rstb.1971.0078}.
 
-\bibitem[McClelland et~al.(1995)McClelland, McNaughton, and O'Reilly]{mcclelland1995}
+\bibitem[McClelland et~al.(1995)McClelland, McNaughton, and
+  O'Reilly]{mcclelland1995}
 James~L. McClelland, Bruce~L. McNaughton, and Randall~C. O'Reilly.
-\newblock Why there are complementary learning systems in the hippocampus and neocortex: {{Insights}} from the successes and failures of connectionist models of learning and memory.
-\newblock \emph{Psychological Review}, 102\penalty0 (3):\penalty0 419--457, 1995.
+\newblock Why there are complementary learning systems in the hippocampus and
+  neocortex: {{Insights}} from the successes and failures of connectionist
+  models of learning and memory.
+\newblock \emph{Psychological Review}, 102\penalty0 (3):\penalty0 419--457,
+  1995.
 \newblock ISSN 1939-1471.
 \newblock \doi{10.1037/0033-295X.102.3.419}.
 
-\bibitem[Milstein et~al.(2021)Milstein, Li, Bittner, Grienberger, Soltesz, Magee, and Romani]{milstein2021}
-Aaron~D Milstein, Yiding Li, Katie~C Bittner, Christine Grienberger, Ivan Soltesz, Jeffrey~C Magee, and Sandro Romani.
-\newblock Bidirectional synaptic plasticity rapidly modifies hippocampal representations.
+\bibitem[Milstein et~al.(2021)Milstein, Li, Bittner, Grienberger, Soltesz,
+  Magee, and Romani]{milstein2021}
+Aaron~D Milstein, Yiding Li, Katie~C Bittner, Christine Grienberger, Ivan
+  Soltesz, Jeffrey~C Magee, and Sandro Romani.
+\newblock Bidirectional synaptic plasticity rapidly modifies hippocampal
+  representations.
 \newblock \emph{eLife}, 10:\penalty0 e73046, December 2021.
 \newblock ISSN 2050-084X.
 \newblock \doi{10.7554/eLife.73046}.
 
-\bibitem[Nakazawa et~al.(2002)Nakazawa, Quirk, Chitwood, Watanabe, Yeckel, Sun, Kato, Carr, Johnston, Wilson, and Tonegawa]{nakazawa2002}
-Kazu Nakazawa, Michael~C. Quirk, Raymond~A. Chitwood, Masahiko Watanabe, Mark~F. Yeckel, Linus~D. Sun, Akira Kato, C.~A. Carr, Daniel Johnston, Matthew~A. Wilson, and Susumu Tonegawa.
-\newblock Requirement for hippocampal {{CA3 NMDA}} receptors in associative memory recall.
+\bibitem[Nakazawa et~al.(2002)Nakazawa, Quirk, Chitwood, Watanabe, Yeckel, Sun,
+  Kato, Carr, Johnston, Wilson, and Tonegawa]{nakazawa2002}
+Kazu Nakazawa, Michael~C. Quirk, Raymond~A. Chitwood, Masahiko Watanabe,
+  Mark~F. Yeckel, Linus~D. Sun, Akira Kato, C.~A. Carr, Daniel Johnston,
+  Matthew~A. Wilson, and Susumu Tonegawa.
+\newblock Requirement for hippocampal {{CA3 NMDA}} receptors in associative
+  memory recall.
 \newblock \emph{Science}, 297\penalty0 (5579):\penalty0 211--218, 2002.
 \newblock \doi{10.1126/science.1071795}.
 
-\bibitem[Robinson et~al.(2020)Robinson, Descamps, Russell, Buchholz, Bicknell, Antonov, Lau, Nutbrown, Schmidt-Hieber, and H{\"a}usser]{robinson2020}
-Nick T.~M. Robinson, Lucie A.~L. Descamps, Lloyd~E. Russell, Moritz~O. Buchholz, Brendan~A. Bicknell, Georgy~K. Antonov, Joanna Y.~N. Lau, Rebecca Nutbrown, Christoph Schmidt-Hieber, and Michael H{\"a}usser.
-\newblock Targeted activation of hippocampal place cells drives memory-guided spatial behavior.
+\bibitem[Robinson et~al.(2020)Robinson, Descamps, Russell, Buchholz, Bicknell,
+  Antonov, Lau, Nutbrown, Schmidt-Hieber, and H{\"a}usser]{robinson2020}
+Nick T.~M. Robinson, Lucie A.~L. Descamps, Lloyd~E. Russell, Moritz~O.
+  Buchholz, Brendan~A. Bicknell, Georgy~K. Antonov, Joanna Y.~N. Lau, Rebecca
+  Nutbrown, Christoph Schmidt-Hieber, and Michael H{\"a}usser.
+\newblock Targeted activation of hippocampal place cells drives memory-guided
+  spatial behavior.
 \newblock \emph{Cell}, 183\penalty0 (6):\penalty0 1586--1599.e10, 2020.
 \newblock \doi{10.1016/j.cell.2020.09.061}.
 
 \bibitem[Rule and O'Leary(2022)]{rule2022}
 Michael~E. Rule and Timothy O'Leary.
-\newblock Self-healing codes: How stable neural populations can track continually reconfiguring neural representations.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 119\penalty0 (7):\penalty0 e2106692119, 2022.
+\newblock Self-healing codes: How stable neural populations can track
+  continually reconfiguring neural representations.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 119\penalty0
+  (7):\penalty0 e2106692119, 2022.
 \newblock \doi{10.1073/pnas.2106692119}.
 
-\bibitem[Rule et~al.(2020)Rule, Loback, Raman, Driscoll, Harvey, and O'Leary]{rule2020}
-Michael~E. Rule, Adrianna~R. Loback, Dhruva Raman, Laura~N. Driscoll, Christopher~D. Harvey, and Timothy O'Leary.
+\bibitem[Rule et~al.(2020)Rule, Loback, Raman, Driscoll, Harvey, and
+  O'Leary]{rule2020}
+Michael~E. Rule, Adrianna~R. Loback, Dhruva Raman, Laura~N. Driscoll,
+  Christopher~D. Harvey, and Timothy O'Leary.
 \newblock Stable task information from an unstable neural population.
 \newblock \emph{eLife}, 9:\penalty0 e51121, July 2020.
 \newblock ISSN 2050-084X.
 \newblock \doi{10.7554/eLife.51121}.
 
-\bibitem[Schapiro et~al.(2017)Schapiro, {Turk-Browne}, Botvinick, and Norman]{schapiro2017}
-Anna~C. Schapiro, Nicholas~B. {Turk-Browne}, Matthew~M. Botvinick, and Kenneth~A. Norman.
-\newblock Complementary learning systems within the hippocampus: A neural network modelling approach to reconciling episodic memory with statistical learning.
-\newblock \emph{Philosophical Transactions of the Royal Society B: Biological Sciences}, 372\penalty0 (1711):\penalty0 20160049, January 2017.
+\bibitem[Schapiro et~al.(2017)Schapiro, {Turk-Browne}, Botvinick, and
+  Norman]{schapiro2017}
+Anna~C. Schapiro, Nicholas~B. {Turk-Browne}, Matthew~M. Botvinick, and
+  Kenneth~A. Norman.
+\newblock Complementary learning systems within the hippocampus: A neural
+  network modelling approach to reconciling episodic memory with statistical
+  learning.
+\newblock \emph{Philosophical Transactions of the Royal Society B: Biological
+  Sciences}, 372\penalty0 (1711):\penalty0 20160049, January 2017.
 \newblock ISSN 0962-8436.
 \newblock \doi{10.1098/rstb.2016.0049}.
 
-\bibitem[Semedo et~al.(2019)Semedo, Zandvakili, Machens, Yu, and Kohn]{semedo2019}
-Jo{\~a}o~D. Semedo, Amin Zandvakili, Christian~K. Machens, Byron~M. Yu, and Adam Kohn.
+\bibitem[Semedo et~al.(2019)Semedo, Zandvakili, Machens, Yu, and
+  Kohn]{semedo2019}
+Jo{\~a}o~D. Semedo, Amin Zandvakili, Christian~K. Machens, Byron~M. Yu, and
+  Adam Kohn.
 \newblock Cortical areas interact through a communication subspace.
 \newblock \emph{Neuron}, 102\penalty0 (1):\penalty0 249--259.e4, 2019.
 \newblock \doi{10.1016/j.neuron.2019.01.026}.
@@ -184,39 +254,52 @@ Jo{\~a}o~D. Semedo, Amin Zandvakili, Christian~K. Machens, Byron~M. Yu, and Adam
 \bibitem[Spens and Burgess(2024)]{spens2024}
 Eleanor Spens and Neil Burgess.
 \newblock A generative model of memory construction and consolidation.
-\newblock \emph{Nature Human Behaviour}, 8\penalty0 (3):\penalty0 526--543, March 2024.
+\newblock \emph{Nature Human Behaviour}, 8\penalty0 (3):\penalty0 526--543,
+  March 2024.
 \newblock ISSN 2397-3374.
 \newblock \doi{10.1038/s41562-023-01799-z}.
 
 \bibitem[Teyler and DiScenna(1986)]{teyler1986}
 Timothy~J. Teyler and Pascal DiScenna.
 \newblock The hippocampal memory indexing theory.
-\newblock \emph{Behavioral Neuroscience}, 100\penalty0 (2):\penalty0 147--154, 1986.
+\newblock \emph{Behavioral Neuroscience}, 100\penalty0 (2):\penalty0 147--154,
+  1986.
 \newblock ISSN 1939-0084.
 \newblock \doi{10.1037/0735-7044.100.2.147}.
 
 \bibitem[Vaidya et~al.(2025)Vaidya, Li, Chitwood, Li, and Magee]{vaidya2025}
-Sachin~P. Vaidya, Guanchun Li, Raymond~A. Chitwood, Yiding Li, and Jeffrey~C. Magee.
+Sachin~P. Vaidya, Guanchun Li, Raymond~A. Chitwood, Yiding Li, and Jeffrey~C.
+  Magee.
 \newblock Formation of an expanding memory representation in the hippocampus.
-\newblock \emph{Nature Neuroscience}, 28\penalty0 (7):\penalty0 1510--1518, July 2025.
+\newblock \emph{Nature Neuroscience}, 28\penalty0 (7):\penalty0 1510--1518,
+  July 2025.
 \newblock ISSN 1546-1726.
 \newblock \doi{10.1038/s41593-025-01986-3}.
 
 \bibitem[Wu and Maass(2025)]{wu2025}
 Yujie Wu and Wolfgang Maass.
-\newblock A simple model for {{Behavioral Time Scale Synaptic Plasticity}} ({{BTSP}}) provides content addressable memory with binary synapses and one-shot learning.
-\newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 342, January 2025.
+\newblock A simple model for {{Behavioral Time Scale Synaptic Plasticity}}
+  ({{BTSP}}) provides content addressable memory with binary synapses and
+  one-shot learning.
+\newblock \emph{Nature Communications}, 16\penalty0 (1):\penalty0 342, January
+  2025.
 \newblock ISSN 2041-1723.
 \newblock \doi{10.1038/s41467-024-55563-6}.
 
-\bibitem[Zheng et~al.(2022)Zheng, Liu, Nishiyama, Ranganath, and O'Reilly]{zheng2022}
-Yicong Zheng, Xiaonan~L. Liu, Satoru Nishiyama, Charan Ranganath, and Randall~C. O'Reilly.
-\newblock Correcting the {Hebbian} mistake: Toward a fully error-driven hippocampus.
-\newblock \emph{PLOS Computational Biology}, 18\penalty0 (10):\penalty0 e1010589, 2022.
+\bibitem[Zheng et~al.(2022)Zheng, Liu, Nishiyama, Ranganath, and
+  O'Reilly]{zheng2022}
+Yicong Zheng, Xiaonan~L. Liu, Satoru Nishiyama, Charan Ranganath, and
+  Randall~C. O'Reilly.
+\newblock Correcting the {Hebbian} mistake: Toward a fully error-driven
+  hippocampus.
+\newblock \emph{PLOS Computational Biology}, 18\penalty0 (10):\penalty0
+  e1010589, 2022.
 \newblock \doi{10.1371/journal.pcbi.1010589}.
 
-\bibitem[Ziv et~al.(2013)Ziv, Burns, Cocker, Hamel, Ghosh, Kitch, El~Gamal, and Schnitzer]{ziv2013}
-Yaniv Ziv, Laurie~D. Burns, Eric~D. Cocker, Elizabeth~O. Hamel, Kunal~K. Ghosh, Lacey~J. Kitch, Abbas El~Gamal, and Mark~J. Schnitzer.
+\bibitem[Ziv et~al.(2013)Ziv, Burns, Cocker, Hamel, Ghosh, Kitch, El~Gamal, and
+  Schnitzer]{ziv2013}
+Yaniv Ziv, Laurie~D. Burns, Eric~D. Cocker, Elizabeth~O. Hamel, Kunal~K. Ghosh,
+  Lacey~J. Kitch, Abbas El~Gamal, and Mark~J. Schnitzer.
 \newblock Long-term dynamics of {CA1} hippocampal place codes.
 \newblock \emph{Nature Neuroscience}, 16:\penalty0 264--266, 2013.
 \newblock \doi{10.1038/nn.3329}.
