@@ -70,5 +70,7 @@
     "latexmk_build": "up to date; no warnings or unresolved references in main.log",
     "rendered_pages_reviewed": 38,
     "additional_training_search_or_retuning": false
-  }
+  },
+  "historical_revision": true,
+  "superseded_for_document_verification_by": "article/style_rewrite/final_edit_verification.json"
 }

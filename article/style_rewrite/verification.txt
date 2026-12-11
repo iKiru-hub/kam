@@ -1,3 +1,7 @@
+HISTORICAL DOCUMENT VERIFICATION
+Current document verification: article/style_rewrite/final_edit_verification.json
+The record below describes the earlier revision and does not certify the current PDF.
+
 {
   "review_date": "2026-12-07",
   "scope": "Minimal terminology changes and proofreading of the current author-edited manuscript.",

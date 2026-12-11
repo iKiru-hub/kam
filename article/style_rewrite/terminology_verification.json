@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-11",
+  "status": "passed",
+  "scope": [
+    {
+      "path": "article/style_rewrite/methods.tex",
+      "changed": true,
+      "protected_segments": 144
+    },
+    {
+      "path": "article/style_rewrite/introduction.tex",
+      "changed": true,
+      "protected_segments": 20
+    },
+    {
+      "path": "article/style_rewrite/results.tex",
+      "changed": true,
+      "protected_segments": 73
+    },
+    {
+      "path": "article/style_rewrite/abstract.tex",
+      "changed": true,
+      "protected_segments": 0
+    },
+    {
+      "path": "article/style_rewrite/main.tex",
+      "changed": true,
+      "protected_segments": 36
+    },
+    {
+      "path": "article/style_rewrite/discussion.tex",
+      "changed": true,
+      "protected_segments": 16
+    },
+    {
+      "path": "article/style_rewrite/supplementary.tex",
+      "changed": true,
+      "protected_segments": 85
+    },
+    {
+      "path": "article/prev/fi.tex",
+      "changed": false,
+      "protected_segments": 1
+    },
+    {
+      "path": "article/prev/methods.tex",
+      "changed": true,
+      "protected_segments": 91
+    },
+    {
+      "path": "article/prev/maintex/main.tex",
+      "changed": true,
+      "protected_segments": 28
+    },
+    {
+      "path": "article/prev/introduction.tex",
+      "changed": true,
+      "protected_segments": 20
+    },
+    {
+      "path": "article/prev/results.tex",
+      "changed": true,
+      "protected_segments": 48
+    },
+    {
+      "path": "article/prev/abstract.tex",
+      "changed": false,
+      "protected_segments": 0
+    },
+    {
+      "path": "article/prev/discussion.tex",
+      "changed": true,
+      "protected_segments": 17
+    },
+    {
+      "path": "article/prev/supplementary.tex",
+      "changed": false,
+      "protected_segments": 12
+    },
+    {
+      "path": "unused/BTSP_collab/Manuscript/source/appendix.tex",
+      "changed": false,
+      "protected_segments": 16
+    },
+    {
+      "path": "unused/BTSP_collab/Manuscript/source/methods.tex",
+      "changed": false,
+      "protected_segments": 48
+    },
+    {
+      "path": "unused/BTSP_collab/Manuscript/source/introduction.tex",
+      "changed": false,
+      "protected_segments": 1
+    },
+    {
+      "path": "unused/BTSP_collab/Manuscript/source/results.tex",
+      "changed": false,
+      "protected_segments": 27
+    },
+    {
+      "path": "unused/BTSP_collab/Manuscript/source/main.tex",
+      "changed": false,
+      "protected_segments": 8
+    },
+    {
+      "path": "unused/BTSP_collab/Manuscript/source/discussion.tex",
+      "changed": false,
+      "protected_segments": 0
+    }
+  ],
+  "files_reviewed": 21,
+  "files_changed": 12,
+  "prose_terms_removed": [
+    "assay",
+    "retention",
+    "regime"
+  ],
+  "related_edits": [
+    "operating point to parameter setting",
+    "population-size sweep to population-size comparison"
+  ],
+  "protected_content": "Mathematics, numerical values, references, citation keys, identifiers, commands and paths preserved.",
+  "canonical_pdf": "article/output/readout_compatible_ca1_preprint.pdf",
+  "pdf_sha256": "6931dff8ffe55b6648eaa01469812d7424597d1b23d73f8da779cfb8cfc843c6",
+  "pdf_pages": 35,
+  "visual_review": "All 35 rendered pages inspected using contact sheets.",
+  "latex_warnings": false,
+  "source_sha256": {
+    "article/style_rewrite/supplementary.tex": "e9ab7b4b8dd742a0d4530645ee68c9a52f3768ded6136959e92a6108defb73f4",
+    "article/style_rewrite/discussion.tex": "34ca85c71d61245747b4aa56cd54727b68d3708bf5e65713339022365b6345da",
+    "article/style_rewrite/main.tex": "f69956f4370e76d1e396ce078da05a98d2f7f95e5a9ecfa8fb66657b008005ff",
+    "article/style_rewrite/abstract.tex": "9047e6644df920bde05aaeffc26e40333e47d5f0ed8e4b36cd915c0dcf25437d",
+    "article/style_rewrite/results.tex": "68011f040c3c711372115cbfb912c22846f88824ecd67b64aaf686f358ddd082",
+    "article/style_rewrite/introduction.tex": "71682b940933b6ed8d6557d94e0541ec6b3adb9cab45f704cc8810d63467a16d",
+    "article/style_rewrite/methods.tex": "36217444b3a4b301fbec9ee78c7e1a7781526719785cc80d4d7bd3a3b5c1a65d"
+  }
+}

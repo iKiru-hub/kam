@@ -1,55 +1,48 @@
 \section{Introduction}
 
-Episodic memory is a key cognitive process enabling access to past experiences and their associated features.
-Its functioning requires circuits able to distinguish related memory traces and recover stored content from incomplete input.
-These operations are commonly described as pattern separation, which limits interference between similar experiences, and pattern completion, which supports retrieval from partial cues.
-The retrieved content must also be available in a suitable form for further computations.
-Hippocampal-index and complementary-learning-systems theories describe how rapid hippocampal learning and slower cortical plasticity may contribute to memory formation and retrieval \citep{teyler1986,mcclelland1995}.
-An additional question concerns how downstream circuits interpret the neural patterns recovered during retrieval.
+Episodic memory requires circuits to distinguish related experiences, retrieve content from partial cues and make it available for downstream use.
+Hippocampal-indexing and complementary-learning-systems theories explain how rapid hippocampal storage can complement slower cortical learning \citep{teyler1986,mcclelland1995}.
+Within this framework, pattern separation limits interference and pattern completion supports retrieval.
+A further question concerns the downstream circuit, specifically whether reinstating a CA1 population state is sufficient for a readout learned before that experience to reconstruct its content.
+A representation may preserve information while changing the correspondence between neural activity and its readout.
+For a fixed decoder, relabelling the active neurons can change the output even when the relabelling is perfectly reversible.
+In visual cortex, activity predictive of a downstream population occupied a restricted communication subspace distinct from the dimensions carrying the largest within-area fluctuations \citep{semedo2019}.
+This motivates measuring reconstruction through an explicit downstream mapping alongside retrieval within CA1.
 
-To examine this question, it is useful to distinguish the information contained in a representation from the output obtained by reading it.
-Here, a decoder is a mapping from a neural activity pattern to an output representing the original experience.
-Reconstruction refers to recovering the input features through this mapping.
-A representation may preserve information while changing its correspondence with the decoder.
-For example, consistently relabelling the active neurons is reversible, but can alter the output when the decoder remains fixed.
-Population recordings in visual cortex illustrate the relevance of this distinction across brain areas.
-Activity predictive of a downstream population occupied a restricted communication subspace, that is, a set of population activity dimensions different from those carrying the largest fluctuations within the source area \citep{semedo2019}.
-This motivates assessing both the retrieved neural pattern and the reconstruction obtained through an explicit downstream mapping.
-
-The hippocampal architecture provides a setting in which these operations can be considered separately.
-Entorhinal cortex (EC) projects to CA1 through the trisynaptic pathway, involving dentate gyrus and CA3, and through the direct temporoammonic pathway.
-In autoassociative theories, the recurrent connectivity of CA3 supports content-addressable retrieval \citep{marr1971}.
-This proposal is consistent with impaired partial-cue recall after selective disruption of CA3 NMDA-receptor function \citep{nakazawa2002}.
+The hippocampal circuit provides a useful setting in which to examine this requirement.
+Entorhinal cortex (EC) reaches CA1 through both the trisynaptic pathway, via dentate gyrus and CA3, and the direct temporoammonic projection.
+Autoassociative theories assign recurrent CA3 circuitry a central role in content-addressable retrieval \citep{marr1971}, consistent with impaired partial-cue recall after selective disruption of CA3 NMDA-receptor function \citep{nakazawa2002}.
 CA3 and CA1 also exhibit distinct population responses to environmental changes \citep{leutgeb2004}.
-Intracellular recording and circuit perturbation have implicated behavioural timescale synaptic plasticity (BTSP) at recurrent CA3 synapses in place field formation and attractor-like dynamics \citep{li2024}.
-Computational models have also suggested complementary functions for these anatomical pathways.
-In one hippocampal complementary-learning-systems model, the monosynaptic pathway is designed to learn statistical structures, while the trisynaptic pathway supports memory for individual episodes \citep{schapiro2017}.
-Other approaches distinguish between content storage and the dynamics producing stable retrieval states \citep{chandra2025}, or utilize hippocampal replay to train a cortical generative model of sensory experience \citep{spens2024}.
-Within this picture, our interest lies in the CA1 activity patterns that can be rapidly stored and subsequently interpreted by a pre-trained readout.
+Experiments combining intracellular recording and circuit perturbation have implicated BTSP at recurrent CA3 synapses in place-field formation and in attractor-like dynamics \citep{li2024}.
+Computational accounts already give CA1 and its direct entorhinal input roles beyond relaying CA3 output: in a complementary-learning-systems model within the hippocampus, the monosynaptic pathway learns statistical structure while the trisynaptic pathway supports memory for individual episodes \citep{schapiro2017}.
+More recently, scaffold-based models have separated content storage from the dynamics that generate stable retrieval states \citep{chandra2025}.
+Generative models also make reconstruction an explicit component of hippocampal memory, using replay to train a cortical model of sensory experience \citep{spens2024}.
+These accounts motivate testing which rapidly stored CA1 patterns a previously learned readout can interpret.
 
-A possible mechanism for assigning these patterns is BTSP.
-A single dendritic plateau can induce spatial tuning in CA1 neurons, while subsequent events can bidirectionally reshape existing fields \citep{bittner2017,milstein2021}.
-Input from EC layer 3 has been implicated in learning-dependent CA1 reorganization and proposed to be a teaching-related signal \citep{grienberger2022}.
-In addition, experimental and computational studies connect BTSP-like dynamics to trial-by-trial place field shifts and stabilization of task-relevant spatial codes \citep{madar2025,vaidya2025}, and BTSP-inspired rules have already been used for rapid content-addressable storage \citep{wu2025}.
-In an odour-cued task, large plateau-like calcium events preceded new CA1 odour responses, which could also be produced by optogenetically induced events \citep{dorian2026a}.
-These findings support considering an EC-related instructive signal acting on CA3--CA1 plasticity.
+Rapid instructed plasticity provides a candidate mechanism for assigning those patterns.
+Behavioural timescale synaptic plasticity (BTSP) can create a CA1 place field after a single dendritic plateau event and bidirectionally reshape existing fields \citep{bittner2017,milstein2021}.
+EC layer $3$ activity can provide teaching-related input for learning-dependent CA1 reorganisation \citep{grienberger2022}.
+Experiments and models link BTSP-like dynamics to trial-by-trial field shifts and stabilization of task-relevant spatial codes \citep{madar2025,vaidya2025}, while computational work shows how BTSP-inspired rules can support rapid content-addressable storage \citep{wu2025}.
+In an odour-cued task, large plateau-like calcium events preceded new CA1 odour responses, and optogenetically induced events could produce such responses \citep{dorian2026a}.
+These findings motivate an EC-related instruction that modifies CA3--CA1 synapses.
+They do not establish that a biological instructive signal specifies the complete population target used in our model.
 
-Another relevant aspect is the specific state of the neurons targeted by the entorhinal instruction.
-In CA1, neuronal excitability and ensemble overlap influence the linking of contextual memories acquired close in time \citep{cai2016}.
-Selective activation of place cells representing behaviourally relevant locations can also bias spatial memory behaviour \citep{robinson2020}, connecting the participation within an ensemble to memory expression.
-Here, we examine the contribution of this organization to reconstruction while controlling ensemble size, retrieval accuracy, and the downstream decoder.
+Ensemble recruitment also depends on the state of the receiving neurons.
+In CA1, excitability and overlap between ensembles influence the linking of contextual memories acquired close in time \citep{cai2016}.
+Selective activation of place cells representing behaviourally relevant locations can bias spatial memory behaviour \citep{robinson2020}.
+These findings connect ensemble membership to memory expression.
+Our manipulation asks how the assignment of neurons to an ensemble affects reconstruction when ensemble size, retrieval fidelity and the downstream decoder are controlled.
 
-To this end, we use a decoder whose weights remain fixed while new inputs are learned.
-This choice intends to represent a separation between fast associative storage and a more slowly changing readout.
-Longitudinal recordings have documented turnover in the cells representing a familiar environment \citep{ziv2013}, including drift under highly reproducible multisensory and behavioural conditions \citep{climer2025}.
-Analyses of parietal recordings show that representational changes can impair a fixed decoder, and that modest readout plasticity can compensate for this effect \citep{rule2020}.
-Adaptive mechanisms in downstream circuits can also provide possible ways for maintaining the correspondence over time \citep{rule2022}.
-In our model, the fixed decoder defines the spatial and sensory output associated with each CA1 state.
-A pretrained encoder supplies an input-specific state in this coding scheme, allowing the instructive signal to be varied while keeping the retrieval task fixed.
+To represent a downstream pathway changing more slowly than associative storage, we hold the pretrained decoder fixed across new learning steps.
+Longitudinal recordings reveal turnover in the cells representing a familiar environment \citep{ziv2013}, including drift under highly reproducible multisensory and behavioural conditions \citep{climer2025}.
+Analyses of parietal recordings show that such reconfiguration can degrade a fixed decoder and that modest readout plasticity can compensate \citep{rule2020}.
+Models of adaptive downstream circuits provide mechanisms for maintaining this correspondence \citep{rule2022}.
+Here a pretrained encoder supplies input-specific CA1 states learned jointly with the decoder.
+This gives us a known correspondence to manipulate; the model does not learn how a biological instruction becomes compatible with an existing readout.
 
-In the present work, our primary aim was to determine whether exact retrieval of a CA1 instruction is sufficient for accurate input reconstruction, and how subsequent learning events can affect performance.
-A secondary aim was to examine the stability of CA1 tuning when familiar cues exchange positions on a track.
-Finally, we compared instruction-driven and error-driven plasticity in terms of retention and recall after degradation of sensory or spatial input.
-The first question was investigated using a binary population code with an explicit instruction at each learning step.
-The remaining experiments used a separate implementation with graded activity.
-Accordingly, comparisons of numerical performance were made within each experiment.
+Three questions organise the experiments.
+First, if CA1 retrieves its instruction exactly, how much of the original input can the fixed decoder recover, and how does reconstruction change as later learning steps accumulate? Second, when familiar cues exchange positions on a track, which features of the CA1 response persist across contexts? Third, how do instruction-driven and error-driven plasticity differ in reconstruction after further learning steps or loss of sensory or spatial input? The first question uses a binary population code with an explicit instruction on each update.
+The latter two use a separate implementation with graded activity, so numerical comparisons between rules are made within each experiment.
+We distinguish retrieval of an assigned CA1 state from reconstruction of its input.
+Nonstored-input controls test whether successful reconstruction requires storage of the individual association.
+

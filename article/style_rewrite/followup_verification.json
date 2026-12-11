@@ -5,17 +5,17 @@
   "scope": "Independent binary pretraining and development-selected shared retention validation",
   "active_entry_point": "article/style_rewrite/main.tex",
   "canonical_pdf": "article/output/readout_compatible_ca1_preprint.pdf",
-  "pdf_pages": 38,
-  "pdf_sha256": "fe05826a3c6ce65eaa78e611e50c52f7c211ff6ac943ff21baeb06f900865bd6",
-  "compiled_pdf_sha256": "fe05826a3c6ce65eaa78e611e50c52f7c211ff6ac943ff21baeb06f900865bd6",
+  "pdf_pages": 35,
+  "pdf_sha256": "3c174e7f1bfc202c7aac7377b17e607848e9726b5c0f11bbb7ba74aa4efa0377",
+  "compiled_pdf_sha256": "3c174e7f1bfc202c7aac7377b17e607848e9726b5c0f11bbb7ba74aa4efa0377",
   "source_sha256": {
-    "article/style_rewrite/abstract.tex": "36488c0ac3457d7ae5d39d2e54ef7c0f8586ac6d316684c28b8813b46679b26b",
-    "article/style_rewrite/discussion.tex": "9407a2137d0b1312455375ac2965bb0cdd2e67b6b204e963c49a79732b14cab9",
-    "article/style_rewrite/introduction.tex": "39cc6e7e4702b162d4771443c2b2a5619551164595c256dfd663f230d162788d",
-    "article/style_rewrite/main.tex": "402e7faddaa908eb61f8f6e7cd6a6249924f100ebb176bdf59eaca5d4eaf13a0",
-    "article/style_rewrite/methods.tex": "204762c7779590901d6deca888df7c63e7d0310c7df9655a1f7625609642fea7",
-    "article/style_rewrite/results.tex": "32b424da91dd1f924f9fc4e9f02148408b37724e4b38b9b14e2815088ec8c421",
-    "article/style_rewrite/supplementary.tex": "5c8d1200b50616cba855514c63ee6824a6cac55ac567a6c64ae87673a0b17572",
+    "article/style_rewrite/supplementary.tex": "462beb330be074b95154b4adb15337d8e0e18f64cd2edd64f74fdd4c833b541c",
+    "article/style_rewrite/discussion.tex": "6cc7dd1878afce6838b100c5100c1aef11ef2ba6a7ae041495b47788ee795f93",
+    "article/style_rewrite/main.tex": "f69956f4370e76d1e396ce078da05a98d2f7f95e5a9ecfa8fb66657b008005ff",
+    "article/style_rewrite/abstract.tex": "0365f38ea40cbb1ff76587ec8e6dad6bd6216323c20928efb483a543c4db1f48",
+    "article/style_rewrite/results.tex": "f0626de305ab5f2d5de9d2819fcf477f6384bac731b06fc5bf74fe0f5104dd50",
+    "article/style_rewrite/introduction.tex": "d0d3b767c56bda29b81ce54ab8dbeab647d0e1ed47d2c776bf7bea47c36c5297",
+    "article/style_rewrite/methods.tex": "b56ceb73f723d5500a7ca3dce75f7693fd6497e1d6e45d0a6a7c284df61230d6",
     "article/style_rewrite/references.bib": "4b5e4f9cca955a23f2b07aadaab40e45b69ef9b5b4d7341693cdcc23a463789a"
   },
   "experiments": {
@@ -176,12 +176,9 @@
   ],
   "unresolved_execution_requirements": [],
   "latest_prose_revision": {
-    "date": "2026-12-08",
-    "scope": "Only the immediately preceding follow-up diff; prior author prose unchanged",
-    "preservation_checks": "runs/followup_style/checks.json",
-    "review": "Scientific meaning and condition assignments reviewed; numbers, math, citations, labels, cross-references, commands, code, data and figures preserved. Clean normal build; all 36 pages inspected.",
-    "unresolved_questions": [],
-    "historical_revision": true
+    "date": "2026-12-10",
+    "scope": "Final scientific and editorial revision of all manuscript sections; no new experimental conditions or parameter selection.",
+    "verification": "article/style_rewrite/final_edit_verification.json"
   },
   "prior_document_revisions": [
     {
@@ -205,10 +202,43 @@
         "unresolved_questions": [],
         "historical_revision": true
       }
+    },
+    {
+      "pdf_pages": 38,
+      "pdf_sha256": "fe05826a3c6ce65eaa78e611e50c52f7c211ff6ac943ff21baeb06f900865bd6",
+      "source_sha256": {
+        "article/style_rewrite/abstract.tex": "36488c0ac3457d7ae5d39d2e54ef7c0f8586ac6d316684c28b8813b46679b26b",
+        "article/style_rewrite/discussion.tex": "9407a2137d0b1312455375ac2965bb0cdd2e67b6b204e963c49a79732b14cab9",
+        "article/style_rewrite/introduction.tex": "39cc6e7e4702b162d4771443c2b2a5619551164595c256dfd663f230d162788d",
+        "article/style_rewrite/main.tex": "402e7faddaa908eb61f8f6e7cd6a6249924f100ebb176bdf59eaca5d4eaf13a0",
+        "article/style_rewrite/methods.tex": "204762c7779590901d6deca888df7c63e7d0310c7df9655a1f7625609642fea7",
+        "article/style_rewrite/results.tex": "32b424da91dd1f924f9fc4e9f02148408b37724e4b38b9b14e2815088ec8c421",
+        "article/style_rewrite/supplementary.tex": "5c8d1200b50616cba855514c63ee6824a6cac55ac567a6c64ae87673a0b17572",
+        "article/style_rewrite/references.bib": "4b5e4f9cca955a23f2b07aadaab40e45b69ef9b5b4d7341693cdcc23a463789a"
+      },
+      "document_last_verified": "2026-12-08 after retention interpretation update",
+      "current_document_verification": "article/style_rewrite/retention_interpretation_verification.json",
+      "latest_prose_revision": {
+        "date": "2026-12-08",
+        "scope": "Only the immediately preceding follow-up diff; prior author prose unchanged",
+        "preservation_checks": "runs/followup_style/checks.json",
+        "review": "Scientific meaning and condition assignments reviewed; numbers, math, citations, labels, cross-references, commands, code, data and figures preserved. Clean normal build; all 36 pages inspected.",
+        "unresolved_questions": [],
+        "historical_revision": true
+      },
+      "final_recheck": {
+        "verified_at_utc": "2026-12-08T19:14:54.916414+00:00",
+        "all_30_network_diagnostic_summaries_reproduced_exactly": true,
+        "diagnostic_manifest_and_input_source_hashes_verified": true,
+        "active_sources_and_canonical_pdf_hashes_verified": true,
+        "latexmk_build": "up to date; no warnings or unresolved references in main.log",
+        "rendered_pages_reviewed": 38,
+        "additional_training_search_or_retuning": false
+      }
     }
   ],
-  "document_last_verified": "2026-12-08 after retention interpretation update",
-  "current_document_verification": "article/style_rewrite/retention_interpretation_verification.json",
+  "document_last_verified": "2026-12-11 after learning terminology and numerical math formatting",
+  "current_document_verification": "article/style_rewrite/final_edit_verification.json",
   "latest_interpretation_revision": {
     "date": "2026-12-08",
     "scope": "Targeted interpretation of retention validation; exploratory same-distribution frozen-weight diagnostic",
@@ -218,12 +248,13 @@
     "no_training_search_or_retuning": true
   },
   "final_recheck": {
-    "verified_at_utc": "2026-12-08T19:14:54.916414+00:00",
-    "all_30_network_diagnostic_summaries_reproduced_exactly": true,
-    "diagnostic_manifest_and_input_source_hashes_verified": true,
+    "date": "2026-12-10",
+    "verification": "article/style_rewrite/final_edit_verification.json",
     "active_sources_and_canonical_pdf_hashes_verified": true,
-    "latexmk_build": "up to date; no warnings or unresolved references in main.log",
-    "rendered_pages_reviewed": 38,
-    "additional_training_search_or_retuning": false
-  }
+    "rendered_pages_reviewed": 35,
+    "no_new_experimental_conditions_or_parameter_search": true
+  },
+  "checks_scope": "Experiment checks below record earlier executed validation. Current editorial, control-reproduction and document checks are in final_edit_verification.json.",
+  "terminology_revision": "article/style_rewrite/terminology_verification.json",
+  "learning_math_revision": "article/style_rewrite/learning_math_verification.json"
 }

@@ -1,0 +1,72 @@
+Reference restoration - 10 December 2026
+
+Active sources: article/style_rewrite/main.tex and its included sections.
+Canonical output: article/output/readout_compatible_ca1_preprint.pdf (35 pages).
+
+The baseline is revision a7066ea. Its compiled text matches the supplied
+article_btsp.pdf except for the repository-link sentence omitted from that historical PDF
+and associated table spacing. The supplied PDF and active manuscript both
+include the repository link.
+The archived sources in article/prev/ were left untouched.
+
+Restored:
+- Abstract verbatim, and Introduction with identical wording (source line breaks
+  differ), from the matching historical sources.
+- Original Results narrative, subsection titles and main figure captions.
+- Original Discussion argument, interpretation of remapping and interference,
+  literature connections and experimental prediction.
+- Original Methods as the base, including the complete retention-search
+  objective and bounded tie-breaker formula.
+- Appendix A, verbatim from the reference sources.
+
+Retained additions and corrections:
+- All three newer Results sections, unchanged from the pre-edit working copy:
+  independent binary replication, graded population-size sweep, and shared
+  retention validation, including the frozen-weight diagnostic.
+- All added experimental Methods and the sparsemoid subsection, unchanged.
+- Appendices B-E, their figures, tables and captions, unchanged.
+- Discussion of the new evidence, mixed retention outcomes, population scaling,
+  reconstruction of nonstored inputs, and limits of residual attribution.
+- Local clarifications of activation, initialization density, random-output
+  similarity, cosine thresholds and the search scoring convention.
+- Updated replication scope: the historical binary assay used one network;
+  the new replication used ten, while binary size dependence remains untested.
+- Existing main.tex, typography, bibliography and availability statements.
+
+Verification:
+LaTeX builds without warnings, unresolved references or box errors. All 35
+rendered pages were inspected. The first page matches the supplied reference
+in both extracted text and rendered pixels. All pre-edit citation groups,
+labels and reference targets remain present. The canonical and compiled PDFs
+are byte-identical. Detailed source/output hashes and preservation checks are
+in reference_restoration_verification.json. Prior verification records describe
+historical revisions; experimental audits were not rerun for this text edit.
+
+Pagination differs from the 19-page reference because the newer analyses,
+protocols and supplementary material remain included.
+
+Independent completion check - 10 December 2026
+
+The restoration was already present when this check began. Compared its active
+sources against revision a7066ea and the supplied PDF. Confirmed the original
+displayed equation bodies, labels and citation groups remain present, and the
+abstract, Introduction and Appendix A match the historical sources verbatim.
+Rebuilt with latexmk -g, reviewed all 35 rendered pages, and confirmed every
+rebuilt page matches the reviewed rendering. Refreshed the canonical delivery
+PDF and current hashes. The only main.tex difference from the earlier restoration
+record is one removed blank line; it has no effect on content or layout. No
+further prose edits were needed. No simulations, experimental data or figure
+artwork were changed.
+
+Supplied Downloads PDF recheck - 10 December 2026
+
+Compared the supplied /Users/doki/Downloads/article_btsp.pdf directly. Its
+SHA-256 matches the previously recorded reference. The active restoration
+was already in place; no additional LaTeX prose or layout changes were needed.
+The Introduction has only source-line reflow since the earlier check. All
+original equation bodies, labels, citation groups and reference targets remain;
+all new Results/Methods sections and appendices remain unchanged from HEAD.
+Rebuilt successfully, reviewed all 35 pages, confirmed page 1 matches the
+reference in text and pixels, and refreshed the canonical PDF and hashes.
+Corrected the baseline-comparison note: the supplied PDF already contains
+the repository link; the historical compiled PDF omits it.

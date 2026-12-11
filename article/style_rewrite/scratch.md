@@ -1,4 +1,4 @@
-- [ ] change fan-in
-- [ ] change write
+- [x] change fan-in
+- [x] change write
 - [ ] content-aware or context?
-- [ ]  generalization to a newly sampled lap would require an additional test. ?
+- [ ] numbers in $$

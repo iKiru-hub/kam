@@ -1,0 +1,204 @@
+{
+  "date": "2026-12-10",
+  "status": "complete",
+  "title": "Readout compatibility constrains reconstruction in a model of rapid CA1 plasticity",
+  "scope": "Final scientific and editorial revision of all manuscript sections; no new experimental conditions or parameter selection.",
+  "active_entry_point": "article/style_rewrite/main.tex",
+  "canonical_pdf": "article/output/readout_compatible_ca1_preprint.pdf",
+  "compiled_pdf": "article/style_rewrite/main.pdf",
+  "pdf_pages": 35,
+  "pdf_sha256": "3c174e7f1bfc202c7aac7377b17e607848e9726b5c0f11bbb7ba74aa4efa0377",
+  "compiled_pdf_sha256": "3c174e7f1bfc202c7aac7377b17e607848e9726b5c0f11bbb7ba74aa4efa0377",
+  "source_sha256": {
+    "article/style_rewrite/supplementary.tex": "462beb330be074b95154b4adb15337d8e0e18f64cd2edd64f74fdd4c833b541c",
+    "article/style_rewrite/discussion.tex": "6cc7dd1878afce6838b100c5100c1aef11ef2ba6a7ae041495b47788ee795f93",
+    "article/style_rewrite/main.tex": "f69956f4370e76d1e396ce078da05a98d2f7f95e5a9ecfa8fb66657b008005ff",
+    "article/style_rewrite/abstract.tex": "0365f38ea40cbb1ff76587ec8e6dad6bd6216323c20928efb483a543c4db1f48",
+    "article/style_rewrite/results.tex": "f0626de305ab5f2d5de9d2819fcf477f6384bac731b06fc5bf74fe0f5104dd50",
+    "article/style_rewrite/introduction.tex": "d0d3b767c56bda29b81ce54ab8dbeab647d0e1ed47d2c776bf7bea47c36c5297",
+    "article/style_rewrite/methods.tex": "b56ceb73f723d5500a7ca3dce75f7693fd6497e1d6e45d0a6a7c284df61230d6",
+    "article/style_rewrite/references.bib": "4b5e4f9cca955a23f2b07aadaab40e45b69ef9b5b4d7341693cdcc23a463789a"
+  },
+  "changes": [
+    "Reframed title and abstract around fixed-readout reconstruction with the ten-network estimate and paired uncertainty.",
+    "Distinguished assigned-ensemble retrieval, stimulus reconstruction and memory-specific storage throughout.",
+    "Condensed Discussion while preserving relevant citations and scientific qualifications.",
+    "Clarified evoked recall, nonstored-input generalisation, query-baseline comparison, algebraic permutation rescue and confounded rule comparisons.",
+    "Retained early-load and operating-regime trade-offs, numerical threshold sensitivity, split overlap and historical pretraining limitations.",
+    "Archived reproducible post-hoc controls at a stable manuscript support path and updated availability instructions.",
+    "Rebuilt canonical PDF and superseded outdated document-verification pointers."
+  ],
+  "checks": {
+    "editorial_preservation": {
+      "abstract.tex": {
+        "display_equations_preserved": true,
+        "labels_preserved": true,
+        "words_before": 215,
+        "words_after": 214,
+        "number_tokens_removed": {},
+        "number_tokens_added": {
+          "0.270": 1,
+          "0.787": 1,
+          "0.518": 1,
+          "95": 1,
+          "0.516": 1,
+          "0.519": 1
+        }
+      },
+      "discussion.tex": {
+        "display_equations_preserved": true,
+        "labels_preserved": true,
+        "words_before": 1951,
+        "words_after": 1426,
+        "number_tokens_removed": {
+          "0.203": 1,
+          "0.207": 1,
+          "50": 1,
+          "100": 2,
+          "200": 2,
+          "10": 1
+        },
+        "number_tokens_added": {}
+      },
+      "introduction.tex": {
+        "display_equations_preserved": true,
+        "labels_preserved": true,
+        "words_before": 782,
+        "words_after": 774,
+        "number_tokens_removed": {},
+        "number_tokens_added": {}
+      },
+      "main.tex": {
+        "display_equations_preserved": true,
+        "labels_preserved": true,
+        "words_before": 373,
+        "words_after": 396,
+        "number_tokens_removed": {},
+        "number_tokens_added": {}
+      },
+      "methods.tex": {
+        "display_equations_preserved": true,
+        "labels_preserved": true,
+        "words_before": 4773,
+        "words_after": 4919,
+        "number_tokens_removed": {},
+        "number_tokens_added": {
+          "0.96": 1
+        }
+      },
+      "results.tex": {
+        "display_equations_preserved": true,
+        "labels_preserved": true,
+        "words_before": 3712,
+        "words_after": 3724,
+        "number_tokens_removed": {},
+        "number_tokens_added": {}
+      },
+      "supplementary.tex": {
+        "display_equations_preserved": true,
+        "labels_preserved": true,
+        "words_before": 2580,
+        "words_after": 2611,
+        "number_tokens_removed": {},
+        "number_tokens_added": {}
+      },
+      "bibliography_unchanged": true,
+      "all_citation_keys_preserved": true,
+      "results_numerical_values_preserved": true,
+      "figure_4_layout_scale": 0.97,
+      "protected_files_unchanged": 742,
+      "evaluation_identical_to_audit": true,
+      "latex_warning_free": true
+    },
+    "posthoc_controls": {
+      "status": "passed",
+      "archived_files_reproduced_exactly": 20,
+      "computational_functions_unchanged": [
+        "write",
+        "read",
+        "estimate",
+        "cosine",
+        "sigmoid",
+        "sparse",
+        "numpy_probe",
+        "legacy",
+        "controls"
+      ]
+    },
+    "pdf_text": {
+      "Readout compatibility constrains reconstruction": true,
+      "0.270 and 0.787": true,
+      "0.516 to 0.519": true,
+      "274 of 560": true,
+      "2,247 of 5,000": true,
+      "input-copy baseline exceeded both models": true,
+      "episodic-memory capacity": true,
+      "posthoc_control_script": true
+    },
+    "latex": {
+      "passed": true,
+      "warnings": false,
+      "unresolved_references": false,
+      "overfull_or_underfull_boxes": false,
+      "command": "latexmk -cd -pdf -synctex=1 -interaction=nonstopmode -halt-on-error article/style_rewrite/main.tex"
+    },
+    "visual_review": {
+      "rendered_pages": 35,
+      "inspected_pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "method": "Contact sheets for all pages; detailed inspection of abstract, main Figure 4 and selected-regime tables. Corrected first-figure pagination and caption fit before final rendering.",
+      "unresolved_layout_issues": []
+    },
+    "canonical_matches_compiled": true,
+    "numerical_verification_scope": "Evaluation equals the independently audited summary; existing code/data/equations unchanged; copied post-hoc calculations rerun with exact output agreement. The 18-test scientific audit predates this editorial revision."
+  },
+  "posthoc_controls_manifest": "article/reproducibility/controls/manifest.json",
+  "pre_edit_snapshot": "runs/final_manuscript_edit/before",
+  "prose_diff": "runs/final_manuscript_edit/manuscript_changes.patch",
+  "scientific_limits": [
+    "Fixed decoder and jointly pretrained instruction/readout correspondence are model assumptions.",
+    "Stored-input threshold counts do not directly measure episodic-memory capacity.",
+    "Partial-input position recall does not beat the input baseline when spatial input remains.",
+    "Rule comparison does not isolate a residual mechanism; cue exchange does not isolate plasticity from changed query.",
+    "No binary population-size sweep; historical binary pretraining is incompletely archived."
+  ],
+  "release_status": "Local manuscript and canonical PDF verified. No Git commit, remote publication or immutable repository release was created.",
+  "terminology_revision": "article/style_rewrite/terminology_verification.json",
+  "document_last_verified": "2026-12-11 after learning terminology and numerical math formatting",
+  "learning_math_revision": "article/style_rewrite/learning_math_verification.json"
+}
