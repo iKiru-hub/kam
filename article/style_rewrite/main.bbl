@@ -1,19 +1,9 @@
-\begin{thebibliography}{33}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
-
-\bibitem[Bilash et~al.(2023)Bilash, Chavlis, Johnson, Poirazi, and
-  Basu]{bilash2023}
-Olesia~M. Bilash, Spyridon Chavlis, Cara~D. Johnson, Panayiota Poirazi, and
-  Jayeeta Basu.
-\newblock Lateral entorhinal cortex inputs modulate hippocampal dendritic
-  excitability by recruiting a local disinhibitory microcircuit.
-\newblock \emph{Cell Reports}, 42\penalty0 (1):\penalty0 111962, January 2023.
-\newblock ISSN 2211-1247.
-\newblock \doi{10.1016/j.celrep.2022.111962}.
 
 \bibitem[Bittner et~al.(2017)Bittner, Milstein, Grienberger, Romani, and
   Magee]{bittner2017}
@@ -55,13 +45,6 @@ Jason~R. Climer, Heydar Davoudi, Jun~Young Oh, and Daniel~A. Dombeck.
 \newblock \emph{Nature}, 645:\penalty0 457--465, 2025.
 \newblock \doi{10.1038/s41586-025-09245-y}.
 
-\bibitem[Deshmukh and Knierim(2011)]{deshmukh2011}
-Sachin~S. Deshmukh and James~J. Knierim.
-\newblock Representation of non-spatial and spatial information in the lateral
-  entorhinal cortex.
-\newblock \emph{Frontiers in Behavioral Neuroscience}, 5:\penalty0 69, 2011.
-\newblock \doi{10.3389/fnbeh.2011.00069}.
-
 \bibitem[Devalle et~al.(2025)Devalle, Zou, Cecchini, and Roxin]{devalle2025}
 Federico Devalle, Licheng Zou, Gloria Cecchini, and Alex Roxin.
 \newblock Representational drift as the consequence of ongoing memory storage.
@@ -77,14 +60,6 @@ Conor~C. Dorian, Jiannis Taxidis, Ahmet Arac, and Peyman Golshani.
   2026.
 \newblock ISSN 2041-1723.
 \newblock \doi{10.1038/s41467-026-71503-y}.
-
-\bibitem[Francioni et~al.(2026)Francioni, Tang, Toloza, Ding, Brown, and
-  Harnett]{francioni2026}
-Valerio Francioni, Vincent~D. Tang, Enrique H.~S. Toloza, Zilan Ding, Norma~J.
-  Brown, and Mark~T. Harnett.
-\newblock Vectorized instructive signals in cortical dendrites.
-\newblock \emph{Nature}, 652:\penalty0 1254--1263, February 2026.
-\newblock \doi{10.1038/s41586-026-10190-7}.
 
 \bibitem[Gallego et~al.(2020)Gallego, Perich, Chowdhury, Solla, and
   Miller]{gallego2020}
@@ -111,25 +86,6 @@ Nikolaus Hansen.
 \newblock \emph{arXiv preprint arXiv:1604.00772}, 2016.
 \newblock \doi{10.48550/arXiv.1604.00772}.
 
-\bibitem[Hargreaves et~al.(2005)Hargreaves, Rao, Lee, and
-  Knierim]{hargreaves2005}
-Eric~L. Hargreaves, Geeta Rao, Inah Lee, and James~J. Knierim.
-\newblock Major dissociation between medial and lateral entorhinal input to
-  dorsal hippocampus.
-\newblock \emph{Science}, 308\penalty0 (5729):\penalty0 1792--1794, 2005.
-\newblock \doi{10.1126/science.1110449}.
-
-\bibitem[Jain et~al.(2024)Jain, Nakahata, Pancani, Watabe, Rusina, South,
-  Adachi, Yan, Simorowski, Furukawa, and Yasuda]{jain2024}
-Anant Jain, Yoshihisa Nakahata, Tristano Pancani, Tetsuya Watabe, Polina
-  Rusina, Kelly South, Kengo Adachi, Long Yan, Noriko Simorowski, Hiro
-  Furukawa, and Ryohei Yasuda.
-\newblock Dendritic, delayed, stochastic {{CaMKII}} activation in behavioural
-  time scale plasticity.
-\newblock \emph{Nature}, 635\penalty0 (8037):\penalty0 151--159, November 2024.
-\newblock ISSN 1476-4687.
-\newblock \doi{10.1038/s41586-024-08021-8}.
-
 \bibitem[Leutgeb et~al.(2004)Leutgeb, Leutgeb, Treves, Moser, and
   Moser]{leutgeb2004}
 Stefan Leutgeb, Jill~K. Leutgeb, Alessandro Treves, May-Britt Moser, and
@@ -137,15 +93,6 @@ Stefan Leutgeb, Jill~K. Leutgeb, Alessandro Treves, May-Britt Moser, and
 \newblock Distinct ensemble codes in hippocampal areas {{CA3}} and {{CA1}}.
 \newblock \emph{Science}, 305\penalty0 (5688):\penalty0 1295--1298, 2004.
 \newblock \doi{10.1126/science.1100265}.
-
-\bibitem[Leutgeb et~al.(2005)Leutgeb, Leutgeb, Barnes, Moser, McNaughton, and
-  Moser]{leutgeb2005}
-Stefan Leutgeb, Jill~K. Leutgeb, Carol~A. Barnes, Edvard~I. Moser, Bruce~L.
-  McNaughton, and May-Britt Moser.
-\newblock Independent codes for spatial and episodic memory in hippocampal
-  neuronal ensembles.
-\newblock \emph{Science}, 309\penalty0 (5734):\penalty0 619--623, 2005.
-\newblock \doi{10.1126/science.1114037}.
 
 \bibitem[Li et~al.(2024)Li, Briguglio, Romani, and Magee]{li2024}
 Yiding Li, John~J. Briguglio, Sandro Romani, and Jeffrey~C. Magee.

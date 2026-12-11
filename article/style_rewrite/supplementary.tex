@@ -121,8 +121,8 @@ The replication therefore assesses the qualitative instruction--readout relation
 For memory age $a$, each network's mean used its $1000-a$ probes obtained exactly $a$ events after storage.
 We estimated uncertainty across networks after averaging these repeated probes within each network.
 All ten final replicates were included, and none failed or produced nonfinite measurements.
-The saved archive retains both direct baselines, assigned instructions, full recall matrices, null outputs, initial and final weights, and intermediate associative states.
-An independent audit replayed all storage updates and checked the archived states and every corresponding probe at loads $1$, $100$ and $1{,}000$ through scalar core-model calls.
+The saved data include both direct baselines, assigned instructions, full recall matrices, null outputs, initial and final weights, and intermediate associative states.
+An independent audit replayed all storage updates and checked the saved states and every corresponding probe at loads $1$, $100$ and $1{,}000$ through scalar core-model calls.
 
 \begin{figure}[p]\centering
 \includegraphics[width=\linewidth]{../../src/results/binary_replication/binary_replication.pdf}
@@ -140,7 +140,7 @@ An independent audit replayed all storage updates and checked the archived state
 At CA1 size $50$, five development networks under both rules were used to evaluate the reference and $720$ candidates over $40$ generations (Table~\ref{tab:shared-parameters}).
 Development probes reaching the high-fidelity threshold increased from $138$ to $7{,}986$, comprising $133$ instruction-driven and $7{,}853$ error-driven recalls under the selected vector.
 These totals count memory--checkpoint probes across networks, rather than independent networks.
-The frozen configuration, candidate history and per-rule scores are archived separately from the test data.
+The frozen configuration, candidate history and per-rule scores are saved separately from the test data.
 
 \begin{table}[H]\centering
 \small
@@ -152,7 +152,7 @@ CA3 gain & $170.6$ & $400$\\
 CA1 recall gain & $41.8$ & $13.8843$\\
 Learning rate & $0.092$ & $0.8$\\ \bottomrule
 \end{tabular}
-\caption{Reference and selected shared vectors, used without adaptation by both rules at CA1 sizes $50$, $100$ and $200$. Encoder/output gains, pretraining, nominal CA1 sparsity, horizon and plasticity equations remained fixed. Full-precision values are archived.}\label{tab:shared-parameters}
+\caption{Reference and selected shared vectors, used without adaptation by both rules at CA1 sizes $50$, $100$ and $200$. Encoder/output gains, pretraining, nominal CA1 sparsity, horizon and plasticity equations remained fixed. Full-precision values are recorded.}\label{tab:shared-parameters}
 \end{table}
 
 Table~\ref{tab:retention-validation} separates checkpoint and final-load counts across ten new test networks per size, with paired changes in the former.
@@ -160,7 +160,7 @@ Checkpoint counts increased in every network under both rules, but gains were mu
 The instruction-driven final-load change at size $200$ remained uncertain (mean $0.6$, $95\%$ CI $[-1.74,2.94]$).
 The paired changes in instruction-driven mean reconstruction cosine over the sequence were $-0.073$ ($95\%$ CI $-0.082$ to $-0.064$), $-0.051$ ($-0.064$ to $-0.038$) and $-0.057$ ($-0.065$ to $-0.048$) across the three sizes, respectively (Fig.~\ref{fig:retention-validation}D--F).
 The MSE curves show how the change in reconstruction error also depends on size (G--I).
-All individual estimates and both paired comparisons are archived.
+All individual estimates and both paired comparisons are saved.
 All test networks were included; threshold, horizon and selected settings remained fixed after evaluation.
 
 \begin{table}[H]\centering
@@ -200,5 +200,5 @@ $50$ & $0.9971$ & $0.9963$ & $0.988$ & $0.982$\\
 $100$ & $0.9744$ & $0.9437$ & $0.762$ & $0.4924$\\
 $200$ & $0.9733$ & $0.9259$ & $0.747$ & $0.3836$\\ \bottomrule
 \end{tabular}
-\caption{Exploratory, post-hoc frozen-weight comparison at the final selected error-driven state after $200$ storage events. Each entry averages ten independent networks, using all $200$ stored and $250$ nonstored validation inputs within network. Validation inputs were disjoint from the storage set but drawn from the same five-active stimulus distribution. They were never used for associative storage. This diagnostic was not an out-of-distribution test or a prespecified validation endpoint, and did not inform parameter selection or retuning. Individual network results, paired differences and raw probes are archived.}\label{tab:frozen-diagnostic}
+\caption{Exploratory, post-hoc frozen-weight comparison at the final selected error-driven state after $200$ storage events. Each entry averages ten independent networks, using all $200$ stored and $250$ nonstored validation inputs within network. Validation inputs were disjoint from the storage set but drawn from the same five-active stimulus distribution. They were never used for associative storage. This diagnostic was not an out-of-distribution test or a prespecified validation endpoint, and did not inform parameter selection or retuning. Individual network results, paired differences and raw probes are saved.}\label{tab:frozen-diagnostic}
 \end{table}

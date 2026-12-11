@@ -36,7 +36,7 @@ Figure \ref{fig:figure_1}G1 shows the first sampled input and its immediate reco
     \label{fig:figure_1}
 \end{figure}
 \restoregeometry
-CA1 reproduces the assigned random instruction exactly in all $1{,}000$ immediate recalls, yet the original input is poorly reconstructed in EC-out. Mean input--output cosine similarity is $0.203$ (Fig. \ref{fig:figure_1}G2), compared with $0.222$ for independent random outputs with the target activity counts and $0.207$ for a null matched to each decoded output's spatial and sensory activity counts. The latter comparison accounts for the decoder's output sparsity differing from that of the targets. Thus, successful retrieval of an instructed CA1 pattern does not ensure that the fixed decoder can recover the input that elicited it. Random instructions are independent of the encoded content and need not follow the coding scheme learned by the decoder. This motivates using content-aware instructions to specify CA1 representations that the downstream readout can interpret.
+CA1 reproduces the assigned random instruction exactly in all $1{,}000$ immediate recalls, yet the original input is poorly reconstructed in EC-out. Mean input--output cosine similarity is $0.203$ (Fig. \ref{fig:figure_1}G2), compared with $0.222$ for independent random outputs with the target activity counts and $0.207$ for a null matched to each decoded output's spatial and sensory activity counts. The latter comparison accounts for the decoder's output sparsity differing from that of the targets. Thus, successful retrieval of an instructed CA1 pattern does not ensure that the fixed decoder can recover the input that elicited it. 
 
 \subsection{Encoder-derived instructions improve reconstruction at exact retrieval}
 We repeated the same $1{,}000$ learning steps from the same initial weights, changing only which $64$ CA1 neurons received the instruction. A pretrained encoder selected these neurons from the input, using the code learned jointly with the fixed decoder (Fig.~\ref{fig:figure_2}A). On recall the CA3 pathway had to recover this state without assistance from the encoder.
@@ -62,14 +62,13 @@ Nevertheless, mean reconstruction cosine similarity was $0.270$ with random inst
 The paired encoder-derived minus random difference was $0.518$, with a $95\%$ confidence interval (CI) of $0.516$ to $0.519$.
 Reconstruction with random instructions remained close to its output-count-matched null of $0.270$; the corresponding null for encoder-derived recall was $0.255$, while the common target-count-matched null was $0.221$ (Fig.~\ref{fig:binary-replication}B).
 
-Direct reconstruction from the hard binary encoder instruction also produced a mean cosine value of $0.787$.
-Exact immediate retrieval therefore reproduced the reconstruction obtained by decoding the binary instruction directly.
+Decoding the hard binary instruction directly gave the same mean cosine as immediate recall ($0.787$).
 In contrast, direct reconstruction from the graded encoder state yielded a cosine of $0.99996$ with continuous output and $0.99999$ after applying the same output threshold used previously for recall.
 Therefore, converting the graded state to the hard binary instruction introduced reconstruction error before associative recall contributed any further error.
 
 Further storage reduced encoder-instructed reconstruction to $0.587$, $0.327$ and $0.317$ at memory ages of $10$, $50$ and $100$ subsequent memory consolidation events, respectively (Fig.~\ref{fig:binary-replication}C--E).
 After all $1{,}000$ events, mean reconstruction over the full stored set was $0.324$ for encoder-derived instructions and $0.271$ for random instructions, with a paired difference of $0.052$ ($95\%$ CI $0.050$ to $0.054$; Fig.~\ref{fig:binary-replication}F).
-These observations extend the instruction-dependent reconstruction comparison to independently instantiated networks while retaining the distinction between immediate retrieval and possible later interference.
+
 
 \FloatBarrier
 \subsection{Cue exchange changes CA1 tuning on a familiar track}
@@ -190,8 +189,7 @@ Error-driven MSE instead decreased at all three sizes (Fig.~\ref{fig:retention-v
 Direct instruction reconstruction remained high, with mean cosine $0.99986$, $0.99731$ and $0.99858$.
 Thus, selection improved the declared high reconstruction accuracy objective on new networks, while effects on continuous reconstruction depended on rule and size.
 
-To enquiry whether successful reconstruction was specific to memorized stimuli, we subsequently probed the final selected error-driven weights with the $200$ stored inputs and $250$ disjoint validation inputs never used for associative storage.
-This was an exploratory, post-hoc analysis using the same stimulus distribution.
+In a post-hoc test of memory specificity, we probed the final selected error-driven weights with $200$ stored inputs and $250$ nonstored validation inputs from the same distribution.
 Across ten independent networks at each size, mean stored versus nonstored cosine was $0.9971$ versus $0.9963$, $0.9744$ versus $0.9437$, and $0.9733$ versus $0.9259$ at CA1 sizes $50$, $100$ and $200$, respectively.
 The corresponding fractions reaching $0.96$ were $98.8\%$ versus $98.2\%$, $76.2\%$ versus $49.2\%$, and $74.7\%$ versus $38.4\%$ (Table~\ref{tab:frozen-diagnostic}).
 Therefore, successful reconstruction generalised to inputs never stored as individual associations.
