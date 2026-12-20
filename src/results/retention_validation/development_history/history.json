@@ -1,0 +1,7 @@
+{
+  "design_changes": false,
+  "pre_final_correction": "Roundoff in exp(log(bound)) could return just below the lower bound. Added exact clipping to the declared bounds before the full search; pilot_v1 source preserved as run_snapshot.py, with its original hash verified. The same pilot was repeated with the corrected implementation in pilot_v2.",
+  "budgets_unchanged": true,
+  "final_search_source": "pilot_v2 / current run.py",
+  "selection_then_test_order": "selected.json was frozen before test_opened.json and before any final test encoder was trained"
+}

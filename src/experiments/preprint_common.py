@@ -223,7 +223,7 @@ def train_autoencoder(
     model = models.Autoencoder(
         dim_ei=settings["dimension"],
         dim_ca1=autoencoder_settings["latent_dimension"],
-        K_ca1=settings["active"],
+        K_ca1=autoencoder_settings.get("latent_active", settings["active"]),
         K_eo=settings["active"],
         beta_ei=autoencoder_settings["beta_latent"],
         beta_eo=autoencoder_settings["beta_output"],

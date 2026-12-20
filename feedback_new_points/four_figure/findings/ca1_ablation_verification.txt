@@ -1,0 +1,5 @@
+20/20: unique scale-matched groups and score agreement for 60 direct-decoder replays
+position stable-minus-mixed (np.float64(0.08401611328124972), np.float64(-0.07568312868899657), np.float64(0.243715355251496)) sensitive-minus-mixed (np.float64(-0.13889013671875028), np.float64(-0.273988973592584), np.float64(-0.0037912998449165236))
+position secondary exact contrast (stable ablation minus sensitive) (np.float64(0.002468749999999999), np.float64(-0.002855501734605905), np.float64(0.007793001734605903))
+cue stable-minus-mixed (np.float64(-0.020555393521567284), np.float64(-0.03313088024854163), np.float64(-0.007979906794592935)) sensitive-minus-mixed (np.float64(0.05281895634385418), np.float64(0.025088937822234876), np.float64(0.0805489748654735))
+cue secondary exact contrast (stable ablation minus sensitive) (np.float64(0.01015625), np.float64(-0.0012899752975454367), np.float64(0.021602475297545436))

@@ -1,0 +1,42 @@
+{
+  "environment": {
+    "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "torch": "2.13.0",
+    "numpy": "2.5.2",
+    "scipy": "1.17.1",
+    "matplotlib": "3.11.1"
+  },
+  "simulation_checkout": "07ef956d448b4e2b0b05dddc9379fa33b9340781",
+  "manuscript_checkout": "ead43d4a0e5e9519cc2560e0a3ab003a37f77e57",
+  "fresh_simulations": [
+    "binary",
+    "cue-exchange",
+    "exchange-events",
+    "track-map",
+    "dropout",
+    "sensitivity",
+    "retention",
+    "population-size",
+    "binary-replication",
+    "retention-validation",
+    "ca1-ablation"
+  ],
+  "compared_results": "Exact archived and regenerated simulation data, threshold counts, parameter-search histories and figure tables in the reference environment.",
+  "post_hoc_controls": "Direct input and split-overlap checks, separate-regime nonstored probes, and shared-regime frozen-state probes reran from the clean simulation checkout.",
+  "evaluation": "The archived-input and freshly simulated-input evaluation summaries are byte-identical.",
+  "figures_from_saved_arrays_and_fresh_simulations": {
+    "main_1": "exact rendered pixels at 1000-pixel maximum dimension",
+    "main_2": "exact rendered pixels at 1000-pixel maximum dimension",
+    "main_3": "exact rendered pixels at 1000-pixel maximum dimension",
+    "main_4": "exact rendered pixels at 1000-pixel maximum dimension",
+    "population_size_robustness": "exact rendered pixels at 1000-pixel maximum dimension",
+    "binary_replication": "exact rendered pixels at 1000-pixel maximum dimension",
+    "retention_validation": "exact rendered pixels at 1000-pixel maximum dimension",
+    "assignment": "exact rendered pixels at 1000-pixel maximum dimension",
+    "ca1_ablation_dose": "exact PNG pixels"
+  },
+  "paper_pages": 33,
+  "paper_sha256": "0a4271edd222d6ec90594d586979914844975dadd4ea1723df7e12f85862e6e8",
+  "tests_passed": 18
+}

@@ -1,0 +1,24 @@
+{
+  "status": "exploratory post-hoc same-distribution diagnostic; not OOD or a prespecified endpoint",
+  "condition": "selected/err2",
+  "sizes": [
+    50,
+    100,
+    200
+  ],
+  "seeds": [
+    83001,
+    83002,
+    83003,
+    83004,
+    83005,
+    83006,
+    83007,
+    83008,
+    83009,
+    83010
+  ],
+  "protocol": "Frozen final weights after 200 storage events; all 200 stored and 250 disjoint validation inputs; scalar core calls; no training or retuning",
+  "threshold": 0.96,
+  "source_archive": "src/results/retention_validation"
+}

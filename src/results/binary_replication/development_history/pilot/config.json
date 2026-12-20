@@ -1,0 +1,97 @@
+{
+  "assay": "binary independent-pretraining replication at 512 CA1 cells",
+  "design_date": "2026-12-08",
+  "scope": "primary 512-cell architecture only; no binary size extension",
+  "seeds": [
+    81999
+  ],
+  "pilot_seed": 81999,
+  "streams": {
+    "data": 0,
+    "pretraining": 1,
+    "projection": 2,
+    "memory": 3,
+    "random_instruction": 4,
+    "target_null": 5,
+    "output_null": 6
+  },
+  "training_patterns": 8192,
+  "validation_patterns": 1024,
+  "patterns": 200,
+  "pretraining": {
+    "epochs": 192,
+    "batch_size": 128,
+    "learning_rate": 0.001,
+    "objective": "MSE over all EC units",
+    "optimizer": "Adam, PyTorch default betas and epsilon",
+    "learn_temperature": true,
+    "checkpoint": "final epoch; validation evaluated afterwards; no early stopping or favourable-run filtering"
+  },
+  "network": {
+    "ecin_size": 260,
+    "ca3_size": 260,
+    "ca1_size": 512,
+    "ca3_ecin_size": 48,
+    "ca3_k": 48,
+    "ca1_k": 64,
+    "ca1_activation": "smooth",
+    "ca1_biological": "binary",
+    "ca3_activation": "binary",
+    "ca3_beta": 100.0,
+    "ca1_beta": 40.0,
+    "is_beta": 5.0,
+    "ecout_beta": 1.0,
+    "ca1_ca3_lmbda": 0.8,
+    "ca1_ca3_p": 0.0,
+    "learn_temperature": true
+  },
+  "track": {
+    "length": 100,
+    "circular": true,
+    "n_space": 100,
+    "field_width": 3.0,
+    "n_sensory": 160,
+    "sensory_k": 40,
+    "N_swaps": 1,
+    "landmarks": [],
+    "landmark_width": 5,
+    "seed": 7,
+    "landmark_mode": "independent",
+    "R_base": 0.1,
+    "R_landmark": 1.0,
+    "spatial_k": 8,
+    "reverse_second_half": false
+  },
+  "storage": {
+    "alpha": 0.8,
+    "salience": 1.0,
+    "conditions": [
+      "random",
+      "encoder"
+    ],
+    "output_threshold": 0.5,
+    "initial_memory": "independent Bernoulli coactivity probability (48/260)*(64/512) = 6/260, initialized after pretraining",
+    "protocol": "one event per held-out pattern, no resets; all stored inputs probed immediately after every event with no instruction or plasticity"
+  },
+  "pretraining_memory": "exactly zero; core trainer rejects nonzero associative memory",
+  "data_policy": "current independent_inputs sampler; uniformly sampled position; weighted sample of eight distinct spatial units and uniform forty-of-160 sensory pattern; exact duplicate vectors rejected across all splits",
+  "pairing": "within root seed share frozen autoencoder, learned gains, projection, original memory, storage inputs/order and probe schedule between conditions; vary all independently instantiated pathways across root seeds",
+  "numeric_probe_policy": "core batched forward; resolve CA1 boundary gaps <= 0.001 and decoder preactivations near zero through scalar core calls; verify scalar agreement at declared checkpoints",
+  "ca1_numeric_guard": 0.001,
+  "saved_memory_loads": [
+    1,
+    100,
+    200
+  ],
+  "verification_loads": [
+    1,
+    10,
+    100,
+    200
+  ],
+  "nulls": "uniform modality-wise outputs matching input counts and observed output counts; shared random ranks across conditions for output-count null",
+  "uncertainty": "average repeated memories/probes within independent network; ten-network Student t intervals on paired network differences",
+  "historical_difference": "new independent MSE pretraining on disjoint samples from the replay stimulus family; original three-stage training history cannot be reconstructed from available files",
+  "workers": 2,
+  "pilot": true
+}

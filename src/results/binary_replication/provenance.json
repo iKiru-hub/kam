@@ -1,0 +1,15 @@
+{
+  "python": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "torch": "2.13.0",
+  "numpy": "2.5.2",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "source_sha256": {
+    "src/experiments/binary_replication/run.py": "df8bfdfc9653a6c532aab5334df1b412798c75ebd4fdd999e71f196612c5fb54",
+    "src/experiments/followup_common.py": "3b820da2f57769b55498a0568cfb08a4198f8547ef3c9544fa49cb8667516c23",
+    "src/experiments/preprint_common.py": "5b1e2cd7b96b251781658804b15226e98cb14b95383103ca4df49b212021c021",
+    "src/core/binary/model.py": "f74e654813705ecf80d3c46734e03faadca612e83806e0d0079f9accb7a5464d",
+    "src/core/binary/utils.py": "37db8e26c98c4330d625ce3f4c46e5ab3001c25e4ff3d3368719f0e0e84f41fe",
+    "src/core/binary/track.py": "6ca1e5718a64c7f2c767134c72d108d466e830831f63fe0560de8df23e744129",
+    "src/core/binary/parameters.py": "1666a08e79366085bb35744d418a9ff4e04c9b362512e07b9aa314ff18bfa643"
+  }
+}

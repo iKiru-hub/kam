@@ -1,0 +1,51 @@
+\section{Discussion}
+
+The BTSP-inspired update gave the CA3 key access to an instructed CA1 ensemble after one storage step. Joint encoder--decoder pretraining had already established the correspondence between CA1 activity and the input to be reconstructed. During storage the update changed incoming weights onto instructed cells according to the CA3 pattern, allowing the key to select those cells on recall. Both random and encoder-derived ensembles were recovered exactly, and reconstruction was strongest when the key retrieved the ensemble selected for its input. Shuffling assignments preserved the set of encoder-derived ensembles and their decoded outputs while breaking that input-specific relation. A previous BTSP model reconstructed inputs through feedback synapses updated during storage \citep{wu2025}. Here direct instruction decoding and recall through CA3 identified where reconstruction was lost.
+
+The two implementations differed in where reconstruction accuracy was lost.
+In the independently pretrained binary networks, the decoder reconstructed the input almost perfectly from graded encoder activity.
+Converting that state to a binary instruction reduced reconstruction to the level observed after immediate recall.
+In the graded population-size experiments, by contrast, the decoder reconstructed the input almost perfectly from the instruction itself, but accuracy fell when the associative pathway had to reproduce that instruction.
+Directly decoding the instruction thus distinguishes errors introduced by the choice of neural code from those that arise during associative learning and recall.
+
+The graded permutation experiment distinguishes loss of stimulus information from a mismatch between the code and the decoder.
+Permuting CA1 units preserves all input information present in the instruction while changing which decoder weights receive each activity value.
+Reconstruction deteriorated under the original decoder and recovered when we permuted its columns to match (Appendix~\ref{app:permutation}).
+The recovery follows algebraically from the symmetry of the updates under relabelling, even with imperfect retrieval.
+The loss under the fixed decoder shows that even a reversible change in the code can impair reconstruction of familiar stimuli.
+
+Sequential learning introduced a further source of error as later associations changed the CA1 response to the same input.
+Ongoing storage has also been proposed as a source of representational drift in CA1 \citep{devalle2025}.
+Our simulations measure change over learning steps, without a mapping to elapsed time.
+The consequences of this change depend on how rapidly downstream circuits adapt.
+Analyses of cortical recordings show that modest readout plasticity or alignment of latent dynamics can sustain decoding across changes in population activity \citep{rule2020,gallego2020}.
+An adaptive decoder \citep{rule2022} or a reconstruction pathway trained through replay \citep{spens2024} could similarly alter the cost of drift in this model.
+
+In the graded networks, storage load reversed the ranking of the two plasticity rules at the reference parameters.
+Instruction-driven learning gave more accurate reconstruction early in the sequence, whereas error-driven learning performed better at the final load and on average across loads at all three CA1 sizes.
+One possible explanation is that the error-driven rule limits interference by stopping updates when CA1 activity matches the target.
+The instruction-driven rule can continue to modify synapses even at a match (Appendix~\ref{app:rule-analysis}).
+As in earlier models of hippocampal error-driven learning \citep{zheng2022}, the teaching signal compares activity states within the hippocampus.
+Here it aims at measuring the discrepancy between instructed and evoked CA1 activity, so a smaller local error need not imply a smaller reconstruction error.
+Evaluating whether this signal accounts for the advantage at high loads requires matching presynaptic gating and the weight dependence of potentiation and depression across rules.
+
+The largest gains in high-accuracy reconstruction also illustrate the difficulty of estimating memory capacity from this task.
+Selecting shared parameters substantially increased the number of error-driven reconstructions above threshold on independent networks, while mean instruction-driven reconstruction declined.
+In a post-hoc test of the selected error-driven model with $50$ CA1 units, $98.8\%$ of stored inputs and $98.2\%$ of nonstored inputs reached the same criterion.
+The gap widened at larger sizes, but even there the network could reconstruct many patterns from the same distribution without learning those individual associations.
+A more direct test of associative capacity would pair each cue with an independently sampled target.
+Generalising the input statistics would then give little guidance about which target belonged to a particular cue.
+
+On the track, the information available in the input query shaped both tuning and position estimates.
+Exchanging cues disrupted tuning across successive laps, but the swap changed both the retrieval input and the instruction driving plasticity.
+Probing both cue assignments at fixed weights before and after learning would separate immediate sensitivity to context from learned changes in tuning.
+Similarly, the error-driven model's advantage in position accuracy on the intact, familiar lap largely disappeared after severe spatial input loss.
+Directly decoding the remaining spatial input outperformed both models whenever any spatial units remained.
+At complete spatial dropout, only the models still had access to position-related sensory cues.
+Testing pattern completion would require a baseline with access to all surviving cues and evaluation on independently sampled laps.
+
+Experimental work shows that dendritic plateaus can induce and reshape CA1 place fields \citep{bittner2017,milstein2021}, that entorhinal input can guide learning-related changes in CA1 \citep{grienberger2022}, and that induced plateau-like events can recruit odour responses \citep{dorian2026a}.
+These findings motivate the instruction-dependent plasticity in our model. How biological circuits establish the correspondence between a CA1 ensemble and a downstream readout remains open, as does whether they compute a cell-specific residual.
+Our feedforward implementation uses an instantaneous update and tests key reinstatement from intact cues. Recurrent CA3 dynamics offer a separate mechanism for retrieving a key \citep{li2024}. An adaptive decoder trained on a consistent alternative instruction code could test how much of the correspondence can be learned after storage.
+A direct test would estimate a downstream decoder on familiar stimuli, then compare recruitment of stimulus-selective CA1 trace ensembles with recruitment of equally sized ensembles shuffled across stimuli.
+At matched CA1 reactivation accuracy, the model predicts more accurate stimulus identification through the fixed decoder when recruitment preserves the learned correspondence between CA1 activity and downstream responses.

@@ -1,0 +1,20 @@
+{
+  "seed": 81007,
+  "status": "complete",
+  "pretraining_seconds": 26.64148104097694,
+  "evaluation_seconds": 44.800789708970115,
+  "total_seconds": 71.81308949994855,
+  "validation_mse": 1.624464312044438e-05,
+  "final_training_mse": 2.165694383826633e-07,
+  "learned_gains": {
+    "is_beta": 4.447018623352051,
+    "ecout_beta": 4.915277004241943
+  },
+  "memory_probability": 0.023076923076923078,
+  "artifact_sha256": {
+    "autoencoder.pt": "acdf8d05c005eebf0a60f927b3c553534522a3fcd9abac488cd25b99bc3a5920",
+    "initial.pt": "28321783da63cd39402f94fc8b34522d2bf4b502c266962737e17ca63050f5be",
+    "inputs.npz": "a1bc05ef112a1aad64deda2f5389d6a48f026933d5c903f15f0b4a149f784384",
+    "arrays.npz": "4d88b321c3dee83cbe9f2d778d167299ba9100fea6493be5d26a76bcf0e8b342"
+  }
+}

@@ -1,22 +1,23 @@
 Repository: https://github.com/iKiru-hub/kam (SSH: git@github.com:iKiru-hub/kam.git).
 
-# Rapid CA1 plasticity and downstream readout
+# One-shot CA3–CA1 binding supports reconstruction through a fixed readout in a hippocampal model
 
-The four publication figures are in `figures/figure1plots` through `figures/figure4plots`. The paper is in `article/output/readout_compatible_ca1_preprint.pdf`.
+The [paper](article/main/main.pdf) is built from `article/main/`. The checkout and the companion bundle `ca1-reproduction-2026-12-19.tar.gz` contain the same active sources and saved data needed by the commands below. To verify an extracted bundle, run `shasum -a 256 -c SHA256SUMS` from its root.
 
 ## Start with the saved experiments
 
-From the repository root, install the Python dependencies in a virtual environment. Figure assembly also uses the system executable `rsvg-convert` from librsvg to export assembled SVGs as PNG and PDF.
+From the project root, install the pinned Python dependencies in a virtual environment. The reference environment is Python 3.14 on macOS ARM64. Figure assembly uses `rsvg-convert` from librsvg. The manuscript build uses `latexmk` with pdfLaTeX and BibTeX.
 
 ```sh
 python3 -m venv .venv-paper
 source .venv-paper/bin/activate
-python -m pip install -r requirements.txt
+python -m pip install -r article/reproducibility/requirements-release.txt
 python reproduce.py evaluate
 python reproduce.py figures
+python reproduce.py paper
 ```
 
-`evaluate` prints numerical summaries for all four figures and writes `runs/evaluate/summary.json`. Position accuracy is keyed by the number of spatial units removed (out of 25). `figures` writes SVG, PDF and PNG files to `runs/figures/`. All four figures are assembled programmatically. For Figures 1 and 2, eight data panels are regenerated in `panels/` and combined with editable vector schematics by `src/experiments/binary/compose_figures.py`. Custom result directories use the same composition pipeline, so the finished figures reflect those results. Font availability and renderer versions can affect layout. For an interactive walkthrough, open `src/notebooks/manuscript.ipynb` in a notebook kernel with these dependencies.
+`evaluate` writes `runs/evaluate/summary.json` with main-figure statistics and the independent binary and shared-parameter results. Position accuracy is keyed by the number of spatial units removed out of 25. `figures` regenerates the main figures, supplementary figures and supporting tables in `runs/figures/` from saved arrays and frozen states. For Figures 1 and 2, eight data panels are regenerated in `panels/` and combined with editable vector schematics. `paper` builds `runs/paper/main.pdf` with the archived artwork used in the manuscript. Font availability and renderer versions can affect layout.
 
 ## Rerun the simulations
 
@@ -28,11 +29,18 @@ python reproduce.py simulate track-map
 python reproduce.py simulate dropout
 python reproduce.py simulate sensitivity
 python reproduce.py simulate retention --workers 4
+python reproduce.py simulate binary-replication
+python reproduce.py simulate population-size
+python reproduce.py simulate retention-validation
+python reproduce.py simulate ca1-ablation
 python reproduce.py evaluate --results runs/results
 python reproduce.py figures --results runs/results --out runs/rebuilt
+python article/reproducibility/verify_results.py --figures runs/rebuilt
 ```
 
 Alternatively, `python reproduce.py simulate all --workers 4` runs the full sequence from a fresh results directory. Use `--results PATH` to choose another destination. The binary simulation loads the pretrained encoder and decoder. It regenerates the projection, initial memory, four familiarization laps and test inputs from the recorded seeds. After simulation, it checks the starting weights, familiarized memory and every panel tensor for exact agreement with the supplied reference. Its output directory must be new. The sensitivity sweep reuses completed per-seed checkpoints. The full retention search evaluates 40 generations per rule and can take substantially longer than figure generation.
+
+`verify_results.py` compares the regenerated arrays, parameter searches and figure tables against the archive. Its exact comparisons target the reference environment above.
 
 | Experiment | Figure or analysis | Folder within the selected results directory |
 |---|---|---|
@@ -43,6 +51,12 @@ Alternatively, `python reproduce.py simulate all --workers 4` runs the full sequ
 | dropout | Figure 4C–E | preprint/figure_3 |
 | sensitivity | Figure 4F | preprint/figure4_parameter_sensitivity |
 | retention | Figure 4B, parameter selection and held-out evaluation | retention_evolution |
+| binary-replication | Independent pretraining, exact retrieval and sequential recall | binary_replication |
+| population-size | Graded storage at CA1 sizes 50, 100 and 200 | population_size |
+| retention-validation | Shared parameter search and held-out replay audit | retention_validation |
+| ca1-ablation | Held-out matched CA1 intervention and dose-response | ca1_ablation |
+
+The [post-hoc controls](article/reproducibility/README.md) include commands for the binary reassignment, direct input baseline, split-overlap checks and frozen retention probes.
 
 ## Repository layout
 

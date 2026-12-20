@@ -1,0 +1,61 @@
+{
+  "assay": "graded matched-parameter population-size robustness",
+  "design_date": "2026-12-08",
+  "sizes": [
+    50,
+    100,
+    200
+  ],
+  "ca1_fraction": 0.1,
+  "dimension": 50,
+  "active": 5,
+  "training_patterns": 2000,
+  "validation_patterns": 250,
+  "patterns": 200,
+  "seeds": [
+    63001,
+    63002,
+    63003,
+    63004,
+    63005,
+    63006,
+    63007,
+    63008,
+    63009,
+    63010
+  ],
+  "streams": {
+    "data": 0,
+    "pretraining": 1,
+    "projection": 2,
+    "memory": 3
+  },
+  "plasticity_rules": [
+    "base",
+    "err2"
+  ],
+  "autoencoder": {
+    "beta_latent": 25.0,
+    "beta_output": 25.0,
+    "epochs": 256,
+    "batch_size": 64,
+    "learning_rate": 0.001
+  },
+  "memory": {
+    "ca3_dimension": 50,
+    "ca3_inputs_per_unit": 29,
+    "k_ca3": 3,
+    "beta_ca3": 170.6,
+    "beta_ca1": 41.8,
+    "alpha": 0.092
+  },
+  "initial_memory": "zero",
+  "checkpoint_selection": "final epoch; validation evaluated afterwards; no early stopping",
+  "protocol": "one storage event per unique held-out pattern; all stored patterns probed after every event with plasticity frozen",
+  "primary_metric": "mean raw output-target cosine at each absolute storage load",
+  "paired_summary": "equal-weight mean of within-load mean cosine over all 200 loads; err2 minus base within root seed and size",
+  "secondary_cosine_threshold": 0.96,
+  "uncertainty": "SEM across independent networks; paired mean +/- Student t(9) 95% CI for the ten-replicate summary",
+  "selection": "fixed reference parameters; no size-specific optimization; ten replicates fixed before condition outcomes",
+  "scope": "graded sweep only; no binary replication or anatomical population-size interpretation"
+}

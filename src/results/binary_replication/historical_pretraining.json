@@ -1,0 +1,60 @@
+{
+  "inspection_date": "2026-12-08",
+  "historical_checkpoint": "src/results/binary/autoencoder.pt",
+  "historical_sha256": "73ffa64ac77d6430fbf975bff21cacb14a29598b1d43aefbe803c0fadcba9331",
+  "recoverable": {
+    "params": {
+      "ecin_size": 260,
+      "ca3_size": 260,
+      "ca1_size": 512,
+      "ca3_ecin_size": 48,
+      "ca3_k": 48,
+      "ca1_k": 64,
+      "ca1_activation": "smooth",
+      "ca1_biological": "binary",
+      "ca3_activation": "binary",
+      "ca3_beta": 100.0,
+      "ca1_beta": 40.0,
+      "is_beta": 5.0,
+      "ecout_beta": 1.0,
+      "ca1_ca3_lmbda": 1.0,
+      "ca1_ca3_p": 0.0,
+      "learn_temperature": true
+    },
+    "recorded_step": 12000,
+    "recorded_training_track": {
+      "length": 200,
+      "circular": true,
+      "n_space": 100,
+      "field_width": 6.0,
+      "n_sensory": 160,
+      "sensory_k": 40,
+      "N_swaps": 1,
+      "landmark_width": 5,
+      "landmark_mode": "competition",
+      "R_base": 1.0,
+      "R_landmark": 10.0,
+      "reverse_second_half": true
+    },
+    "learned_gains": {
+      "log_is_beta": 2300.548583984375,
+      "log_ecout_beta": 2.9832375049591064
+    },
+    "notebook": "unused/BTSP_collab/Code/Reference_notebooks/Setup_Autoencoder_Model.ipynb",
+    "stages_named_in_notebook": [
+      "autoencoder_sparsemoid_x2",
+      "autoencoder_bimodal_x2",
+      "autoencoder_bimodal_x2_refined"
+    ],
+    "current_trainer": "core.binary.model.MTL.pretrain; MSE/Adam with trainable log gains, zero associative memory required"
+  },
+  "not_recoverable": [
+    "stage training scripts referenced as src/train_autoencoder.py, src/train_binary.py and src/train_scaled.py are absent",
+    "per-stage config.json and history.csv files are absent",
+    "original split sizes, complete seeds, optimizer schedule, stage transitions and checkpoint-selection history cannot be reconstructed"
+  ],
+  "replication_policy": "fresh independent pretraining on disjoint samples from the current replay input family; fixed MSE/Adam budget and final-epoch selection; not byte-for-byte reconstruction of historical pretraining",
+  "scope_decision": "CA1=512 only, ten independent networks; no binary size extension",
+  "pilot": "runs/binary_replication_pilot/pilot.json",
+  "final_training_budget": "8192 training patterns, 1024 validation patterns, 192 epochs, batches of 128, Adam lr 0.001, initial gains 5 and 1 with learned log gains; 12288 optimizer steps"
+}

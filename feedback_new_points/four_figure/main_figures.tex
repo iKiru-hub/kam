@@ -1,0 +1,38 @@
+\newgeometry{top=1cm,bottom=1.2cm,right=2cm,left=2cm}
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figure_1.pdf}
+    \caption{\textbf{BTSP forms receptive fields, but random instructions do not preserve decodability through a fixed decoder.} \textbf{A}, An instruction gates changes to incoming CA3--CA1 weights. \textbf{B}, In the model, instructed synapses move towards one for active CA3 inputs and zero for inactive inputs. \textbf{C}, Scalar weight update; at $\alpha=0.8$ and unit salience, a fully instructed cell retains $20\%$ of its previous weights. \textbf{D}, The retrieval circuit, shared by random and encoder instruction conditions. Only CA3--CA1 weights change during storage; recall uses no instruction or plasticity. \textbf{E}, Spatial and sensory input components. \textbf{F1}, One CA1 neuron's activity across $16$ identical laps; instructions at lap $3$/step $25$ and lap $10$/step $70$ induce and relocate its field against a familiar competing population. \textbf{F2}, Its incoming weights before induction and after each instruction; the horizontal axis indexes CA3 neurons. \textbf{G1}, First prespecified input and immediate reconstruction under random instruction. \textbf{G2}, Reconstruction for $1{,}000$ sequential learning--recall trials and random outputs matched to target or decoded activity counts. CA1 retrieves every instruction exactly, while reconstruction remains near the output-count-matched null.}
+    \label{fig:figure_1}
+\end{figure}
+\restoregeometry
+
+\clearpage
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figure_2.pdf}
+    \caption{\textbf{Encoder-derived instructions support immediate reconstruction and track later recall.} \textbf{A}, Update and recall phases. During learning, the input supplies both a CA3 key and a content-aware CA1 instruction through the encoder; these signals update the associative weights. The encoder and CA1-to-EC-out decoder are pretrained and held fixed during storage and recall; the EC-in-to-CA3 projection is also fixed. Recall proceeds through CA3 and CA1 without instruction or plasticity. \textbf{B}, First prespecified input and immediate EC-out reconstruction after one encoder-instructed BTSP update; input--output cosine similarity is $0.896$. Green and orange indicate spatial and sensory neurons, respectively. \textbf{C}, Immediate reconstruction for $1{,}000$ sequential learning-and-recall trials with $\alpha=0.8$ and unit salience at each update. Encoder-derived instructions activate $64$ of $512$ CA1 neurons. The purple distribution has mean cosine similarity $0.866$; random outputs matched to target activity counts or decoded output activity counts have means $0.222$ and $0.216$, respectively. These grey controls are random-output baselines, not the random-instruction experiment in Figure \ref{fig:figure_1}G2. \textbf{D}, Reconstruction versus alignment between recalled CA1 activity and the original encoding instruction across all stored-pattern probes at each of $1{,}000$ successive storage checkpoints. Each point represents one pattern--checkpoint pair ($500{,}500$ pairs from one storage sequence); colour indicates the number of subsequent learning steps since that pattern was stored. Immediate recall has alignment $1$, whereas later recall spans a range of alignments, with higher alignment associated with better reconstruction. In B--D, reconstruction is the cosine similarity between the original binary EC-in target and EC-out thresholded at $0.5$, without output top-K selection; all retrieval cues are intact.}
+    \label{fig:figure_2}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{figure_3.pdf}
+\caption{\textbf{CA1 responses when two cues exchange positions.}
+    \textbf{A}: spatial (MEC-like) and cue (LEC-like) inputs on the circular track.
+    \textbf{B}: mean activity across $20$ frozen probe laps per context in a separate $500$-cell illustration. Cells are sorted by peak activity position in context A, with the same row order and colour limits for both contexts. Vertical lines mark the cue locations.
+    \textbf{C}: mean similarity between consecutive tuning curves with and without cue exchange.
+    \textbf{D}: the same comparison aligned to the first lap after each exchange (lap zero), using separate simulation substreams. Curves and shading indicate the mean and standard error of the mean (SEM) across $20$ seeds, averaging the three exchanges within seed in D.
+    \textbf{E}: cross-context similarity of mean-centred tuning and mean absolute activity change for $50$ cells in each of $20$ seeds. Each point is one of $50$ cells from one of $20$ seeds. Cells from the same seed share a network. All panels use instruction-driven plasticity.}\label{fig:track}
+\end{figure}
+
+\clearpage
+\begin{figure}[p]\centering
+\includegraphics[width=0.97\linewidth]{figure_4.pdf}
+\caption{\textbf{Reconstruction under continued learning and partial input.}
+    \textbf{A}: solid arrows denote CA3--CA1 signalling, dashed arrows the signals governing plasticity. The comparator computes a mismatch. CA3 activity $x_{\mathrm{ET},j}$ provides the eligibility trace, the instruction is $x_{\mathrm{IS},i}$, and the pre-update CA1 response is $x_{\mathrm{CA1},i}$.
+    \textbf{B}: mean full-output cosine after each sequential update, over three held-out seeds in separately optimised configurations. Columns index memories, rows index cumulative learning steps and grey cells precede storage. Non-stored input controls are reported in the text.
+    \textbf{C--E}: recall under matched reference parameters with selective input dropout. C measures cue accuracy and D spatial-output cosine under LEC-like dropout. E measures exact-position accuracy on the final stored lap under MEC-like dropout. The abscissae give realised fractions of units removed. Dotted lines in C and E indicate chance.
+    \textbf{F}: clean full-output cosine across learning rates and CA1 gains. Dotted lines mark the shared reference values. Curves show means, with SEM shading across $20$ paired seeds in C--E ($12$ masks averaged per fraction within seed) and ten paired seeds in F.}\label{fig:rules}
+\end{figure}
+\clearpage

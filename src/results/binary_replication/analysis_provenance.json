@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "simulation_sources_match_original_lock": true,
+  "analysis_and_audit_source_sha256": {
+    "reproduce.py": "6a6f03b5de5ca35c17b5a3d12c51ab46e8c9ec4a642678321efec04355407cf7",
+    "src/core/binary/model.py": "f74e654813705ecf80d3c46734e03faadca612e83806e0d0079f9accb7a5464d",
+    "src/core/binary/parameters.py": "1666a08e79366085bb35744d418a9ff4e04c9b362512e07b9aa314ff18bfa643",
+    "src/core/binary/track.py": "6ca1e5718a64c7f2c767134c72d108d466e830831f63fe0560de8df23e744129",
+    "src/core/binary/utils.py": "37db8e26c98c4330d625ce3f4c46e5ab3001c25e4ff3d3368719f0e0e84f41fe",
+    "src/experiments/binary_replication/__init__.py": "248a562600fecf3e660791c8eb00ed7330192dd32da6e30732b933cef709f9b2",
+    "src/experiments/binary_replication/audit.py": "9a3de9074905f08ff4e93b06821dc5755dc84c23cd5151ffe6e955c9c22fae12",
+    "src/experiments/binary_replication/report.py": "e8937b08672e41128f09030250a66c7c3328eadd1ca8916bdbbff51541e9a840",
+    "src/experiments/binary_replication/run.py": "df8bfdfc9653a6c532aab5334df1b412798c75ebd4fdd999e71f196612c5fb54",
+    "src/experiments/evaluate_paper.py": "3904b3a4666fb2d3d9c9f1e8f3cc77ea247c375176b1c477281d7cac0c4d5afe",
+    "src/experiments/followup_audit.py": "a41784bac78255739923bcb69c5782b551f1c9ae0130975235aabc8d817eebc6",
+    "src/experiments/followup_common.py": "3b820da2f57769b55498a0568cfb08a4198f8547ef3c9544fa49cb8667516c23",
+    "src/experiments/preprint_common.py": "5b1e2cd7b96b251781658804b15226e98cb14b95383103ca4df49b212021c021",
+    "src/experiments/test_followup_validation.py": "f1fca5c50ca4f0511cac988647c7a6c4b08fdfa8e57ddfb0e2518651e3600428"
+  },
+  "source_snapshot": "source_snapshot/",
+  "metrics_declared_in_locked_config": true,
+  "library_versions": {
+    "matplotlib": "3.11.1",
+    "numpy": "2.5.2",
+    "torch": "2.13.0"
+  }
+}

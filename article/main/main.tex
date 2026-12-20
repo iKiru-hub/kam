@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\emergencystretch=2em
+\raggedbottom
+
+\DeclareCaptionLabelFormat{continued}{#1~#2 (continued)}
+\title{One-shot CA3--CA1 binding supports reconstruction through a fixed readout in a hippocampal model}
+\author{Krubeal Danieli$^{1}$, Albert Albesa-González$^{2}$,\\
+Mikkel Elle Lepperød$^{3}$, and Claudia Clopath$^{2}$\\[4pt]
+\small $^1$Center for Integrative Neuroplasticity, FYSCELL, University of Oslo, Norway\\
+\small $^2$Department of Bioengineering, Imperial College London, UK\\
+\small $^3$Simula Research Laboratory, Oslo, Norway}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{abstract}
+\input{introduction}
+\input{results}
+\FloatBarrier
+\input{discussion}
+\input{methods}
+
+\clearpage
+\section*{Data and code availability}
+
+The project repository is \url{https://github.com/iKiru-hub/kam}. The versioned companion bundle \path{ca1-reproduction-2026-12-19.tar.gz} contains this manuscript, the simulation and analysis code, archived weights and per-network outputs, and a checksum manifest. The commands below run from the project root in a checkout or an extracted bundle. The root README lists the pinned dependencies and output paths.
+
+\texttt{python reproduce.py evaluate} summarises saved experiments, \texttt{python reproduce.py figures} regenerates the main and supplementary figures from saved arrays, and \texttt{python reproduce.py paper} builds the manuscript with the archived figure files. The original binary reproduction starts from the supplied pretrained encoder and decoder. Each new network in the independent binary replication is pretrained under the declared protocol.
+
+The simulation subcommands \texttt{binary-replication}, \texttt{population-size}, \texttt{retention-validation} and \texttt{ca1-ablation} rerun the corresponding experiments with \texttt{python reproduce.py simulate}. The README also lists the historical binary, track, dropout, sensitivity and separate retention search commands. Follow-up archives under \path{src/results/} preserve the designs, source hashes, checkpoints, raw arrays and replay audits. The shared parameter search archives development and test data separately and links the frozen selected vector to the development history.
+
+The frozen-weight analysis for the selected parameters is in \path{src/results/retention_frozen_diagnostic/}. \path{article/reproducibility/} documents the post-hoc controls and their reproduction commands. Source data for the assignment and CA1 intervention figures are in \path{article/main/evidence/}, with the frozen intervention states and calibration and test inputs under \path{media/ca1_ablation/revised/}.
+
+\clearpage
+\input{supplementary}
+
+\clearpage
+\begingroup
+\small
+\setlength{\bibsep}{0pt}
+\interlinepenalty=10000
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+
+
+\end{document}

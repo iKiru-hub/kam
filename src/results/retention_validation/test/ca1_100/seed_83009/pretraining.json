@@ -1,0 +1,9 @@
+{
+  "size": 100,
+  "seed": 83009,
+  "validation_mse": 0.00038933753967285156,
+  "checkpoint": "final epoch",
+  "epochs": 256,
+  "autoencoder_sha256": "b398ef2e256a92c1ed2af281ec6794e62a4d3b8eba89a16f93795cfb80fd70b1",
+  "inputs_sha256": "fa6e754a64bbe4253069263f9e058c25638e9e85168530d4c2ecaded484d0a2e"
+}

@@ -77,14 +77,16 @@ def main():
   band(ax,x,a['transition_similarity'][ri,:,si],PURPLE if s=='swap' else GREY,'Exchange' if s=='swap' else 'No exchange')
  si=a['schedule_conditions'].tolist().index('swap')
  for event in x[a['cue_changed'][ri,0,si]]:ax.axvline(event,color=PURPLE,ls='--',lw=.55,alpha=.45)
- ax.set(xlabel='Lap',ylabel='Tuning similarity',ylim=(0,1.02),xlim=(1,x[-1]),yticks=[0,.5,1])
+ ax.set(xlabel='Lap',ylabel='Tuning similarity',ylim=(0,1.02),xlim=(1,x[-1]),
+        xticks=[1,10,20,30,x[-1]],yticks=[0,.5,1])
  ax.legend(frameon=False,loc='lower right',handlelength=1.5,borderpad=.2,labelspacing=.3)
 
  ax=fig.add_axes([.425,.115,.225,.285])
  for si,s in enumerate(d['schedule_conditions'].tolist()):
   band(ax,d['relative_laps'],d['step_similarity'][di,:,si].mean(1),PURPLE if s=='swap' else GREY,'Exchange' if s=='swap' else 'No exchange')
  ax.axvline(0,color=PURPLE,ls='--',lw=.55,alpha=.45)
- ax.set(xlabel='Laps from cue exchange',ylabel='Tuning similarity',ylim=(0,1.02),xlim=(d['relative_laps'].min(),d['relative_laps'].max()),yticks=[0,.5,1])
+ ax.set(xlabel='Laps from cue exchange',ylabel='Tuning similarity',ylim=(0,1.02),
+        xlim=(d['relative_laps'].min(),d['relative_laps'].max()),xticks=[-3,0,3,6,9],yticks=[0,.5,1])
 
  ax=fig.add_axes([.765,.115,.19,.285])
  stability=a['spatial_stability'][ri].ravel()

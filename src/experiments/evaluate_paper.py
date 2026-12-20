@@ -59,6 +59,27 @@ def summarize(root):
                 raise ValueError(f"{rule}: missing final recall measurements")
             counts[rule] = (quality[:, -1] >= config["threshold"]).sum(axis=1).tolist()
     summary[f"high_fidelity_after_{config['patterns']}_writes"] = counts
+    binary_replication = root / "binary_replication/summary.json"
+    if binary_replication.exists():
+        report = json.loads(binary_replication.read_text())
+        summary["binary_independent_pretraining"] = {
+            "networks": report["networks"],
+            "direct_binary_instruction_cosine": report["direct"]["direct_binary_cosine"]["mean"],
+            "immediate_reconstruction": {rule: values["immediate_cosine"]["mean"] for rule, values in report["conditions"].items()},
+            "exact_immediate_retrieval_fraction": {rule: values["immediate_exact_fraction"]["mean"] for rule, values in report["conditions"].items()},
+            "paired_encoder_minus_random": {key: value for key, value in report["paired"]["encoder_minus_random_immediate_cosine"].items() if key != "individual"},
+        }
+    validation = root / "retention_validation/summary.json"
+    if validation.exists():
+        report = json.loads(validation.read_text())
+        summary["validated_shared_retention"] = {
+            "selected_parameters": json.loads((root / "retention_validation/selected.json").read_text())["parameters"],
+            "test": {size: {
+                "checkpoint_counts": {condition: value["checkpoint_count"]["mean"] for condition, value in result["conditions"].items()},
+                "final_counts": {condition: value["final_count"]["mean"] for condition, value in result["conditions"].items()},
+                "paired_checkpoint_improvement": {rule: {key: value for key, value in metrics["checkpoint_count"].items() if key != "individual"} for rule, metrics in result["selected_minus_reference"].items()},
+            } for size, result in report["test"].items()},
+        }
     return summary
 
 

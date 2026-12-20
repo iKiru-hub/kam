@@ -1,0 +1,674 @@
+{
+  "50": {
+    "individual": [
+      {
+        "seed": 83001,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9952564835548401,
+        "stored_threshold_fraction": 0.98,
+        "nonstored_cosine": 0.995350182056427,
+        "nonstored_threshold_fraction": 0.972,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83002,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9973430037498474,
+        "stored_threshold_fraction": 0.995,
+        "nonstored_cosine": 0.995759129524231,
+        "nonstored_threshold_fraction": 0.976,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83003,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9973493814468384,
+        "stored_threshold_fraction": 0.985,
+        "nonstored_cosine": 0.9966332912445068,
+        "nonstored_threshold_fraction": 0.984,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83004,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9961877465248108,
+        "stored_threshold_fraction": 0.985,
+        "nonstored_cosine": 0.9960744976997375,
+        "nonstored_threshold_fraction": 0.976,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83005,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9980689287185669,
+        "stored_threshold_fraction": 0.995,
+        "nonstored_cosine": 0.9973005652427673,
+        "nonstored_threshold_fraction": 0.992,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83006,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9972125291824341,
+        "stored_threshold_fraction": 0.985,
+        "nonstored_cosine": 0.9968355894088745,
+        "nonstored_threshold_fraction": 0.992,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83007,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9977297782897949,
+        "stored_threshold_fraction": 0.99,
+        "nonstored_cosine": 0.9951866269111633,
+        "nonstored_threshold_fraction": 0.972,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83008,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9970532059669495,
+        "stored_threshold_fraction": 0.985,
+        "nonstored_cosine": 0.9961671233177185,
+        "nonstored_threshold_fraction": 0.98,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83009,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9983388781547546,
+        "stored_threshold_fraction": 1.0,
+        "nonstored_cosine": 0.9971421957015991,
+        "nonstored_threshold_fraction": 0.988,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83010,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9966784119606018,
+        "stored_threshold_fraction": 0.98,
+        "nonstored_cosine": 0.9964224100112915,
+        "nonstored_threshold_fraction": 0.988,
+        "mean_ca3_equal_half": 5.0
+      }
+    ],
+    "estimates": {
+      "stored_cosine": {
+        "mean": 0.9971218347549439,
+        "sem": 0.00028693950701001123,
+        "ci95": [
+          0.9964727324938554,
+          0.9977709370160324
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.9952564835548401,
+          0.9973430037498474,
+          0.9973493814468384,
+          0.9961877465248108,
+          0.9980689287185669,
+          0.9972125291824341,
+          0.9977297782897949,
+          0.9970532059669495,
+          0.9983388781547546,
+          0.9966784119606018
+        ]
+      },
+      "nonstored_cosine": {
+        "mean": 0.9962871611118317,
+        "sem": 0.00022667895668434588,
+        "ci95": [
+          0.9957743776863,
+          0.9967999445373634
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.995350182056427,
+          0.995759129524231,
+          0.9966332912445068,
+          0.9960744976997375,
+          0.9973005652427673,
+          0.9968355894088745,
+          0.9951866269111633,
+          0.9961671233177185,
+          0.9971421957015991,
+          0.9964224100112915
+        ]
+      },
+      "stored_threshold_fraction": {
+        "mean": 0.9880000000000001,
+        "sem": 0.0021343747458109517,
+        "ci95": [
+          0.983171708880549,
+          0.9928282911194513
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.98,
+          0.995,
+          0.985,
+          0.985,
+          0.995,
+          0.985,
+          0.99,
+          0.985,
+          1.0,
+          0.98
+        ]
+      },
+      "nonstored_threshold_fraction": {
+        "mean": 0.9819999999999999,
+        "sem": 0.002476556749467563,
+        "ci95": [
+          0.9763976394099771,
+          0.9876023605900226
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.972,
+          0.976,
+          0.984,
+          0.976,
+          0.992,
+          0.992,
+          0.972,
+          0.98,
+          0.988,
+          0.988
+        ]
+      },
+      "paired_stored_minus_nonstored": {
+        "cosine": {
+          "mean": 0.0008346736431121826,
+          "sem": 0.0002485303436078368,
+          "ci95": [
+            0.00027245894613312405,
+            0.0013968883400912412
+          ],
+          "n_networks": 10,
+          "individual": [
+            -9.369850158691406e-05,
+            0.001583874225616455,
+            0.000716090202331543,
+            0.00011324882507324219,
+            0.0007683634757995605,
+            0.0003769397735595703,
+            0.002543151378631592,
+            0.000886082649230957,
+            0.0011966824531555176,
+            0.00025600194931030273
+          ]
+        },
+        "threshold_fraction": {
+          "mean": 0.006000000000000005,
+          "sem": 0.0029097537123726953,
+          "ci95": [
+            -0.0005823202025851942,
+            0.012582320202585205
+          ],
+          "n_networks": 10,
+          "individual": [
+            0.008000000000000007,
+            0.019000000000000017,
+            0.0010000000000000009,
+            0.009000000000000008,
+            0.0030000000000000027,
+            -0.007000000000000006,
+            0.018000000000000016,
+            0.0050000000000000044,
+            0.01200000000000001,
+            -0.008000000000000007
+          ]
+        }
+      }
+    }
+  },
+  "100": {
+    "individual": [
+      {
+        "seed": 83001,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9722272753715515,
+        "stored_threshold_fraction": 0.73,
+        "nonstored_cosine": 0.9353196024894714,
+        "nonstored_threshold_fraction": 0.44,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83002,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.972822368144989,
+        "stored_threshold_fraction": 0.745,
+        "nonstored_cosine": 0.939279317855835,
+        "nonstored_threshold_fraction": 0.468,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83003,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9765589833259583,
+        "stored_threshold_fraction": 0.755,
+        "nonstored_cosine": 0.9461089968681335,
+        "nonstored_threshold_fraction": 0.524,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83004,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9760107398033142,
+        "stored_threshold_fraction": 0.78,
+        "nonstored_cosine": 0.9524862766265869,
+        "nonstored_threshold_fraction": 0.548,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83005,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9772846698760986,
+        "stored_threshold_fraction": 0.81,
+        "nonstored_cosine": 0.953949511051178,
+        "nonstored_threshold_fraction": 0.572,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83006,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9756483435630798,
+        "stored_threshold_fraction": 0.765,
+        "nonstored_cosine": 0.9432625770568848,
+        "nonstored_threshold_fraction": 0.472,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83007,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9718872308731079,
+        "stored_threshold_fraction": 0.775,
+        "nonstored_cosine": 0.9415130615234375,
+        "nonstored_threshold_fraction": 0.468,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83008,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9742707014083862,
+        "stored_threshold_fraction": 0.76,
+        "nonstored_cosine": 0.9431236386299133,
+        "nonstored_threshold_fraction": 0.496,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83009,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9725674390792847,
+        "stored_threshold_fraction": 0.725,
+        "nonstored_cosine": 0.9375746846199036,
+        "nonstored_threshold_fraction": 0.492,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83010,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9750697612762451,
+        "stored_threshold_fraction": 0.775,
+        "nonstored_cosine": 0.9445250630378723,
+        "nonstored_threshold_fraction": 0.444,
+        "mean_ca3_equal_half": 5.0
+      }
+    ],
+    "estimates": {
+      "stored_cosine": {
+        "mean": 0.9744347512722016,
+        "sem": 0.0006188747695909427,
+        "ci95": [
+          0.9730347592792618,
+          0.9758347432651414
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.9722272753715515,
+          0.972822368144989,
+          0.9765589833259583,
+          0.9760107398033142,
+          0.9772846698760986,
+          0.9756483435630798,
+          0.9718872308731079,
+          0.9742707014083862,
+          0.9725674390792847,
+          0.9750697612762451
+        ]
+      },
+      "nonstored_cosine": {
+        "mean": 0.9437142729759216,
+        "sem": 0.0018895393448494586,
+        "ci95": [
+          0.9394398380124758,
+          0.9479887079393674
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.9353196024894714,
+          0.939279317855835,
+          0.9461089968681335,
+          0.9524862766265869,
+          0.953949511051178,
+          0.9432625770568848,
+          0.9415130615234375,
+          0.9431236386299133,
+          0.9375746846199036,
+          0.9445250630378723
+        ]
+      },
+      "stored_threshold_fraction": {
+        "mean": 0.7620000000000001,
+        "sem": 0.007965202096899021,
+        "ci95": [
+          0.7439814610229195,
+          0.7800185389770807
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.73,
+          0.745,
+          0.755,
+          0.78,
+          0.81,
+          0.765,
+          0.775,
+          0.76,
+          0.725,
+          0.775
+        ]
+      },
+      "nonstored_threshold_fraction": {
+        "mean": 0.49240000000000006,
+        "sem": 0.013797906443450839,
+        "ci95": [
+          0.461186967106557,
+          0.5236130328934431
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.44,
+          0.468,
+          0.524,
+          0.548,
+          0.572,
+          0.472,
+          0.468,
+          0.496,
+          0.492,
+          0.444
+        ]
+      },
+      "paired_stored_minus_nonstored": {
+        "cosine": {
+          "mean": 0.030720478296279906,
+          "sem": 0.0013904650057470532,
+          "ci95": [
+            0.027575027923831243,
+            0.03386592866872857
+          ],
+          "n_networks": 10,
+          "individual": [
+            0.03690767288208008,
+            0.03354305028915405,
+            0.030449986457824707,
+            0.023524463176727295,
+            0.023335158824920654,
+            0.03238576650619507,
+            0.03037416934967041,
+            0.0311470627784729,
+            0.034992754459381104,
+            0.030544698238372803
+          ]
+        },
+        "threshold_fraction": {
+          "mean": 0.26959999999999995,
+          "sem": 0.011284404183552525,
+          "ci95": [
+            0.24407290424763584,
+            0.29512709575236407
+          ],
+          "n_networks": 10,
+          "individual": [
+            0.29,
+            0.27699999999999997,
+            0.23099999999999998,
+            0.23199999999999998,
+            0.2380000000000001,
+            0.29300000000000004,
+            0.307,
+            0.264,
+            0.23299999999999998,
+            0.331
+          ]
+        }
+      }
+    }
+  },
+  "200": {
+    "individual": [
+      {
+        "seed": 83001,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9792180061340332,
+        "stored_threshold_fraction": 0.8,
+        "nonstored_cosine": 0.9318279027938843,
+        "nonstored_threshold_fraction": 0.42,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83002,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9739644527435303,
+        "stored_threshold_fraction": 0.77,
+        "nonstored_cosine": 0.9350159764289856,
+        "nonstored_threshold_fraction": 0.416,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83003,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9772377610206604,
+        "stored_threshold_fraction": 0.765,
+        "nonstored_cosine": 0.9325645565986633,
+        "nonstored_threshold_fraction": 0.432,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83004,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9726887345314026,
+        "stored_threshold_fraction": 0.725,
+        "nonstored_cosine": 0.9266026616096497,
+        "nonstored_threshold_fraction": 0.416,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83005,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9702233672142029,
+        "stored_threshold_fraction": 0.74,
+        "nonstored_cosine": 0.9245911836624146,
+        "nonstored_threshold_fraction": 0.364,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83006,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9676865935325623,
+        "stored_threshold_fraction": 0.72,
+        "nonstored_cosine": 0.9127026200294495,
+        "nonstored_threshold_fraction": 0.32,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83007,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9704350233078003,
+        "stored_threshold_fraction": 0.7,
+        "nonstored_cosine": 0.9245930314064026,
+        "nonstored_threshold_fraction": 0.36,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83008,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9734424352645874,
+        "stored_threshold_fraction": 0.765,
+        "nonstored_cosine": 0.9306735992431641,
+        "nonstored_threshold_fraction": 0.416,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83009,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9711698889732361,
+        "stored_threshold_fraction": 0.735,
+        "nonstored_cosine": 0.9134985208511353,
+        "nonstored_threshold_fraction": 0.288,
+        "mean_ca3_equal_half": 5.0
+      },
+      {
+        "seed": 83010,
+        "projection_one_to_one": true,
+        "stored_cosine": 0.9769209027290344,
+        "stored_threshold_fraction": 0.75,
+        "nonstored_cosine": 0.9269225001335144,
+        "nonstored_threshold_fraction": 0.404,
+        "mean_ca3_equal_half": 5.0
+      }
+    ],
+    "estimates": {
+      "stored_cosine": {
+        "mean": 0.973298716545105,
+        "sem": 0.0011459909597541255,
+        "ci95": [
+          0.9707063048869312,
+          0.9758911282032788
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.9792180061340332,
+          0.9739644527435303,
+          0.9772377610206604,
+          0.9726887345314026,
+          0.9702233672142029,
+          0.9676865935325623,
+          0.9704350233078003,
+          0.9734424352645874,
+          0.9711698889732361,
+          0.9769209027290344
+        ]
+      },
+      "nonstored_cosine": {
+        "mean": 0.9258992552757264,
+        "sem": 0.0023999364500156884,
+        "ci95": [
+          0.9204702218449288,
+          0.931328288706524
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.9318279027938843,
+          0.9350159764289856,
+          0.9325645565986633,
+          0.9266026616096497,
+          0.9245911836624146,
+          0.9127026200294495,
+          0.9245930314064026,
+          0.9306735992431641,
+          0.9134985208511353,
+          0.9269225001335144
+        ]
+      },
+      "stored_threshold_fraction": {
+        "mean": 0.747,
+        "sem": 0.009195409482755821,
+        "ci95": [
+          0.7261985385732074,
+          0.7678014614267926
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.8,
+          0.77,
+          0.765,
+          0.725,
+          0.74,
+          0.72,
+          0.7,
+          0.765,
+          0.735,
+          0.75
+        ]
+      },
+      "nonstored_threshold_fraction": {
+        "mean": 0.3836,
+        "sem": 0.015405049677153124,
+        "ci95": [
+          0.3487513565287048,
+          0.4184486434712952
+        ],
+        "n_networks": 10,
+        "individual": [
+          0.42,
+          0.416,
+          0.432,
+          0.416,
+          0.364,
+          0.32,
+          0.36,
+          0.416,
+          0.288,
+          0.404
+        ]
+      },
+      "paired_stored_minus_nonstored": {
+        "cosine": {
+          "mean": 0.04739946126937866,
+          "sem": 0.0017554985471335618,
+          "ci95": [
+            0.04342824765660051,
+            0.05137067488215681
+          ],
+          "n_networks": 10,
+          "individual": [
+            0.047390103340148926,
+            0.03894847631454468,
+            0.04467320442199707,
+            0.04608607292175293,
+            0.04563218355178833,
+            0.05498397350311279,
+            0.045841991901397705,
+            0.04276883602142334,
+            0.05767136812210083,
+            0.04999840259552002
+          ]
+        },
+        "threshold_fraction": {
+          "mean": 0.36340000000000006,
+          "sem": 0.012379373525703508,
+          "ci95": [
+            0.33539591150718345,
+            0.39140408849281666
+          ],
+          "n_networks": 10,
+          "individual": [
+            0.38000000000000006,
+            0.35400000000000004,
+            0.333,
+            0.309,
+            0.376,
+            0.39999999999999997,
+            0.33999999999999997,
+            0.34900000000000003,
+            0.447,
+            0.346
+          ]
+        }
+      }
+    }
+  }
+}

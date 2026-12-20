@@ -1,0 +1,75 @@
+{
+  "results": [
+    {
+      "size": 50,
+      "pretraining_seconds": 1.9915172499604523,
+      "two_rule_full_seconds": 0.09177829208783805,
+      "two_rule_checkpoint_seconds": 0.031076041981577873,
+      "metrics": {
+        "score": 27.003311519511044,
+        "strict_count": 27,
+        "near_threshold_mean": 0.013246078044176102,
+        "per_rule": {
+          "base": {
+            "strict_count": 7,
+            "near_threshold_mean": 0.0057732886634767056,
+            "probes": 2090
+          },
+          "err2": {
+            "strict_count": 20,
+            "near_threshold_mean": 0.02071886695921421,
+            "probes": 2090
+          }
+        }
+      }
+    },
+    {
+      "size": 100,
+      "pretraining_seconds": 2.497150915907696,
+      "two_rule_full_seconds": 0.1384519578423351,
+      "two_rule_checkpoint_seconds": 0.04239504085853696,
+      "metrics": {
+        "score": 69.00704780919477,
+        "strict_count": 69,
+        "near_threshold_mean": 0.028191236779093742,
+        "per_rule": {
+          "base": {
+            "strict_count": 12,
+            "near_threshold_mean": 0.013890944421291351,
+            "probes": 2090
+          },
+          "err2": {
+            "strict_count": 57,
+            "near_threshold_mean": 0.04249152913689613,
+            "probes": 2090
+          }
+        }
+      }
+    },
+    {
+      "size": 200,
+      "pretraining_seconds": 3.7465846249833703,
+      "two_rule_full_seconds": 0.23355174995958805,
+      "two_rule_checkpoint_seconds": 0.05776441702619195,
+      "metrics": {
+        "score": 202.01578348129988,
+        "strict_count": 202,
+        "near_threshold_mean": 0.06313392519950867,
+        "per_rule": {
+          "base": {
+            "strict_count": 63,
+            "near_threshold_mean": 0.04178819805383682,
+            "probes": 2090
+          },
+          "err2": {
+            "strict_count": 139,
+            "near_threshold_mean": 0.08447965234518051,
+            "probes": 2090
+          }
+        }
+      }
+    }
+  ],
+  "estimated_search_seconds": 28.00728283589706,
+  "budget_decision": "retain 40 generations x 18 candidates, five development networks, four workers; ten new test networks per size"
+}

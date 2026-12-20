@@ -1,0 +1,239 @@
+\appendix
+\section{Preserving instruction content while changing decoder coordinates}\label{app:permutation}
+The random-instruction manipulation in Figure~\ref{fig:figure_1} breaks the association between input and instruction. A complementary control asks what happens when the same input-specific information is retained in a different CA1 coordinate system. In the graded, $50$-unit implementation, an autoencoder was trained for $1{,}024$ epochs on $2{,}000$ shuffled spatial--cue samples with $250$ validation samples. Each of $20$ seeds supplied $28$ independently sampled patterns from the same stimulus distribution, learned once in common order and tested after storage. These draws were not constrained to be disjoint: $274$ of $560$ memory presentations and $2{,}247$ of $5{,}000$ validation presentations exactly repeated autoencoder-training vectors; two seeds each contained only $27$ unique memory vectors. Thus, this experiment tests decoder-coordinate compatibility within a familiar distribution, rather than reconstruction exclusively on unseen vectors. Aligned targets, permuted targets and decoder controls shared inputs, learning order and retrieval keys within each seed. The fixed EC--CA3 projection summed $29$ independently sampled permutation matrices, each scaled by $1/50$. This balanced input participation across CA3 units and allowed repeated connections within a unit.
+
+For an encoder state $h$ and permutation matrix $P$, $Ph$ uniquely determines $h$. Yet a decoder with weights $D$ generally gives different outputs for $h$ and $Ph$. Applying the corresponding column permutation $DP^{\mathsf T}$ restores the original mapping because $DP^{\mathsf T}Ph=Dh$. Starting from zero associative weights, the update equations also commute with row relabelling. The matched decoder therefore predicts the aligned reconstruction even when CA1 retrieves the stored instruction imperfectly. This rescue follows from the coordinate transformation and serves as an implementation control, rather than evidence for a biological mechanism that learns the correspondence.
+
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Instruction and readout & Instruction-driven & Error-driven\\ \midrule
+Aligned & $0.880$ & $0.872$\\
+Permuted instruction & $0.247$ & $0.178$\\
+Permuted instruction and matched decoder & $0.880$ & $0.872$\\
+Instruction from a shuffled memory & $0.355$ & $0.315$\\
+No plasticity & $0.114$ & $0.114$\\ \bottomrule
+\end{tabular}
+\end{center}
+Values are mean output--target cosine, averaged first over memories and then over seeds. Restoring the correspondence between CA1 units and decoder weights recovered the aligned result for each rule. This algebraic control isolates the role of decoder coordinates in a content-preserving manipulation.
+
+\clearpage
+\section{Local properties of the plasticity rules}\label{app:rule-analysis}
+The two updates can be compared at a single synapse without assuming how the resulting network reconstructs its input.
+With unit salience, the instruction-driven update in Eq.~\eqref{eq:btsp} is
+\begin{equation}
+\Delta W_{ij}=\alpha x_{\mathrm{IS},i}(x_{\mathrm{ET},j}-W_{ij}),
+\end{equation}
+whereas the error-driven update in Eq.~\eqref{eq:error-driven} uses
+$\epsilon_i=x_{\mathrm{IS},i}-x_{\mathrm{CA1},i}$, with CA1 activity evaluated before the update.
+After the error-driven update, weights are clipped to $[0,1]$ in the implementation.
+
+If the current response already matches the instruction, $x_{\mathrm{CA1},i}=x_{\mathrm{IS},i}$, the error-driven update vanishes.
+The instruction-driven update can remain nonzero when $x_{\mathrm{IS},i}>0$ and $W_{ij}\ne x_{\mathrm{ET},j}$.
+Thus, matching the postsynaptic response is a stopping condition only for the error-driven rule.
+
+The rules also differ when an afferent is inactive: for $x_{\mathrm{ET},j}=0$, the instruction-driven rule gives $\Delta W_{ij}=-\alpha x_{\mathrm{IS},i}W_{ij}$, while the error-driven rule gives zero.
+Conversely, an uninstructed cell, $x_{\mathrm{IS},i}=0$, receives no instruction-driven update, but can receive error-driven depression if $x_{\mathrm{ET},j}>0$, $x_{\mathrm{CA1},i}>0$ and $W_{ij}>0$.
+
+For nonnegative activities and weights in $[0,1]$, positive and negative residuals respectively select potentiation and depression, subject to the factors $1-W_{ij}$ and $W_{ij}$.
+The instruction-driven rule instead moves an instructed row towards the current presynaptic pattern, with its sign determined by $x_{\mathrm{ET},j}-W_{ij}$.
+
+For a fixed key, instruction and learning rate, with no intervening storage, repeated application of the instruction-driven rule gives
+\begin{equation}
+W_{ij}^{(m)}=(1-\alpha x_{\mathrm{IS},i})^m W_{ij}^{(0)}
++\bigl[1-(1-\alpha x_{\mathrm{IS},i})^m\bigr]x_{\mathrm{ET},j}.
+\label{eq:repeated-instruction}
+\end{equation}
+This follows by subtracting $x_{\mathrm{ET},j}$ from both sides of the one-step recurrence and iterating the factor $1-\alpha x_{\mathrm{IS},i}$.
+For $x_{\mathrm{IS},i}>0$ and $0<\alpha x_{\mathrm{IS},i}\leq1$, the weight converges towards the presynaptic activity; for a zero instruction it remains unchanged.
+Convergence towards a key in weight space is therefore distinct from stopping when CA1 matches the instruction.
+
+These cases describe properties of the equations, rather than a solution of sequential interference.
+Different memories change the key and instruction, and the error-driven response depends nonlinearly on the full weight matrix through sparsemoid.
+The update is not established here as gradient descent on reconstruction loss, and these scalar properties imply neither monotonic reconstruction improvement nor a capacity law.
+Even at matched numerical parameters, the comparison changes presynaptic gating and the potentiation--depression factors together with access to the residual.
+Isolating the residual's contribution would require an additional ablation in which the remaining update structure is matched.
+
+\clearpage
+\section{Population-size robustness in the graded implementation}\label{app:population}
+For each CA1 size, the fixed-parameter comparison used ten pretrained networks, paired across the instruction-driven and error-driven conditions, with a common $200$-pattern storage horizon.
+Table~\ref{tab:population-size} separates direct instruction reconstruction from immediate and final associative recall.
+For immediate reconstruction, we evaluated each pattern immediately after its own storage event and averaged these scores within network; this corresponds to the diagonal of the storage-load-by-memory matrix.
+The final measurement instead averages all $200$ patterns after the last event.
+These summaries consequently describe different sets of observations.
+
+\begin{table}[H]\centering
+\small
+\begin{tabular}{rrccccc}\toprule
+CA1 & $K$ & Direct & \multicolumn{2}{c}{Immediate recall} & \multicolumn{2}{c}{Final-load recall}\\
+ & & instruction & Instruction & Error & Instruction & Error\\ \midrule
+$50$ & $5$ & $0.999$ & $0.699$ & $0.796$ & $0.510$ & $0.620$\\
+$100$ & $10$ & $0.997$ & $0.757$ & $0.840$ & $0.554$ & $0.650$\\
+$200$ & $20$ & $0.999$ & $0.795$ & $0.863$ & $0.584$ & $0.685$\\ \bottomrule
+\end{tabular}
+\caption{Mean output--target cosine across ten independent networks per size. Instruction and Error denote the instruction-driven and error-driven rules. EC and CA3 each contained $50$ units; CA1 target count $K$ maintained nominal sparsity at $10\%$. Direct reconstruction decodes the graded encoder instruction without associative recall. No output thresholding was applied.}\label{tab:population-size}
+\end{table}
+
+Figure~\ref{fig:population-size} shows the complete load dependence, including the early advantage of instruction-driven learning.
+The scalar paired summary averages the $200$ within-load mean cosines equally, rather than pooling all pattern--checkpoint pairs, which would give greater weight to later loads.
+At CA1 size $50$, eight of ten networks had a positive error-driven minus instruction-driven difference on this summary; all ten differences were positive at each larger size.
+The intervals describe uncertainty across independent networks at each size and are not simultaneous confidence bands across sizes or storage loads.
+No size, gain, learning rate or threshold was changed in response to these outcomes.
+The tested sizes delimit this graded experiment; the separate binary replication in Appendix~\ref{app:binary-replication} tests independently pretrained $512$-cell networks, while binary population-size dependence remains untested.
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{../../src/results/population_size/population_size_robustness.pdf}
+\caption{\textbf{Population-size robustness at fixed reference parameters.}
+    \textbf{A}: direct reconstruction from the graded encoder instruction (grey dashed line) and immediate recalled reconstruction, averaged over the $200$ storage events within network.
+    \textbf{B--D}: mean reconstruction of all patterns stored so far at each absolute storage load, for CA1 sizes $50$, $100$ and $200$. Dashed baselines show direct instruction reconstruction averaged over the full storage set. Blue and red denote instruction-driven and error-driven learning as in A.
+    \textbf{E}: paired error-driven minus instruction-driven reconstruction at every load.
+    \textbf{F}: the same paired difference averaged equally over all loads within each network. Coloured points represent individual root seeds, with a consistent horizontal ordering across sizes; black points and error bars show the mean and two-sided $95\%$ Student $t$ interval across ten networks.
+    Lines and shading in A--E show means and SEM across networks. Within-network means were calculated before estimating uncertainty across networks. All sizes shared EC and CA3 dimensions, input statistics, storage order and reference associative settings, with CA1 target counts scaled to maintain nominal sparsity.}\label{fig:population-size}
+\end{figure}
+
+\clearpage
+\section{Independent-pretraining binary replication}\label{app:binary-replication}
+The replication used ten newly trained encoder--decoders at the original $260$-EC, $260$-CA3 and $512$-CA1 architecture, with a $1{,}000$-pattern storage sequence for each root seed.
+This experiment assessed retrieval of the assigned instruction separately from reconstruction of its associated input.
+Table~\ref{tab:binary-replication} reports network-level means, and Figure~\ref{fig:binary-replication} shows the individual networks and interference summaries.
+Both instruction conditions achieved exact immediate retrieval in every replicate, while their reconstructions differed.
+The common target-count-matched null had mean cosine $0.221$; output-count matching instead followed each condition's decoded activity.
+
+\begin{table}[H]\centering
+\small
+\begin{tabular}{lrr}\toprule
+Measurement & Random instruction & Encoder instruction\\ \midrule
+Immediate exact-instruction retrieval fraction & $1.000$ & $1.000$\\
+Immediate reconstruction cosine & $0.270$ & $0.787$\\
+Output-count-matched null cosine & $0.270$ & $0.255$\\
+Final-load reconstruction cosine & $0.271$ & $0.324$\\
+Final-load instruction alignment & $0.138$ & $0.165$\\ \bottomrule
+\end{tabular}
+\caption{Independent binary replication, averaged within each network before averaging across ten root seeds. Final-load measurements average all $1{,}000$ stored patterns after the last event. Instruction alignment is the cosine between recalled and assigned binary CA1 states. All input cues remained intact and all probes had plasticity frozen.}\label{tab:binary-replication}
+\end{table}
+
+Direct decoding from the graded encoder state had mean cosine $0.999962$ with continuous output and $0.999989$ after output thresholding.
+Direct decoding of the hard binary instruction instead gave $0.787291$, with a network-level $95\%$ interval of $0.786794$ to $0.787789$.
+Thus, accurate reconstruction through the graded pathway did not imply equally accurate reconstruction after replacing that state with its hard top-$64$ instruction.
+The learned encoder gains ranged from $4.447$ to $4.475$ and output gains from $4.901$ to $4.923$, starting from $5$ and $1$, respectively.
+The historical checkpoint instead records learned gains approximately $2300.5$ and $2.98$, together with a different training-track specification and an incomplete three-stage history.
+The replication therefore assesses the qualitative instruction--readout relationship under a declared new pretraining procedure, rather than reproducing that history or its absolute reconstruction score.
+
+For memory age $a$, each network's mean used its $1000-a$ probes obtained exactly $a$ events after storage.
+We estimated uncertainty across networks after averaging these repeated probes within each network.
+All ten final replicates were included, and none failed or produced nonfinite measurements.
+The saved data include both direct baselines, assigned instructions, full recall matrices, null outputs, initial and final weights, and intermediate associative states.
+An independent audit replayed all storage updates and checked the saved states and every corresponding probe at loads $1$, $100$ and $1{,}000$ through scalar core-model calls.
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{../../src/results/binary_replication/binary_replication.pdf}
+\caption{\textbf{Exact binary retrieval and reconstruction across independently pretrained networks.}
+    \textbf{A}: fraction of assigned instructions retrieved exactly on immediate recall under random and encoder-derived instruction.
+    \textbf{B}: direct graded-state reconstruction as a continuous-output diagnostic, direct hard-instruction reconstruction and immediate recalled reconstruction. All except the graded diagnostic use output threshold $0.5$. Orange crosses show output-count-matched nulls at the two recall conditions; the dotted line shows the common target-count-matched null.
+    \textbf{C}: mean reconstruction of all patterns stored so far against cumulative load.
+    \textbf{D--E}: reconstruction and instruction alignment against subsequent storage events, averaging equal-age probes within network; the age axes use a symmetric logarithmic scale with a linear region near zero.
+    \textbf{F}: paired encoder-derived minus random reconstruction at immediate recall, ages $10$ and $100$, and final load. Age averages and the final-load average summarise different probe sets.
+    Coloured points in A, B and F represent the ten root seeds. Black points show means, with $95\%$ Student $t$ intervals in A and F and SEM in B. Curves and shading in C--E show means and SEM across networks. The pretrained network, inputs, projection, initial memory and storage protocol were paired between instruction conditions.}\label{fig:binary-replication}
+\end{figure}
+
+\clearpage
+\section{Development-selected shared reconstruction configuration}\label{app:retention-validation}
+At CA1 size $50$, five development networks under both rules were used to evaluate the reference and $720$ candidates over $40$ generations (Table~\ref{tab:shared-parameters}).
+Development probes reaching the high-fidelity threshold increased from $138$ to $7{,}986$, comprising $133$ instruction-driven and $7{,}853$ error-driven recalls under the selected vector.
+These totals count memory--checkpoint probes across networks, rather than independent networks.
+The frozen configuration, candidate history and per-rule scores are saved separately from the test data.
+
+\begin{table}[H]\centering
+\small
+\begin{tabular}{lrr}\toprule
+Associative parameter & Reference & Selected shared\\ \midrule
+EC inputs per CA3 neuron & $29$ & $1$\\
+CA3 target count & $3$ & $1$\\
+CA3 gain & $170.6$ & $400$\\
+CA1 recall gain & $41.8$ & $13.8843$\\
+Learning rate & $0.092$ & $0.8$\\ \bottomrule
+\end{tabular}
+\caption{Reference and selected shared vectors, used without adaptation by both rules at CA1 sizes $50$, $100$ and $200$. Encoder/output gains, pretraining, nominal CA1 sparsity, horizon and plasticity equations remained fixed. Full-precision values are recorded.}\label{tab:shared-parameters}
+\end{table}
+
+Table~\ref{tab:retention-validation} separates checkpoint and final-load counts across ten new test networks per size, with paired changes in the former.
+Checkpoint counts increased in every network under both rules, but gains were much larger for the error-driven rule.
+The instruction-driven final-load change at size $200$ remained uncertain (mean $0.6$, $95\%$ CI $[-1.74,2.94]$).
+The paired changes in instruction-driven mean reconstruction cosine over the sequence were $-0.073$ ($95\%$ CI $-0.082$ to $-0.064$), $-0.051$ ($-0.064$ to $-0.038$) and $-0.057$ ($-0.065$ to $-0.048$) across the three sizes, respectively (Fig.~\ref{fig:retention-validation}D--F).
+The MSE curves show how the change in reconstruction error also depends on size (G--I).
+All individual estimates and both paired comparisons are saved.
+All test networks were included; threshold, horizon and selected settings remained fixed after evaluation.
+
+\begin{table}[H]\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rlrrlrr}\toprule
+CA1 & Rule & \multicolumn{2}{c}{Checkpoint mean} & Paired change [$95\%$ CI] & \multicolumn{2}{c}{Final count}\\
+ & & Ref. & Sel. & & Ref. & Sel.\\ \midrule
+$50$ & Instruction & $0.14$ & $1.49$ & $1.35\,[1.08,1.62]$ & $0.1$ & $1.5$\\
+$50$ & Error & $1.17$ & $85.27$ & $84.10\,[82.27,85.93]$ & $1.9$ & $197.6$\\
+$100$ & Instruction & $1.06$ & $3.44$ & $2.38\,[1.97,2.79]$ & $1.9$ & $4.2$\\
+$100$ & Error & $3.36$ & $69.46$ & $66.09\,[64.40,67.79]$ & $5.6$ & $152.4$\\
+$200$ & Instruction & $3.19$ & $5.81$ & $2.62\,[2.14,3.09]$ & $5.8$ & $6.4$\\
+$200$ & Error & $7.24$ & $73.65$ & $66.41\,[65.23,67.60]$ & $9.8$ & $149.4$\\ \bottomrule
+\end{tabular}
+\caption{Held-out high-fidelity reconstruction of stored inputs, counting memories with cosine at least $0.96$. Checkpoint means average counts equally over loads $20$, $30$, $\ldots$, $200$ within network, then across ten test networks. Paired changes are selected minus reference within network, with two-sided $95\%$ Student $t$ intervals; these are pointwise intervals. Final counts average the stored inputs reaching the same threshold out of $200$ after the last event. Ref. and Sel. denote reference and selected shared settings.}\label{tab:retention-validation}
+\end{table}
+
+\begin{figure}[p]\centering
+\includegraphics[width=\linewidth]{../../src/results/retention_validation/retention_validation.pdf}
+\caption{\textbf{Held-out comparison of reference and selected shared parameter configurations for memory reconstruction.}
+    Columns correspond to CA1 sizes $50$, $100$ and $200$, with ten new test networks at each size.
+    \textbf{A--C}: number of stored memories reconstructed with cosine at least $0.96$ after each event.
+    \textbf{D--F}: mean output--target cosine over all patterns stored so far.
+    \textbf{G--I}: MSE over the same probes. Grey dotted baselines in D--I decode the graded encoder instruction directly, averaged over the full storage set within network.
+    Blue and red denote instruction-driven and error-driven learning; dashed and solid lines denote reference and selected settings, respectively. Curves and shading show mean and SEM across networks, averaging memories within network at each load.
+    The selected vector was frozen using five development networks at size $50$ before any test networks were prepared. Each test network shared its pretrained encoder--decoder, inputs and zero initial memory across all four conditions, with projections paired between rules within configuration. Table~\ref{tab:retention-validation} reports the declared checkpoint summary and paired network-level uncertainty. These stored-input probes do not by themselves establish selective preservation of individual associations; Table~\ref{tab:frozen-diagnostic} compares stored and nonstored inputs at the final selected error-driven weights.}\label{fig:retention-validation}
+\end{figure}
+
+
+\begin{table}[H]\centering
+\small
+\begin{tabular}{rcccc}\toprule
+CA1 & \multicolumn{2}{c}{Mean cosine} & \multicolumn{2}{c}{Fraction reaching $0.96$}\\
+ & Stored & Nonstored & Stored & Nonstored\\ \midrule
+$50$ & $0.9971$ & $0.9963$ & $0.988$ & $0.982$\\
+$100$ & $0.9744$ & $0.9437$ & $0.762$ & $0.4924$\\
+$200$ & $0.9733$ & $0.9259$ & $0.747$ & $0.3836$\\ \bottomrule
+\end{tabular}
+\caption{Exploratory, post-hoc frozen-weight comparison at the final selected error-driven state after $200$ storage events. Each entry averages ten independent networks, using all $200$ stored and $250$ nonstored validation inputs within network. Validation inputs were disjoint from the storage set but drawn from the same five-active stimulus distribution. They were never used for associative storage. This diagnostic was not an out-of-distribution test or a prespecified validation endpoint, and did not inform parameter selection or retuning. Individual network results, paired differences and raw probes are saved.}\label{tab:frozen-diagnostic}
+\end{table}
+
+\clearpage
+\section{Additional CA3 assignment and CA1 intervention results}
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=\linewidth]{evidence/binary_assignment_controls.pdf}
+    \caption{\textbf{Individual CA3-to-CA1 assignments shape reconstruction at exact retrieval.} Reassignment shuffles whole encoder-derived ensembles across keys. Replacement substitutes an increasing number of cells while keeping $64$ active per instruction. Means and intervals summarise ten networks.}
+    \label{fig:binary-assignment-controls}
+\end{figure}
+\clearpage
+\begin{figure}[p]
+    \centering
+    \includegraphics[width=\linewidth]{evidence/ca1_ablation_dose.png}
+    \caption{\textbf{Selective degradation of CA1 readout within selected matched subsets.}
+    Each stable and sensitive subset contains eight selected cells, so $100\%$ replaces eight of $50$ CA1 units and $12.5\%$ replaces one. The percentage denominator is the selected subset.
+    Replacement sets position-stable cells, cue-sensitive cells or a balanced mixture to their calibration means before decoding.
+    Mixed subsets include complementary selections at odd cell counts, so the two cell types contribute equally across draws.
+    Columns show position and cue readout. The top row shows circular position error and correct-cue cosine margin. The bottom row shows exact decoding accuracy.
+    Dotted lines show intact scores. Points show means across $20$ networks with pointwise $95\%$ Student $t$ intervals, displayed within each metric's possible range.
+    The two pure $100\%$ endpoints reproduce the declared eight-cell analysis. Intermediate doses and the exact 50:50 mixture are exploratory.}
+    \label{fig:ca1-ablation-dose}
+\end{figure}
+
+\clearpage
+\section{Implementation and parameter-search settings}\label{app:search-settings}
+\paragraph{Binary simulations.}
+The historical analysis used seeds $19$ for initial CA3--CA1 weights, $37$ for the $1{,}000$ storage inputs, $41$ for random instructions and $43$--$44$ for the target- and output-count nulls. CA3 ranks used integer counts of active afferents. The independently pretrained networks used separate streams for data, pretraining, projection, associative initialisation, instructions and nulls. A development seed ($81999$) checked runtime and reconstruction. We checked batched probes against scalar calls near ranking ties and output thresholds.
+
+\paragraph{Track simulations.}
+Validation used ten independently generated laps in the original context for cue exchange and five laps for dropout. The separate illustration used seed $51001$. The sensitivity sweep used seeds $55001$--$55010$ and multipliers $0.1$, $0.25$, $0.5$, $1$, $2$, $4$ and $8$. The graded cosine denominator was bounded below by $10^{-12}$. Constant tuning profiles contributed zero to the centred cosine.
+
+\paragraph{Graded parameter searches.}
+Both searches used $18$ candidates for $40$ generations with initial search standard deviation $0.2$. The search varied EC inputs per CA3 neuron $[1,50]$, CA3 target count $[1,20]$, CA3 gain $[5,400]$, CA1 recall gain $[5,200]$ and learning rate $[0.001,0.8]$ in bounded log coordinates. We rounded the two counts. The shared search additionally penalised out-of-bounds proposals in candidate ranking. For reconstruction cosine $c$, the score was the number of threshold crossings plus $0.25$ times the mean of $\operatorname{clip}_{[0,1]}[((c-0.2)/0.8-0.90)/0.05]$ over scored probes. The reference candidate was evaluated first and the objective had to improve to replace it.
+
+The separate searches (optimiser seed $74001$) used development seeds $61001$--$61003$ and test seeds $62001$--$62003$. The selected vectors were $(1,1,400,59.8,0.0431)$ for the instruction-driven rule and $(1,2,400,12.2,0.8)$ for the error-driven rule. The shared search (optimiser seed $84001$) used development seeds $82001$--$82005$ and test seeds $83001$--$83010$, with selected vector $(1,1,400,13.9,0.8)$. Both groups were disjoint from the pilot ($82999$) and the reference population-size comparison ($63001$--$63010$).

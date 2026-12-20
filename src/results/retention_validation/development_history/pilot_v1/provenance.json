@@ -1,0 +1,18 @@
+{
+  "python": "3.14.6 (v3.14.6:c63aec69bd5, Jun 10 2026, 08:07:54) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "torch": "2.13.0",
+  "numpy": "2.5.2",
+  "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+  "source_sha256": {
+    "src/experiments/followup_common.py": "3b820da2f57769b55498a0568cfb08a4198f8547ef3c9544fa49cb8667516c23",
+    "src/experiments/preprint_common.py": "5b1e2cd7b96b251781658804b15226e98cb14b95383103ca4df49b212021c021",
+    "src/experiments/population_size/run.py": "a1818c2f28b9411b79d9e7d432da7712ba7ee0d4a96b0d317ede503eb2005ccf",
+    "src/core/models.py": "1dd6595e00f64a38dfdcce752628ea54da9f654fe4569ae4f93fd3a971dc6444",
+    "src/core/functions.py": "6776a2de8a00d4bfd68ce69da9c84fee98998762e538c9382d2a0016c9e8f6c3",
+    "src/core/datagen.py": "2f49334732737e35e48da1129cccefe17d192818955da3ad11aed377267397ab",
+    "src/core/ae_tools.py": "0f4de482f47c28eae60010adfa620e8f7b9126be8b1ffc2ece5b39bf13239456",
+    "src/core/mtl_tools.py": "89890052bf084f411e3e4b793f47dd97591c9ee1604e4b5cc11cff49f5ac75e0",
+    "src/experiments/retention_validation/run.py": "aa5e3f8246f09ce35997a61fce7ed5c48376108190bc85bd23380fb420f7751f",
+    "src/experiments/retention_evolution/cma_es.py": "bbc3a4b58b0fa772df770769c676bf0bc9dd8a3e03354c05b1e46a770d3e9025"
+  }
+}

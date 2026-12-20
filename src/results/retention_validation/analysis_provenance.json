@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-08",
+  "simulation_sources_match_original_lock": true,
+  "analysis_and_audit_source_sha256": {
+    "reproduce.py": "6a6f03b5de5ca35c17b5a3d12c51ab46e8c9ec4a642678321efec04355407cf7",
+    "src/core/ae_tools.py": "0f4de482f47c28eae60010adfa620e8f7b9126be8b1ffc2ece5b39bf13239456",
+    "src/core/datagen.py": "2f49334732737e35e48da1129cccefe17d192818955da3ad11aed377267397ab",
+    "src/core/functions.py": "6776a2de8a00d4bfd68ce69da9c84fee98998762e538c9382d2a0016c9e8f6c3",
+    "src/core/models.py": "1dd6595e00f64a38dfdcce752628ea54da9f654fe4569ae4f93fd3a971dc6444",
+    "src/core/mtl_tools.py": "89890052bf084f411e3e4b793f47dd97591c9ee1604e4b5cc11cff49f5ac75e0",
+    "src/experiments/evaluate_paper.py": "3904b3a4666fb2d3d9c9f1e8f3cc77ea247c375176b1c477281d7cac0c4d5afe",
+    "src/experiments/followup_audit.py": "a41784bac78255739923bcb69c5782b551f1c9ae0130975235aabc8d817eebc6",
+    "src/experiments/followup_common.py": "3b820da2f57769b55498a0568cfb08a4198f8547ef3c9544fa49cb8667516c23",
+    "src/experiments/population_size/run.py": "a1818c2f28b9411b79d9e7d432da7712ba7ee0d4a96b0d317ede503eb2005ccf",
+    "src/experiments/preprint_common.py": "5b1e2cd7b96b251781658804b15226e98cb14b95383103ca4df49b212021c021",
+    "src/experiments/retention_evolution/cma_es.py": "bbc3a4b58b0fa772df770769c676bf0bc9dd8a3e03354c05b1e46a770d3e9025",
+    "src/experiments/retention_validation/__init__.py": "0a4e29b4777528a0bb639aeafd0df5d4c7d8da1507c9594f328884b9f677c9ff",
+    "src/experiments/retention_validation/audit.py": "d30d9e3b64511fccb5f4852f606565e04ef4285271a7300c2e63dcfb43dadf96",
+    "src/experiments/retention_validation/report.py": "55c71830f63046b9ddf141ac44d2152240a41477f6552135fe9df07bc54250bf",
+    "src/experiments/retention_validation/run.py": "133b2c6eb8e861b9f440ef5179f76a136e59674ed47a8f22b9296c38a6c1bd18",
+    "src/experiments/test_followup_validation.py": "f1fca5c50ca4f0511cac988647c7a6c4b08fdfa8e57ddfb0e2518651e3600428"
+  },
+  "source_snapshot": "source_snapshot/",
+  "metrics_declared_in_locked_config": true,
+  "library_versions": {
+    "matplotlib": "3.11.1",
+    "numpy": "2.5.2",
+    "torch": "2.13.0"
+  }
+}

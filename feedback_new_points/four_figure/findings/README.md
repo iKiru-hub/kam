@@ -1,0 +1,19 @@
+# Findings in the four-figure manuscript
+
+This record accompanies [the four-figure manuscript](../../output/readout_compatible_ca1_four_figure.pdf). Figures 1–4 follow the main text. The CA1 ablation analysis is the additional result in the current version and has its own supplementary figure and data below.
+
+## Main claims carried by the manuscript
+
+1. **A CA3 key retrieves a decoder-compatible CA1 state after one storage event.** In ten independently pretrained binary networks, both random and encoder-derived instructions were recovered exactly on all 1,000 immediate probes per network. Mean input reconstruction cosine was 0.270 with random instructions and 0.787 with encoder-derived instructions. The paired difference was 0.518 (95% CI 0.516–0.519). The encoder and decoder had been pretrained together, while recall used the CA3 pathway without the instruction. This establishes access to a readable CA1 code through the stored CA3 association in this model. See the manuscript's independent-pretraining result and [its archived evidence](../../../src/results/binary_replication/).
+
+2. **Readability depends on correspondence with the fixed decoder.** Random instructions were retrieved exactly yet reconstructed near their output-count-matched null. A coordinate-permutation control preserved the instruction's information and recovered reconstruction when the decoder was permuted to match. The model tests compatibility with a previously learned readout. See the manuscript's permutation appendix and [control archive](../../reproducibility/binary_assignment/).
+
+3. **Additional storage degrades earlier reconstruction.** In the independent binary networks, mean encoder-instructed reconstruction was 0.587, 0.327 and 0.317 after 10, 50 and 100 subsequent storage events. These are storage-age results under continued learning in the same model. See the independent-pretraining result and [replication archive](../../../src/results/binary_replication/).
+
+## Added CA1 ablation finding
+
+On held-out laps in 20 graded track networks, eight position-stable and eight cue-sensitive CA1 cells were selected as activity-matched pairs. The selected cells were set to their calibration mean activities after recall, and the same fixed decoder scored the resulting CA1 state. Replacing cue-sensitive cells reduced the correct-cue cosine margin by 0.073 more than replacing position-stable cells (two-sided 95% CI 0.035–0.112, Holm-adjusted one-sided paired p = 0.00072). The direction held in 19 of 20 networks. This supports a **preferential contribution of the selected cue-sensitive cells to cue evidence in the fixed readout**. Exact cue identity remained near ceiling at 99.4% intact and 98.0% after cue-sensitive replacement.
+
+Replacing position-stable cells increased circular position error by 0.223 bins more than replacing cue-sensitive cells (two-sided 95% CI −0.022–0.468, Holm-adjusted one-sided paired p = 0.036). Exact position accuracy did not show a corresponding separation. The spatial result is therefore weaker and specific to the circular-error endpoint. Matching mean activity does not equate decoder weights or activity covariance, so the intervention identifies a functional contribution under this readout rather than a unique effect of tuning alone.
+
+[The dose plot](ca1_ablation_dose.png) replaces zero to eight cells in steps of one. Its 0–100% axis refers to **each selected eight-cell subset**. The mixed arm samples from those selected pairs. Intermediate doses are exploratory. [Summary data](ca1_ablation_dose_summary.csv), [per-network endpoint scores](ca1_ablation_network_scores.csv) and [independent score verification](ca1_ablation_verification.txt) are copied here. The complete protocol, saved activations and analysis are in [the experiment folder](../../../src/experiments/ca1_ablation/) and [media archive](../../../media/ca1_ablation/).
